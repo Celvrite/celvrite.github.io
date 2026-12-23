@@ -1,0 +1,282 @@
+/**
+ * Checks specific to this site. Every function receives the site as a Map
+ * (path -> Buffer) and returns a list of messages, empty when all is well: the tests
+ * can thus check that a fault introduced on purpose is found.
+ */
+import { createHash } from "node:crypto";
+import { parse } from "node-html-parser";
+import { composeOgSvg, OG_PAGES, OG_SIZE } from "../og-images.mjs";
+
+export const ORIGIN = "https://celvrite.github.io";
+export const PAGES = ["index.html", "fr/index.html", "404.html"];
+
+/** Nothing but the files of the site, no inline script or style, no form. */
+export const CSP =
+  "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; " +
+  "base-uri 'none'; form-action 'none'";
+
+/** Text and background pairs used by site.css, with the minimum ratio (WCAG AA). */
+export const CONTRASTS = [
+  ["white", "night", 4.5],
+  ["white", "night-glow", 4.5],
+  ["mist", "night", 4.5],
+  ["mist", "night-glow", 4.5],
+  ["mist", "night-raised", 4.5],
+  ["mint", "night", 4.5],
+  ["mint", "night-glow", 4.5],
+  ["mint", "night-raised", 4.5],
+  ["mint-light", "night", 4.5],
+  ["mint-light", "night-raised", 4.5],
+  ["night", "mint", 4.5],
+  ["night", "mint-light", 4.5],
+  ["night", "white", 4.5],
+  ["night-line", "night", 3],
+];
+
+const text = (site, path) => site.get(path).toString("utf8");
+const sha256 = (data) => createHash("sha256").update(data).digest("hex");
+const byExtension = (site, extension) => [...site.keys()].filter((p) => p.endsWith(extension));
+
+/** File served for an address of the site ("/fr/" -> "fr/index.html"). */
+function servedFile(pathname) {
+  const path = decodeURIComponent(pathname).slice(1);
+  return path === "" || path.endsWith("/") ? `${path}index.html` : path;
+}
+
+/** Internal addresses: existing file, existing anchor, always written from the root. */
+export function checkLinks(site) {
+  const problems = [];
+  for (const page of PAGES) {
+    const document = parse(text(site, page));
+    const addresses = [
+      ...document.querySelectorAll("[href]").map((e) => e.getAttribute("href")),
+      ...document.querySelectorAll("[src]").map((e) => e.getAttribute("src")),
+      ...document
+        .querySelectorAll("[srcset]")
+        .flatMap((e) => e.getAttribute("srcset").split(","))
+        .map((candidate) => candidate.trim().split(/\s+/)[0]),
+      ...document
+        .querySelectorAll("meta[property='og:image'], meta[property='og:url']")
+        .map((e) => e.getAttribute("content")),
+    ];
+    for (const address of addresses) {
+      let url;
+      try {
+        url = new URL(address, `${ORIGIN}/${page}`);
+      } catch {
+        problems.push(`${page}: invalid address "${address}"`);
+        continue;
+      }
+      if (url.origin !== ORIGIN) {
+        if (url.protocol !== "https:") problems.push(`${page}: "${address}" is not https`);
+        continue;
+      }
+      if (!/^(\/(?!\/)|#|https:)/.test(address)) {
+        problems.push(`${page}: "${address}" must start with "/" (404.html is served anywhere)`);
+      }
+      const file = servedFile(url.pathname);
+      if (!site.has(file)) {
+        problems.push(`${page}: "${address}" leads to a missing file (${file})`);
+      } else if (url.hash) {
+        const id = decodeURIComponent(url.hash.slice(1));
+        if (!parse(text(site, file)).getElementById(id)) {
+          problems.push(`${page}: no element with the id "${id}" in ${file}`);
+        }
+      }
+    }
+  }
+  return problems;
+}
+
+/** Nothing loaded from another site, nothing inline, exact policy in every page. */
+export function checkResources(site) {
+  const problems = [];
+  const local = (address) => address.startsWith("/") && !address.startsWith("//");
+  for (const page of PAGES) {
+    const document = parse(text(site, page), { comment: false });
+    const policies = document.querySelectorAll("meta[http-equiv='Content-Security-Policy']");
+    if (policies.length !== 1 || policies[0].getAttribute("content") !== CSP) {
+      problems.push(`${page}: the content security policy is missing or different`);
+    }
+    for (const element of document.querySelectorAll("*")) {
+      const tag = element.rawTagName.toLowerCase();
+      if (["iframe", "object", "embed", "base", "form", "style"].includes(tag)) {
+        problems.push(`${page}: <${tag}> is not allowed`);
+      }
+      if (tag === "script" && !element.getAttribute("src")) {
+        problems.push(`${page}: inline script`);
+      }
+      for (const name of Object.keys(element.attributes)) {
+        if (/^on/i.test(name) || name === "style") problems.push(`${page}: attribute "${name}"`);
+      }
+      const loaded = [element.getAttribute("src"), element.getAttribute("poster")];
+      loaded.push(...(element.getAttribute("srcset") ?? "").split(",").map((c) => c.trim()));
+      if (tag === "link" && !["canonical", "alternate"].includes(element.getAttribute("rel"))) {
+        loaded.push(element.getAttribute("href"));
+      }
+      for (const address of loaded.filter(Boolean)) {
+        if (!local(address)) problems.push(`${page}: "${address}" is not a file of the site`);
+      }
+    }
+  }
+  for (const path of byExtension(site, ".css")) {
+    const css = text(site, path).replace(/\/\*[\s\S]*?\*\//g, "");
+    if (/@import/i.test(css)) problems.push(`${path}: @import is not allowed`);
+    for (const [, address] of css.matchAll(/url\(\s*["']?([^"')]+)/gi)) {
+      if (!local(address)) problems.push(`${path}: "${address}" is not a file of the site`);
+      else if (!site.has(servedFile(address))) problems.push(`${path}: "${address}" is missing`);
+    }
+  }
+  for (const path of byExtension(site, ".js").filter((p) => p.startsWith("assets/"))) {
+    const forbidden =
+      /https?:\/\/|\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|document\.cookie|\b(local|session)Storage\b|\beval\s*\(/;
+    const found = text(site, path).match(forbidden);
+    if (found) problems.push(`${path}: "${found[0]}" is not allowed`);
+  }
+  return problems;
+}
+
+/** Same structure, same outside links and same metadata in both languages. */
+export function checkLanguages(site) {
+  const problems = [];
+  const describe = (page) => {
+    const document = parse(text(site, page), { comment: false });
+    const body = document
+      .querySelectorAll("body *")
+      .map((e) => `${e.rawTagName}#${e.id ?? ""}.${e.getAttribute("class") ?? ""}`);
+    const outside = document
+      .querySelectorAll("a[href^='https:']")
+      .map((e) => e.getAttribute("href"));
+    const meta = document
+      .querySelectorAll("meta")
+      .map((e) => e.getAttribute("property") ?? e.getAttribute("name") ?? "");
+    return { document, body, outside, meta };
+  };
+  const pages = { en: describe("index.html"), fr: describe("fr/index.html") };
+  for (const part of ["body", "outside", "meta"]) {
+    const { [part]: en } = pages.en;
+    const { [part]: fr } = pages.fr;
+    const at = Array.from({ length: Math.max(en.length, fr.length) }, (_, i) => i).find(
+      (i) => en[i] !== fr[i],
+    );
+    if (at !== undefined) {
+      problems.push(`the two languages differ (${part}): "${en[at]}" / "${fr[at]}"`);
+    }
+  }
+  const addresses = { en: `${ORIGIN}/`, fr: `${ORIGIN}/fr/`, "x-default": `${ORIGIN}/` };
+  for (const [language, { document }] of Object.entries(pages)) {
+    const other = language === "en" ? "fr" : "en";
+    if (document.querySelector("html").getAttribute("lang") !== language) {
+      problems.push(`${language}: wrong lang on <html>`);
+    }
+    if (
+      document.querySelector("link[rel='canonical']")?.getAttribute("href") !== addresses[language]
+    ) {
+      problems.push(`${language}: wrong canonical address`);
+    }
+    for (const [code, address] of Object.entries(addresses)) {
+      const link = document.querySelector(`link[rel='alternate'][hreflang='${code}']`);
+      if (link?.getAttribute("href") !== address) problems.push(`${language}: hreflang ${code}`);
+    }
+    const change = document.querySelector(`a[hreflang='${other}']`);
+    if (change?.getAttribute("href") !== new URL(addresses[other]).pathname) {
+      problems.push(`${language}: no visible link to the other language`);
+    }
+    for (const name of ["description", "og:title", "og:description", "og:image", "og:image:alt"]) {
+      const meta = document.querySelector(`meta[name='${name}'], meta[property='${name}']`);
+      if (!meta?.getAttribute("content")) problems.push(`${language}: ${name} is missing`);
+    }
+  }
+  return problems;
+}
+
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function contrastRatio(a, b) {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+/** Colors only in :root, and enough contrast for each pair of CONTRASTS. */
+export function checkColors(site) {
+  const problems = [];
+  const css = text(site, "assets/css/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const root = css.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
+  const colors = Object.fromEntries(
+    [...root.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)].map(([, name, hex]) => [name, hex]),
+  );
+  const elsewhere = css.replace(root, "").match(/#[0-9a-f]{3,8}\b(?=[^{}]*[;}])|\b(rgb|hsl)a?\(/i);
+  if (elsewhere) problems.push(`site.css: color "${elsewhere[0]}" written outside :root`);
+  for (const [front, back, minimum] of CONTRASTS) {
+    if (!colors[front] || !colors[back]) {
+      problems.push(`site.css: --${front} or --${back} is missing`);
+      continue;
+    }
+    const ratio = contrastRatio(colors[front], colors[back]);
+    if (ratio < minimum) {
+      problems.push(`--${front} on --${back}: ${ratio.toFixed(2)}, at least ${minimum} expected`);
+    }
+  }
+  return problems;
+}
+
+/** Files copied from the Celvrite repository: listed in SOURCES.md, bytes unchanged. */
+export function checkSources(site) {
+  const problems = [];
+  const listed = new Map(
+    [...text(site, "assets/SOURCES.md").matchAll(/^\| `(brand\/[^`]+)` .*`([0-9a-f]{64})`/gm)].map(
+      ([, path, hash]) => [`assets/${path}`, hash],
+    ),
+  );
+  const copied = [...site.keys()].filter((path) => path.startsWith("assets/brand/"));
+  for (const path of copied) {
+    if (!listed.has(path)) problems.push(`${path}: not listed in assets/SOURCES.md`);
+    else if (listed.get(path) !== sha256(site.get(path))) {
+      problems.push(`${path}: different from the original (assets/SOURCES.md)`);
+    }
+  }
+  for (const path of listed.keys()) {
+    if (!site.has(path)) problems.push(`${path}: listed in assets/SOURCES.md but missing`);
+  }
+  return problems;
+}
+
+/** Sharing images: right size, made from the current headline and logo. */
+export function checkOgImages(site) {
+  const problems = [];
+  const lock = JSON.parse(text(site, "scripts/og-images.lock.json"));
+  for (const [language, page] of Object.entries(OG_PAGES)) {
+    const path = `assets/og/og-${language}.png`;
+    const png = site.get(path);
+    if (!png) {
+      problems.push(`${path}: missing, run "pnpm og"`);
+      continue;
+    }
+    if (
+      png.readUInt32BE(16) !== OG_SIZE.width ||
+      png.readUInt32BE(20) !== OG_SIZE.height ||
+      lock[path]?.image !== sha256(png)
+    ) {
+      problems.push(`${path}: not the image written by "pnpm og"`);
+    }
+    if (lock[path]?.source !== sha256(composeOgSvg(text(site, page), (file) => site.get(file)))) {
+      problems.push(`${path}: the headline, the logo or the layout has changed, run "pnpm og"`);
+    }
+  }
+  return problems;
+}
+
+export const CHECKS = {
+  "internal links": checkLinks,
+  "no outside resource, security policy": checkResources,
+  "English and French equivalent": checkLanguages,
+  "colors and contrast": checkColors,
+  "copied files unchanged": checkSources,
+  "sharing images up to date": checkOgImages,
+};
