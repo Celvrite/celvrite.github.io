@@ -226,19 +226,21 @@ export function checkColors(site) {
   return problems;
 }
 
-/** Files copied from the Celvrite repository: listed in SOURCES.md, bytes unchanged. */
+/** Files copied or converted from the Celvrite repository: as listed in SOURCES.md. */
 export function checkSources(site) {
   const problems = [];
   const listed = new Map(
-    [...text(site, "assets/SOURCES.md").matchAll(/^\| `(brand\/[^`]+)` .*`([0-9a-f]{64})`/gm)].map(
-      ([, path, hash]) => [`assets/${path}`, hash],
-    ),
+    [
+      ...text(site, "assets/SOURCES.md").matchAll(
+        /^\| `((?:brand|screenshots)\/[^`]+)` .*`([0-9a-f]{64})`/gm,
+      ),
+    ].map(([, path, hash]) => [`assets/${path}`, hash]),
   );
-  const copied = [...site.keys()].filter((path) => path.startsWith("assets/brand/"));
+  const copied = [...site.keys()].filter((path) => /^assets\/(brand|screenshots)\//.test(path));
   for (const path of copied) {
     if (!listed.has(path)) problems.push(`${path}: not listed in assets/SOURCES.md`);
     else if (listed.get(path) !== sha256(site.get(path))) {
-      problems.push(`${path}: different from the original (assets/SOURCES.md)`);
+      problems.push(`${path}: different from assets/SOURCES.md`);
     }
   }
   for (const path of listed.keys()) {
@@ -277,6 +279,6 @@ export const CHECKS = {
   "no outside resource, security policy": checkResources,
   "English and French equivalent": checkLanguages,
   "colors and contrast": checkColors,
-  "copied files unchanged": checkSources,
+  "copied and converted files as listed": checkSources,
   "sharing images up to date": checkOgImages,
 };

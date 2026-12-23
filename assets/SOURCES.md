@@ -16,6 +16,28 @@ License of this repository. See
 | `brand/logo-dark.svg` | `assets/brand/logo-dark.svg` | `996936a35ec12da2865a949256bdb359efe582ee3bf81f7c6dedf38d3230e0d2` |
 | `brand/logo.svg`      | `assets/brand/logo.svg`      | `d2d154fe30d0091da20cf02eca7205beebc65bccf2d5bfc91fd3b744daabfbfd` |
 
+## Converted files
+
+Screenshots of the same repository, tag and commit, **converted** from PNG to lossless WebP:
+the decoded pixels are identical to the original, which the script verifies. The PNG files
+are not kept here: the script reads them again from the Celvrite repository.
+
+<!-- screenshots:start (written by pnpm screenshots) -->
+
+Tool: [sharp](https://sharp.pixelplumbing.com) 0.35.6 (libwebp 1.6.0).
+Command: `pnpm screenshots`, which runs `sharp(png).webp({"lossless":true,"effort":6})`.
+
+| File                                 | Original PNG                               | SHA-256 of the PNG                                                 | SHA-256 of the WebP                                                |
+| ------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `screenshots/light-formatted.webp`   | `assets/screenshots/light-formatted.png`   | `21aa9bd0ecd3356887ae8af13f1f494ddf0a137fa618d2e74a8647d39d65b21f` | `976d24eca81b03980416ce94234fafbb8dbed03e517f53cde76a582be41625cd` |
+| `screenshots/light-source.webp`      | `assets/screenshots/light-source.png`      | `1b796b3666a8a3ca20ff87b00a5ad8b5cb2543be147fbe2e67bb6689d6f5e93b` | `ea0d85ddab48ad414c13d78046ed4e9630a701e0a30d5e7fc22cf76349feb877` |
+| `screenshots/dark-formatted.webp`    | `assets/screenshots/dark-formatted.png`    | `174b1194a4a64b0e539902102ada5de8e738f973699a0eb23f093a130cf28b8e` | `747d91f680c041b462ef4fc4c69edf130c315c07763ce94d8b5c35d522254a80` |
+| `screenshots/dark-source.webp`       | `assets/screenshots/dark-source.png`       | `90433c4e82f4aef66cd77e7e7865e62011ba8ae39906d89f141a9511e0b2f85b` | `1d255b7eab1dc41f2540f9be30b178e39cab0cedf116948ecf52423d48f9fb66` |
+| `screenshots/diagram-and-image.webp` | `assets/screenshots/diagram-and-image.png` | `a4360ddc29fffb54b6aefdfa271a94b75712b701b9f2e52435d91c74f3601fa7` | `7288719776fb523d361712fa63c871ec8513595caecc67308ef46144e4ae476b` |
+| `screenshots/export-html.webp`       | `assets/screenshots/export-html.png`       | `33812fd04f920cff3baa3bbb4a825b669939d84cdad8353efe3f7c0bd9b4556f` | `5591ae810d42ada9fd55ee95216a5681cd2af2a1d83a840c415a6ff829b122a9` |
+
+<!-- screenshots:end -->
+
 ## Files made in this repository
 
 - `og/og-en.png` and `og/og-fr.png`: sharing images (Open Graph), written by `pnpm og`

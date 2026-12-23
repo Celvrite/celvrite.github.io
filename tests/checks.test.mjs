@@ -68,14 +68,19 @@ const FAULTS = [
     () => edited(CSS, "color: var(--white);", "color: #abcdef;"),
   ],
   [
-    "copied files unchanged",
+    "copied and converted files as listed",
     "logo modified",
     () => edited("assets/brand/logo.svg", "#3044EF", "#3044EE"),
   ],
   [
-    "copied files unchanged",
+    "copied and converted files as listed",
     "file not listed",
     () => new Map(site).set("assets/brand/new.svg", Buffer.from("<svg/>")),
+  ],
+  [
+    "copied and converted files as listed",
+    "screenshot replaced",
+    () => new Map(site).set("assets/screenshots/dark-source.webp", Buffer.from("other")),
   ],
   [
     "sharing images up to date",
