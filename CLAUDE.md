@@ -40,6 +40,7 @@ pnpm preview      # site local sur http://localhost:8080
 pnpm check        # tous les contrôles
 pnpm format       # Prettier
 pnpm og           # images de partage (après un changement de titre ou de logo)
+pnpm screenshots  # captures : PNG de Celvrite convertis en WebP sans perte
 ```
 
 ## Conventions
@@ -54,6 +55,10 @@ pnpm og           # images de partage (après un changement de titre ou de logo)
 - La page reste complète et utilisable sans JavaScript.
 - Vocabulaire français : « mode brut », précisé « mode brut (la source Markdown) » à la
   première mention, et « mode formaté ». En anglais : « source mode », « formatted mode ».
+- Les deux langues ont la même structure, les mêmes images et les mêmes liens. Seule
+  exception : la mention « Interface affichée en anglais » (`FRENCH_ONLY`).
+- Nouvelles captures : changer l'étiquette, le commit et les empreintes en tête de
+  `scripts/screenshots.mjs`, puis lancer `pnpm screenshots`.
 - Un nouveau contrôle est accompagné d'un test qui introduit la faute.
 
 ## Git

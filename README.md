@@ -31,10 +31,12 @@ pnpm check
 ```
 
 `pnpm check` runs Prettier, `html-validate`, the checks of this site (internal links, no
-outside resource, equivalent languages, contrast, copied files unchanged, sharing images up
-to date) and the tests of these checks. GitHub Actions runs the same command on every branch.
+outside resource, equivalent languages, contrast, files copied from Celvrite,
+screenshots, sharing images) and the tests of these checks. GitHub Actions runs the same command on every branch.
 
 `pnpm og` writes the sharing images again after a change to a headline or to the logo.
+`pnpm screenshots` downloads the screenshots of the Celvrite repository again and converts
+them to lossless WebP.
 
 ## License
 
