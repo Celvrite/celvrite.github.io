@@ -156,16 +156,20 @@ export function checkLanguages(site) {
     const outside = document
       .querySelectorAll("a[href^='https:']")
       .map((e) => e.getAttribute("href"));
+    const images = document.querySelectorAll("img").map((e) => e.getAttribute("src"));
+    const inside = document
+      .querySelectorAll("a[href^='#'], a[href^='/assets/']")
+      .map((e) => e.getAttribute("href"));
     const meta = document
       .querySelectorAll("meta")
       .map((e) => e.getAttribute("property") ?? e.getAttribute("name") ?? "");
-    return { document, body, outside, meta };
+    return { document, body, outside, inside, images, meta };
   };
   const pages = { en: describe("index.html"), fr: describe("fr/index.html") };
   const only = pages.fr.body.indexOf(FRENCH_ONLY);
   if (only < 0) problems.push("fr: the note about the language of the screenshots is missing");
   else pages.fr.body.splice(only, 1);
-  for (const part of ["body", "outside", "meta"]) {
+  for (const part of ["body", "outside", "inside", "images", "meta"]) {
     const { [part]: en } = pages.en;
     const { [part]: fr } = pages.fr;
     const at = Array.from({ length: Math.max(en.length, fr.length) }, (_, i) => i).find(
@@ -261,6 +265,58 @@ export function checkSources(site) {
   return problems;
 }
 
+/** Width and height written in a lossless WebP file (VP8L), null for any other file. */
+function losslessWebpSize(file) {
+  if (file.toString("latin1", 8, 16) !== "WEBPVP8L" || file[20] !== 0x2f) return null;
+  const bits = file.readUInt32LE(21);
+  return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+}
+
+/**
+ * Screenshots: every file shown once in each language, lossless, with its real size (no
+ * shift while loading), a description, a caption and a link to the file itself.
+ */
+export function checkScreenshots(site) {
+  const problems = [];
+  const files = [...site.keys()].filter((path) => path.startsWith("assets/screenshots/"));
+  for (const path of files) {
+    if (!losslessWebpSize(site.get(path))) problems.push(`${path}: not a lossless WebP file`);
+  }
+  for (const page of ["index.html", "fr/index.html"]) {
+    const figures = parse(text(site, page)).querySelectorAll("figure.screenshot");
+    const shown = figures.map((f) => f.querySelector("img")?.getAttribute("src")?.slice(1));
+    for (const path of files) {
+      const count = shown.filter((src) => src === path).length;
+      if (count !== 1) problems.push(`${page}: ${path} is shown ${count} times`);
+    }
+    for (const figure of figures) {
+      const image = figure.querySelector("a > img");
+      if (!image) {
+        problems.push(`${page}: a screenshot without an image in a link`);
+        continue;
+      }
+      const src = image.getAttribute("src");
+      const size = site.has(src.slice(1)) && losslessWebpSize(site.get(src.slice(1)));
+      if (
+        !size ||
+        image.getAttribute("width") !== String(size.width) ||
+        image.getAttribute("height") !== String(size.height)
+      ) {
+        problems.push(`${page}: ${src}: width or height is not the size of the file`);
+      }
+      if (image.getAttribute("loading") !== "lazy") problems.push(`${page}: ${src}: not lazy`);
+      if (!image.getAttribute("alt")?.trim()) problems.push(`${page}: ${src}: no description`);
+      if (!figure.querySelector("figcaption")?.text.trim()) {
+        problems.push(`${page}: ${src}: no caption`);
+      }
+      if (figure.querySelector("a").getAttribute("href") !== src) {
+        problems.push(`${page}: ${src}: the link does not open this file`);
+      }
+    }
+  }
+  return problems;
+}
+
 /** Sharing images: right size, made from the current headline and logo. */
 export function checkOgImages(site) {
   const problems = [];
@@ -292,5 +348,6 @@ export const CHECKS = {
   "English and French equivalent": checkLanguages,
   "colors and contrast": checkColors,
   "copied and converted files as listed": checkSources,
+  "screenshots complete": checkScreenshots,
   "sharing images up to date": checkOgImages,
 };

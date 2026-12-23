@@ -8,8 +8,9 @@ const site = readSite();
 
 function edited(path, from, to) {
   const before = site.get(path).toString("utf8");
-  assert.ok(before.includes(from), `"${from}" not found in ${path}`);
-  return new Map(site).set(path, Buffer.from(before.replace(from, to)));
+  const after = before.replace(from, to);
+  assert.notEqual(after, before, `${from} not found in ${path}`);
+  return new Map(site).set(path, Buffer.from(after));
 }
 
 function without(path) {
@@ -60,6 +61,80 @@ const FAULTS = [
     "English and French equivalent",
     "wrong language",
     () => edited("fr/index.html", '<html lang="fr">', '<html lang="en">'),
+  ],
+  [
+    "English and French equivalent",
+    "feature missing in French",
+    () => edited("fr/index.html", /<li class="feature">[\s\S]*?<\/li>/, ""),
+  ],
+  [
+    "English and French equivalent",
+    "screenshot missing in English",
+    () => edited("index.html", /<li>\s*<figure[\s\S]*?<\/li>/, ""),
+  ],
+  [
+    "English and French equivalent",
+    "different screenshot in French",
+    () => edited("fr/index.html", 'src="/assets/screenshots/dark', 'src="/assets/screenshots/x'),
+  ],
+  [
+    "English and French equivalent",
+    "PMD link different in French",
+    () => edited("fr/index.html", "https://portablemarkdown.com", "https://example.com"),
+  ],
+  [
+    "English and French equivalent",
+    "navigation link different in French",
+    () => edited("fr/index.html", 'href="#screenshots"', 'href="#features"'),
+  ],
+  [
+    "English and French equivalent",
+    "note about the language of the screenshots missing",
+    () => edited("fr/index.html", /<p class="screenshots-language">.*?<\/p>/, ""),
+  ],
+  ["screenshots complete", "wrong size", () => edited("index.html", 'height="800"', 'height="80"')],
+  [
+    "screenshots complete",
+    "no caption",
+    () => edited("index.html", /<figcaption>.*?</, "<figcaption><"),
+  ],
+  [
+    "screenshots complete",
+    "no description",
+    () => edited("fr/index.html", /alt="Celvrite en thème clair[^"]*"/, 'alt=""'),
+  ],
+  [
+    "screenshots complete",
+    "loaded at once",
+    () => edited("fr/index.html", 'loading="lazy"', 'loading="eager"'),
+  ],
+  [
+    "screenshots complete",
+    "link to another file",
+    () =>
+      edited(
+        "index.html",
+        'href="/assets/screenshots/light-source',
+        'href="/assets/screenshots/dark-source',
+      ),
+  ],
+  [
+    "screenshots complete",
+    "file not shown",
+    () =>
+      new Map(site).set(
+        "assets/screenshots/new.webp",
+        site.get("assets/screenshots/dark-source.webp"),
+      ),
+  ],
+  [
+    "screenshots complete",
+    "lossy file",
+    () => {
+      const file = Buffer.from(site.get("assets/screenshots/dark-source.webp"));
+      file.write("VP8 ", 12, "latin1");
+      return new Map(site).set("assets/screenshots/dark-source.webp", file);
+    },
   ],
   ["colors and contrast", "low contrast", () => edited(CSS, "--mist: #c3cde0", "--mist: #3044ef")],
   [
