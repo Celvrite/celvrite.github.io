@@ -205,6 +205,11 @@ export function checkLanguages(site) {
     if (change?.getAttribute("href") !== new URL(addresses[other]).pathname) {
       problems.push(`${language}: no visible link to the other language`);
     }
+    if (change?.getAttribute("lang") !== other) {
+      problems.push(`${language}: the link to the other language has no lang attribute`);
+    }
+    if (document.querySelectorAll("h1").length !== 1)
+      problems.push(`${language}: one <h1> expected`);
     for (const name of ["description", "og:title", "og:description", "og:image", "og:image:alt"]) {
       const meta = document.querySelector(`meta[name='${name}'], meta[property='${name}']`);
       if (!meta?.getAttribute("content")) problems.push(`${language}: ${name} is missing`);

@@ -129,7 +129,6 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 1.5rem;
-  margin-left: auto;
 }
 
 .site-nav a,
@@ -149,7 +148,9 @@ main:focus {
   text-decoration: underline;
 }
 
+/* Before the menu, in the page as on the screen: the keyboard follows what is seen. */
 .language-link {
+  margin-left: auto;
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--night-line);
 }
@@ -161,10 +162,8 @@ main:focus {
 /* Phone: the logo and the language first, the other links on their own line. */
 @media (max-width: 40rem) {
   .site-nav {
-    order: 1;
     gap: 0 1.25rem;
     width: 100%;
-    margin-left: 0;
     font-size: 0.9375rem;
   }
 }

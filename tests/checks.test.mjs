@@ -64,6 +64,16 @@ const FAULTS = [
   ],
   [
     "English and French equivalent",
+    "language of the language link missing",
+    () => edited("fr/index.html", ' lang="en" hreflang="en"', ' hreflang="en"'),
+  ],
+  [
+    "English and French equivalent",
+    "second main title",
+    () => edited("index.html", /<h2 id="demo-title">(.*?)<\/h2>/, '<h1 id="demo-title">$1</h1>'),
+  ],
+  [
+    "English and French equivalent",
     "feature missing in French",
     () => edited("fr/index.html", /<li class="feature">[\s\S]*?<\/li>/, ""),
   ],
