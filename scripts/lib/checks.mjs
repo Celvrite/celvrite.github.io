@@ -31,6 +31,11 @@ export const CONTRASTS = [
   ["night", "mint-light", 4.5],
   ["night", "white", 4.5],
   ["night-line", "night", 3],
+  ["ink", "white", 4.5],
+  ["ink", "paper", 4.5],
+  ["ink-soft", "paper", 4.5],
+  ["white", "blue", 4.5],
+  ["blue", "white", 4.5],
 ];
 
 const text = (site, path) => site.get(path).toString("utf8");
