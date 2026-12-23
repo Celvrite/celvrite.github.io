@@ -1,0 +1,33 @@
+{
+  "name": "celvrite-site",
+  "private": true,
+  "description": "Website of Celvrite, served as is by GitHub Pages (no build step)",
+  "license": "MIT",
+  "homepage": "https://celvrite.github.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/celvrite/celvrite.github.io.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "format": "prettier --write .",
+    "check": "pnpm check:format && pnpm check:html && pnpm check:site && pnpm test",
+    "check:format": "prettier --check .",
+    "check:html": "html-validate index.html fr/index.html 404.html",
+    "check:site": "node scripts/check-site.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "og": "node scripts/og-images.mjs"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/inter": "0.4.3",
+    "@resvg/resvg-js": "2.6.2",
+    "html-validate": "11.30.0",
+    "node-html-parser": "9.0.23",
+    "prettier": "3.10.3"
+  }
+}

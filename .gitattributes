@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+*.png binary
+*.webp binary
+*.ico binary
+# Identity files: exact bytes, compared with assets/SOURCES.md.
+assets/brand/** -text
