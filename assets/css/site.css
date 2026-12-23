@@ -21,6 +21,7 @@
   --mist: #c3cde0;
   --ink: #111827;
   --ink-soft: #465063;
+  --ink-line: #b9c2d6;
   --paper: #eef1fa;
 
   --font:
@@ -335,6 +336,57 @@ main {
   .feature,
   .feature:nth-child(-n + 2) {
     grid-column: auto;
+  }
+}
+
+/* Screenshots: pairs side by side. Each one links to its file. */
+
+#screenshots {
+  padding-top: 0;
+}
+
+.screenshots-language {
+  margin: 0 0 2rem;
+  color: var(--ink-soft);
+}
+
+/* Closer to the title it completes. */
+#screenshots h2:has(+ .screenshots-language) {
+  margin-bottom: 0.75rem;
+}
+
+.screenshots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.screenshot {
+  margin: 0;
+}
+
+.screenshot a {
+  display: block;
+  border: 1px solid var(--ink-line);
+  cursor: zoom-in;
+}
+
+.screenshot a:hover {
+  border-color: var(--blue);
+}
+
+.screenshot figcaption {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .screenshots {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
 

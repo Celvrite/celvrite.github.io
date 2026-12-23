@@ -34,6 +34,7 @@ export const CONTRASTS = [
   ["ink", "white", 4.5],
   ["ink", "paper", 4.5],
   ["ink-soft", "paper", 4.5],
+  ["ink-soft", "white", 4.5],
   ["white", "blue", 4.5],
   ["blue", "white", 4.5],
 ];
@@ -141,6 +142,9 @@ export function checkResources(site) {
   return problems;
 }
 
+/** The only element that one language has and the other does not. */
+const FRENCH_ONLY = "p#.screenshots-language";
+
 /** Same structure, same outside links and same metadata in both languages. */
 export function checkLanguages(site) {
   const problems = [];
@@ -158,6 +162,9 @@ export function checkLanguages(site) {
     return { document, body, outside, meta };
   };
   const pages = { en: describe("index.html"), fr: describe("fr/index.html") };
+  const only = pages.fr.body.indexOf(FRENCH_ONLY);
+  if (only < 0) problems.push("fr: the note about the language of the screenshots is missing");
+  else pages.fr.body.splice(only, 1);
   for (const part of ["body", "outside", "meta"]) {
     const { [part]: en } = pages.en;
     const { [part]: fr } = pages.fr;
