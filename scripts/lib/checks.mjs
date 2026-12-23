@@ -5,6 +5,7 @@
  */
 import { createHash } from "node:crypto";
 import { parse } from "node-html-parser";
+import { countText } from "../../assets/js/demo-timeline.js";
 import { composeOgSvg, OG_PAGES, OG_SIZE } from "../og-images.mjs";
 
 export const ORIGIN = "https://celvrite.github.io";
@@ -37,6 +38,11 @@ export const CONTRASTS = [
   ["ink-soft", "white", 4.5],
   ["white", "blue", 4.5],
   ["blue", "white", 4.5],
+  ["app-text", "night", 4.5],
+  ["app-text", "night-raised", 4.5],
+  ["app-muted", "night", 4.5],
+  ["app-muted", "night-raised", 4.5],
+  ["app-markup", "night", 4.5],
 ];
 
 const text = (site, path) => site.get(path).toString("utf8");
@@ -265,6 +271,57 @@ export function checkSources(site) {
   return problems;
 }
 
+/**
+ * Demonstration: hidden from screen readers, nothing in it can be reached with the
+ * keyboard, real buttons hidden until the script runs, and a final state that is the same
+ * document in both modes.
+ */
+export function checkDemo(site) {
+  const problems = [];
+  const clean = (element) => element.text.replace(/\s+/g, " ").trim();
+  for (const page of ["index.html", "fr/index.html"]) {
+    const demo = parse(text(site, page), { comment: false }).getElementById("demo");
+    const view = demo?.querySelector(".demo-window");
+    if (!view) {
+      problems.push(`${page}: the demonstration is missing`);
+      continue;
+    }
+    if (view.getAttribute("aria-hidden") !== "true") problems.push(`${page}: not aria-hidden`);
+    if (view.querySelector("a, button, input, select, textarea, [tabindex]")) {
+      problems.push(`${page}: a control inside the hidden window`);
+    }
+    if (!clean(demo.querySelector(".demo-foot p") ?? demo.querySelector("h2"))) {
+      problems.push(`${page}: the demonstration has no description`);
+    }
+    if (view.getAttribute("data-mode") !== "rich") {
+      problems.push(`${page}: without script, the final state must be the formatted mode`);
+    }
+    const controls = demo.querySelector(".demo-controls");
+    if (!controls?.hasAttribute("hidden")) {
+      problems.push(`${page}: the controls must be hidden until the script runs`);
+    }
+    const buttons = controls?.querySelectorAll("button[type='button']") ?? [];
+    if (buttons.length !== 3 || buttons.some((button) => !clean(button))) {
+      problems.push(`${page}: three named buttons expected`);
+    }
+    const source = view
+      .querySelectorAll(".demo-source > div")
+      .map(clean)
+      .filter(Boolean)
+      .map((line) => line.replace(/^(# |- \[[ x]\] |> )/, "").replaceAll("**", ""));
+    const rich = view.querySelectorAll(".demo-rich [data-text]").map(clean);
+    if (source.length !== 5 || source.join("\n") !== rich.join("\n")) {
+      problems.push(`${page}: the two modes do not show the same document`);
+    }
+    const { words, characters } = countText(rich.join("\n"));
+    const counts = clean(view.querySelector(".demo-counts")).match(/\d+/g)?.map(Number);
+    if (counts?.[0] !== words || counts?.[1] !== characters) {
+      problems.push(`${page}: status bar, ${words} words and ${characters} characters expected`);
+    }
+  }
+  return problems;
+}
+
 /** Width and height written in a lossless WebP file (VP8L), null for any other file. */
 function losslessWebpSize(file) {
   if (file.toString("latin1", 8, 16) !== "WEBPVP8L" || file[20] !== 0x2f) return null;
@@ -348,6 +405,7 @@ export const CHECKS = {
   "English and French equivalent": checkLanguages,
   "colors and contrast": checkColors,
   "copied and converted files as listed": checkSources,
+  "demonstration complete": checkDemo,
   "screenshots complete": checkScreenshots,
   "sharing images up to date": checkOgImages,
 };

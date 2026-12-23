@@ -92,6 +92,36 @@ const FAULTS = [
     "note about the language of the screenshots missing",
     () => edited("fr/index.html", /<p class="screenshots-language">.*?<\/p>/, ""),
   ],
+  [
+    "demonstration complete",
+    "announced",
+    () => edited("index.html", 'data-mode="rich" aria-hidden="true"', ""),
+  ],
+  [
+    "demonstration complete",
+    "button inside the window",
+    () => edited("fr/index.html", "<span>☑</span>", "<button type='button'>☑</button>"),
+  ],
+  [
+    "demonstration complete",
+    "controls visible without script",
+    () => edited("index.html", /(class="demo-controls"[^>]*?)\shidden/, "$1"),
+  ],
+  [
+    "demonstration complete",
+    "different documents",
+    () => edited("fr/index.html", "Carte du sentier", "Boussole"),
+  ],
+  [
+    "demonstration complete",
+    "source shown without script",
+    () => edited("index.html", 'data-mode="rich"', 'data-mode="raw"'),
+  ],
+  [
+    "demonstration complete",
+    "wrong count",
+    () => edited("fr/index.html", "124 caractères", "125 caractères"),
+  ],
   ["screenshots complete", "wrong size", () => edited("index.html", 'height="800"', 'height="80"')],
   [
     "screenshots complete",

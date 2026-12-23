@@ -88,6 +88,109 @@
         <img class="hero-symbol" src="/assets/brand/icon.svg" alt="" width="1024" height="1024" />
       </section>
 
+      <section class="section demo" id="demo" aria-labelledby="demo-title">
+        <div class="demo-head">
+          <h2 id="demo-title">Les deux modes en action</h2>
+          <p>Tapez du Markdown, appuyez sur Ctrl+E et continuez dans le document mis en forme.</p>
+        </div>
+
+        <!-- Drawing of the application, not a real editor: hidden from screen readers, and
+             described by the paragraph below. The page contains the final state; demo.js
+             plays what comes before. -->
+        <div class="demo-window" data-mode="rich" aria-hidden="true">
+          <div class="demo-bar">
+            <span class="demo-brand"
+              ><img src="/assets/brand/icon.svg" alt="" width="1024" height="1024" />Celvrite</span
+            >
+            <span>Nouveau</span>
+            <span>Ouvrir</span>
+            <span>Enregistrer</span>
+            <span class="demo-wide">Exporter</span>
+          </div>
+          <div class="demo-bar demo-tools">
+            <span class="demo-wide">Titre 1 ▾</span>
+            <span><b>B</b></span>
+            <span>I</span>
+            <span>•</span>
+            <span>☑</span>
+            <span>❝</span>
+            <span class="demo-toggle">Mode formaté</span>
+          </div>
+          <div class="demo-tabs"><span>rando.md</span></div>
+          <div class="demo-editor">
+            <div class="demo-source">
+              <div class="demo-source-title">
+                <span class="demo-mark"># </span>Randonnée du week-end
+              </div>
+              <div></div>
+              <div>
+                Rendez-vous à l'entrée nord à <span class="demo-mark">**</span><b>8 h</b
+                ><span class="demo-mark">**</span>.
+              </div>
+              <div></div>
+              <div><span class="demo-mark">- [x] </span>Eau et casse-croûte</div>
+              <div>
+                <span class="demo-mark">- [</span><span class="demo-mark demo-box-source">x</span
+                ><span class="demo-mark">] </span>Carte du sentier
+              </div>
+              <div></div>
+              <div class="demo-source-quote">
+                <span class="demo-mark">&gt; </span>Vérifier la météo avant de partir.
+              </div>
+            </div>
+            <div class="demo-rich">
+              <div class="demo-rich-title" data-text>Randonnée du week-end</div>
+              <div data-text>Rendez-vous à l'entrée nord à <b>8 h</b>.</div>
+              <div class="demo-task" data-text>
+                <span class="demo-box"></span>Eau et casse-croûte
+              </div>
+              <div class="demo-task demo-task-played" data-text>
+                <span class="demo-box"></span>Carte du sentier
+              </div>
+              <div class="demo-rich-quote" data-text>Vérifier la météo avant de partir.</div>
+            </div>
+            <div class="demo-keys"><kbd>Ctrl</kbd> + <kbd>E</kbd></div>
+          </div>
+          <div class="demo-status">
+            <span
+              class="demo-counts"
+              data-wordone="mot"
+              data-wordother="mots"
+              data-characterone="caractère"
+              data-characterother="caractères"
+              >22 mots, 124 caractères</span
+            >
+            <span
+              class="demo-position demo-wide"
+              data-format="Ligne {line}, colonne {column}"
+              hidden
+            ></span>
+            <span class="demo-wide">UTF-8</span>
+            <span class="demo-wide">LF</span>
+            <span class="demo-mode" data-raw="Brut" data-rich="Formaté">Formaté</span>
+          </div>
+        </div>
+
+        <div class="demo-foot">
+          <p>
+            Une courte liste de randonnée se tape en mode brut (la source Markdown). Ctrl+E
+            l'affiche ensuite en mode formaté, où «&nbsp;Carte du sentier&nbsp;» est cochée.
+          </p>
+          <!-- Shown by demo.js: without it, there is nothing to control. -->
+          <div class="demo-controls" role="group" aria-label="Commandes de la démonstration" hidden>
+            <button type="button" data-pause="Pause" data-resume="Reprendre">Pause</button>
+            <button type="button">Rejouer</button>
+            <button
+              type="button"
+              data-raw="Afficher le mode brut"
+              data-rich="Afficher le mode formaté"
+            >
+              Afficher le mode brut
+            </button>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="features" aria-labelledby="features-title">
         <h2 id="features-title">Points forts</h2>
         <ul class="features">
@@ -174,7 +277,7 @@
                   height="800"
                   loading="lazy"
               /></a>
-              <figcaption>Mode brut (la source Markdown), thème clair</figcaption>
+              <figcaption>Mode brut, thème clair</figcaption>
             </figure>
           </li>
           <li>
