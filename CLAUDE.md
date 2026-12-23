@@ -1,0 +1,81 @@
+# CLAUDE.md
+
+Instructions permanentes pour toute IA (ou tout contributeur) qui travaille sur le site
+de Celvrite. À lire avant chaque session, avec `HANDOVER.md` (état actuel).
+
+## Le projet
+
+Site de [Celvrite](https://github.com/EsyrisX/Celvrite), publié par GitHub Pages sur
+<https://celvrite.github.io>. HTML, CSS et un peu de JavaScript purs, servis tels quels.
+
+## Règles non négociables
+
+1. **Anonymat.** Le dépôt est public. L'auteur n'est désigné que par **EsyrisX** : pages,
+   commentaires, métadonnées, `LICENSE`, commits. Aucune information personnelle : ni nom
+   ni prénom, ni employeur, école ou ville, y compris dans les exemples.
+2. **Rien d'inventé.** Chaque fonctionnalité présentée existe dans la dernière version
+   publiée (README et CHANGELOG de Celvrite). Aucun chiffre non mesuré, aucun faux avis.
+3. **Aucune ressource externe chargée par le visiteur** : ni CDN, ni police, ni script
+   tiers, ni mesure d'audience, ni cookie. La CSP de chaque page l'impose.
+4. **Ni framework, ni générateur, ni étape de construction.** Les outils de contrôle sont
+   des dépendances de développement seulement.
+5. **Les images d'identité** (`assets/brand/`) restent identiques à celles du dépôt
+   Celvrite. Tout fichier copié ou converti est inscrit dans `assets/SOURCES.md`.
+
+## Méthode
+
+- Une étape à la fois. **Ne jamais commencer une étape sans validation explicite
+  d'EsyrisX.**
+- Aucun `TODO` silencieux ni texte factice dans une étape livrée.
+- Les textes affichés sont validés par EsyrisX, en anglais et en français. Toute
+  modification se fait dans les deux langues.
+- À la fin de chaque étape : `pnpm check` passe, `HANDOVER.md` est réécrit, un bilan court
+  est donné (ce qui est fait, comment vérifier, limites connues).
+
+## Commandes
+
+```bash
+pnpm install
+pnpm preview      # site local sur http://localhost:8080
+pnpm check        # tous les contrôles
+pnpm format       # Prettier
+pnpm og           # images de partage (après un changement de titre ou de logo)
+```
+
+## Conventions
+
+- Pages en HTML : adresses internes écrites depuis la racine (`/assets/...`), car GitHub
+  Pages sert `404.html` à n'importe quelle profondeur.
+- Aucun style ni script en ligne (refusés par la CSP).
+- Couleurs : variables de `:root` dans `site.css` seulement. Une nouvelle paire texte et
+  fond s'ajoute à `CONTRASTS` (`scripts/lib/checks.mjs`). Le bleu `#3044EF` sur la nuit
+  `#0C1930` (2,67:1) et le vert `#3DE7AB` sur blanc (1,59:1) ne servent jamais à du texte.
+- Toute animation est coupée ou réduite avec `prefers-reduced-motion`.
+- La page reste complète et utilisable sans JavaScript.
+- Vocabulaire français : « mode brut », précisé « mode brut (la source Markdown) » à la
+  première mention, et « mode formaté ». En anglais : « source mode », « formatted mode ».
+- Un nouveau contrôle est accompagné d'un test qui introduit la faute.
+
+## Git
+
+- `main` = **le site en ligne**. La supervision l'avance seulement après la vérification
+  d'EsyrisX.
+- Le développeur commite en local sur `develop`, un commit par tâche, message préfixé
+  (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`). Il ne fait jamais de `git push`, ne crée
+  aucune étiquette et ne réécrit jamais un commit déjà présent sur GitHub.
+- Identité, dans le clone : `git config user.name "EsyrisX"` et
+  `git config user.email "168106942+EsyrisX@users.noreply.github.com"`.
+- Bundle de fin d'étape : `git bundle create site-etape-<N>-<hash court>.bundle <plage>`,
+  puis `git bundle verify`. La supervision indique la plage et le pousse sur `develop`.
+
+## Niveaux de validation
+
+Présentés séparément dans chaque bilan et dans `HANDOVER.md` :
+
+| Niveau                                               | Statut                              |
+| ---------------------------------------------------- | ----------------------------------- |
+| Contrôles automatiques (local)                       | réussi / échoué / non exécuté       |
+| Contrôles automatiques (CI)                          | réussi / échoué / non exécuté       |
+| Vérification visuelle (navigateurs, tailles d'écran) | faite par EsyrisX le... / non faite |
+
+Ne jamais affirmer qu'un contrôle passe sans l'avoir exécuté et sans en montrer la sortie.
