@@ -37,6 +37,7 @@ export const CONTRASTS = [
   ["ink-soft", "paper", 4.5],
   ["ink-soft", "white", 4.5],
   ["white", "blue", 4.5],
+  ["white", "blue-deep", 4.5],
   ["blue", "white", 4.5],
   ["app-text", "night", 4.5],
   ["app-text", "night-raised", 4.5],
@@ -248,6 +249,43 @@ export function checkColors(site) {
   return problems;
 }
 
+/**
+ * `prefers-reduced-motion: reduce` must stop everything: each animation, transition or
+ * smooth scrolling is inside `@media (prefers-reduced-motion: no-preference)`, and no
+ * script animates anything by itself.
+ */
+export function checkMotion(site) {
+  const problems = [];
+  for (const path of byExtension(site, ".css")) {
+    const css = text(site, path).replace(/\/\*[\s\S]*?\*\//g, "");
+    const blocks = [];
+    for (const [, content, end] of css.matchAll(/([^{};]*)([{};])/g)) {
+      if (end === "{") {
+        blocks.push(content.trim());
+        continue;
+      }
+      const property = content.match(
+        /^\s*((?:-webkit-)?(?:animation|transition|view-transition|scroll-behavior|offset)[\w-]*)\s*:/i,
+      );
+      const allowed = blocks.some((block) =>
+        /^@media\s*\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)$/i.test(block),
+      );
+      if (property && !allowed) {
+        problems.push(`${path}: "${property[1]}" of "${blocks.at(-1)}" ignores reduced motion`);
+      }
+      if (end === "}") blocks.pop();
+    }
+  }
+  for (const path of byExtension(site, ".js").filter((p) => p.startsWith("assets/"))) {
+    const js = text(site, path);
+    const moves = /requestAnimationFrame|setInterval|\.animate\s*\(|IntersectionObserver/.test(js);
+    if (moves && !js.includes("(prefers-reduced-motion: reduce)")) {
+      problems.push(`${path}: animates without reading prefers-reduced-motion`);
+    }
+  }
+  return problems;
+}
+
 /** Files copied or converted from the Celvrite repository: as listed in SOURCES.md. */
 export function checkSources(site) {
   const problems = [];
@@ -404,6 +442,7 @@ export const CHECKS = {
   "no outside resource, security policy": checkResources,
   "English and French equivalent": checkLanguages,
   "colors and contrast": checkColors,
+  "motion stopped on request": checkMotion,
   "copied and converted files as listed": checkSources,
   "demonstration complete": checkDemo,
   "screenshots complete": checkScreenshots,

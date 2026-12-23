@@ -15,6 +15,8 @@
   --night-glow: #172a5c;
   --night-line: #6f82a6;
   --blue: #3044ef;
+  --blue-soft: #c9cffb;
+  --blue-deep: #1f2fb8;
   --mint: #3de7ab;
   --mint-light: #8ff3d0;
   --white: #ffffff;
@@ -220,9 +222,11 @@ main {
   clip-path: polygon(0 0, calc(100% - 0.9rem) 0, 100% 0.9rem, 100% 100%, 0 100%);
 }
 
-.download:hover {
+.download:hover,
+.download:focus-visible {
   background: var(--mint-light);
   color: var(--night);
+  clip-path: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 0 100%);
 }
 
 /* clip-path would hide an outline drawn outside the button: drawn inside instead. */
@@ -612,6 +616,12 @@ main {
   grid-column: span 2;
   padding: 1.75rem;
   background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* The corner folds under the pointer, like the symbol. */
+.feature:hover {
+  clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 1.75rem, 100% 100%, 0 100%);
 }
 
 .feature h3 {
@@ -631,6 +641,10 @@ main {
   grid-column: span 3;
   padding: clamp(1.75rem, 1rem + 2.2vw, 3rem);
   clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%);
+}
+
+.feature:nth-child(-n + 2):hover {
+  clip-path: polygon(0 0, calc(100% - 3.25rem) 0, 100% 3.25rem, 100% 100%, 0 100%);
 }
 
 .feature:nth-child(-n + 2) h3 {
@@ -709,6 +723,11 @@ main {
 
 .screenshot a:hover {
   border-color: var(--blue);
+  box-shadow: 0 0 0 4px var(--blue-soft);
+}
+
+.screenshot:has(a:hover, a:focus-visible) figcaption {
+  color: var(--blue);
 }
 
 .screenshot figcaption {
@@ -731,7 +750,7 @@ main {
   gap: 1.5rem;
   align-items: start;
   padding: clamp(3rem, 2rem + 3.5vw, 5rem) var(--gutter);
-  background: var(--blue);
+  background: linear-gradient(100deg, var(--blue) 35%, var(--blue-deep));
 }
 
 .coming h2 {
@@ -815,13 +834,76 @@ main {
   line-height: 1.1;
 }
 
-/* Motion only for visitors who did not ask to reduce it. */
+/*
+ * Motion. Every animation and transition is in this block, for visitors who did not ask
+ * for less motion: with `prefers-reduced-motion: reduce`, there is none (checked by
+ * `pnpm check:site`). Nothing blinks, no parallax.
+ */
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   a,
-  .download {
+  button,
+  .screenshot a,
+  .screenshot figcaption {
     transition:
       color 0.15s ease,
       background-color 0.15s ease,
-      border-color 0.15s ease;
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .download {
+    transition:
+      background-color 0.15s ease,
+      clip-path 0.2s ease;
+  }
+
+  .feature {
+    transition: clip-path 0.25s ease;
+  }
+
+  .demo-keys {
+    transition: opacity 0.2s ease;
+  }
+
+  /* Set by reveal.js. An animation, not a transition: the hover effects keep theirs. */
+  .reveal:not(.is-revealed) {
+    opacity: 0;
+  }
+
+  .reveal.is-revealed {
+    animation: reveal 0.5s ease-out;
+  }
+
+  /* The box is ticked: one ring, once. */
+  .is-ticked .demo-task-played .demo-box {
+    animation: ticked 0.5s ease-out;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(0.9rem);
+    }
+  }
+
+  @keyframes ticked {
+    from {
+      box-shadow: 0 0 0 0 var(--mint);
+    }
+
+    to {
+      box-shadow: 0 0 0 0.7em transparent;
+    }
+  }
+}
+
+/* A printed page shows everything, scrolled or not. */
+@media print {
+  .reveal:not(.is-revealed) {
+    opacity: 1;
   }
 }

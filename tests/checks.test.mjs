@@ -173,6 +173,26 @@ const FAULTS = [
     () => edited(CSS, "color: var(--white);", "color: #abcdef;"),
   ],
   [
+    "motion stopped on request",
+    "transition for everyone",
+    () => edited(CSS, "  text-underline-offset: 0.2em;", "  transition: color 1s;"),
+  ],
+  [
+    "motion stopped on request",
+    "animation in another media query",
+    () => edited(CSS, "    grid-template-columns: 1fr;", "    animation: reveal 1s;"),
+  ],
+  [
+    "motion stopped on request",
+    "motion only for reduced motion",
+    () => edited(CSS, "prefers-reduced-motion: no-preference", "prefers-reduced-motion: reduce"),
+  ],
+  [
+    "motion stopped on request",
+    "script that ignores the preference",
+    () => edited("assets/js/reveal.js", "(prefers-reduced-motion: reduce)", "print"),
+  ],
+  [
     "copied and converted files as listed",
     "logo modified",
     () => edited("assets/brand/logo.svg", "#3044EF", "#3044EE"),
