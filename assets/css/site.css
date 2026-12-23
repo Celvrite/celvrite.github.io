@@ -390,6 +390,53 @@ main {
   }
 }
 
+/* Coming soon */
+
+.coming {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  padding: clamp(3rem, 2rem + 3.5vw, 5rem) var(--gutter);
+  background: var(--blue);
+}
+
+.coming h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.coming p {
+  max-width: 36rem;
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.coming p:last-child {
+  margin: 0;
+}
+
+.coming a,
+.coming a:hover {
+  color: var(--white);
+}
+
+.coming a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.coming :focus-visible {
+  outline-color: var(--white);
+}
+
+@media (max-width: 40rem) {
+  .coming {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Footer */
 
 .site-footer {
