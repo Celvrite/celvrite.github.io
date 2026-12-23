@@ -3,6 +3,10 @@
 The website of [Celvrite](https://github.com/EsyrisX/Celvrite), a lightweight Markdown
 editor for Windows, Linux and macOS: <https://celvrite.github.io>.
 
+The home page, in English and French, presents Celvrite with an animated demonstration of
+its two modes, its features and its screenshots. It works without JavaScript, and nothing
+moves for visitors who asked their system for less motion.
+
 Plain HTML, CSS and a little JavaScript, served as is by GitHub Pages: no framework, no
 build step. The pages load nothing from other sites: no CDN, no web font, no analytics,
 no cookie. A content security policy in each page enforces it.
@@ -31,7 +35,7 @@ pnpm check
 ```
 
 `pnpm check` runs Prettier, `html-validate`, the checks of this site (internal links, no
-outside resource, equivalent languages, contrast, files copied from Celvrite,
+outside resource, equivalent languages, contrast, reduced motion, demonstration, files copied from Celvrite,
 screenshots, sharing images) and the tests of these checks. GitHub Actions runs the same command on every branch.
 
 `pnpm og` writes the sharing images again after a change to a headline or to the logo.

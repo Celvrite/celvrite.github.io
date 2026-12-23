@@ -1,59 +1,72 @@
 # HANDOVER
 
-État du site à la fin de l'étape 2 (23/12/2026). Réécrit à la fin de chaque étape.
+État du site à la fin de l'étape 3 (23/12/2026), dernière étape de la partie 1.
 
 ## Partie 1 : page d'accueil bilingue
 
-- [x] **Étape 1** : dépôt, contrôles, workflow, documents, bandeau, pied de page, 404,
-      métadonnées, images de partage. Acceptée (`5ee4e0b`, CI réussie).
-- [x] **Étape 2** : points forts (8 cartes), captures (6, WebP sans perte), encart PMD,
-      responsive, contrôles des nouvelles sections. En attente de revue.
-- [ ] **Étape 3** : démonstration animée, animations, mouvement réduit, accessibilité et
-      poids de la page complète. `main` n'avance qu'après cette étape.
+- [x] **Étape 1** : dépôt, contrôles, bandeau, pied de page, 404. Acceptée (`5ee4e0b`).
+- [x] **Étape 2** : points forts, captures, encart PMD, responsive. Acceptée (`c31d97b`).
+- [x] **Étape 3** : démonstration animée, animations, accessibilité, mesures. En attente de
+      revue.
 
-L'étape 3 attend la validation d'EsyrisX.
+## Vérifier le site
 
-## Décisions d'EsyrisX (23/12/2026)
+1. `node scripts/preview.mjs`, puis <http://localhost:8080/> et <http://localhost:8080/fr/>.
+2. Descendre jusqu'à la démonstration : elle se joue une fois (environ 12 s). Essayer
+   Pause, Rejouer et le changement de mode, à la souris puis au clavier (Tab, Entrée).
+3. Activer « réduire les animations » dans le système : rien ne bouge, la démonstration
+   montre son état final.
+4. `pnpm install`, puis `pnpm check`.
 
-- Plan, démonstration et textes validés (le scénario de la démonstration est dans le plan).
-- Captures en anglais sur la page française, avec la mention « Interface affichée en
-  anglais ».
-- Note sur les installateurs non signés et macOS : gardée sous le bouton.
-- Apparence fixe, sans thème clair ou sombre au choix du visiteur.
-- « Mode brut », précisé « mode brut (la source Markdown) » à la première mention.
+## Mise en ligne
 
-## Choix de l'étape 2
+Il reste la revue de la supervision, puis la vérification visuelle d'EsyrisX. La
+supervision avance ensuite `main`, que GitHub Pages publie. À vérifier alors en ligne : les
+deux pages, une adresse inexistante (404), le bouton de téléchargement, l'aperçu de partage.
 
-- Les PNG d'origine ne sont pas versionnés : `pnpm screenshots` les relit dans le dépôt
-  Celvrite à un commit fixe et refuse un fichier dont l'empreinte diffère. Le dépôt reste
-  léger et l'origine vérifiable. Hors ligne : `pnpm screenshots <clone de Celvrite>`.
-- Le lien de langue est sorti du menu : sur téléphone, il reste à côté du logo.
-- Sur téléphone, le symbole du bandeau passe sous le texte, en plus petit.
+GitHub Pages publie tout le dépôt (`.nojekyll`), pas seulement le site : `README.md`,
+`CLAUDE.md`, `HANDOVER.md`, `LICENSE`, `package.json`, `pnpm-lock.yaml`, `scripts/`,
+`tests/` et `assets/SOURCES.md` auront une adresse. Tout est déjà public sur GitHub, sans
+donnée personnelle ni secret. **À décider par EsyrisX** : laisser ainsi (proposé), ou publier
+par un workflow GitHub Actions qui n'envoie que les pages et `assets/`.
 
-## Mesures
+## Mesures (octets, non compressés)
 
-- Page anglaise : 186 Ko au total (page anglaise, CSS, JS et images, non compressés), dont
-  159 Ko de captures, chargées à l'approche du défilement.
-- Captures : 458 Ko en PNG, 159 Ko en WebP.
+| Page     | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
+| -------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
+| Anglais  | 14 420 | 16 568 | 9 474      | 5 728 | 158 890  | 46 190            | 205 080 |
+| Français | 15 180 | 16 568 | 9 474      | 5 728 | 158 890  | 46 950            | 205 840 |
+| 404      | 1 356  | 16 568 | 0          | 4 846 | 0        | 22 770            | 22 770  |
+
+Mesuré dans Chrome à 1440 et 360 px de large. Aucune police, aucune dépendance chargée.
 
 ## Validation
 
 | Niveau                                               | Statut                          |
 | ---------------------------------------------------- | ------------------------------- |
-| Contrôles automatiques (local)                       | réussi (`pnpm check`, 41 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 2      |
+| Contrôles automatiques (local)                       | réussi (`pnpm check`, 57 tests) |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 3      |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX           |
 
-Vu par le développeur dans Chrome seulement, de 320 à 1920 px de large.
+Vu par le développeur dans Chrome 159, Firefox 155 et WebKit 26.6 (moteur de Safari), sous
+Linux : déroulement de la démonstration, apparitions, mouvement réduit, défilement
+horizontal.
 
 ## Limites connues
 
-- Firefox et Safari non vérifiés.
-- Sur téléphone, les captures sont petites : le texte de l'interface se lit en ouvrant
-  l'image.
-- `pnpm check` vérifie les WebP versionnés, sans télécharger les PNG : l'égalité des pixels
-  n'est revérifiée qu'en relançant `pnpm screenshots`.
+- Aucun vrai lecteur d'écran essayé, ni Safari sur Mac ou iPhone, ni téléphone réel.
+- Le contraste du texte posé sur un dégradé est calculé sur ses deux couleurs extrêmes, pas
+  mesuré à l'écran.
+- La démonstration est un dessin simplifié : pas de point de modification sur l'onglet, une
+  partie seulement des boutons.
+- Le raccourci montré est Ctrl+E, aussi pour les visiteurs sur Mac (Cmd+E chez eux).
+- Sur téléphone, les captures sont petites : il faut ouvrir l'image pour la lire.
 - La page `releases/latest` n'a pas pu être ouverte depuis l'environnement du développeur.
-- Une CSP en `<meta>` ne peut pas interdire l'affichage du site dans un cadre
-  (`frame-ancestors` y est ignoré) ; GitHub Pages ne permet pas d'ajouter des en-têtes.
-- `.nojekyll` : GitHub Pages sert tout le dépôt, y compris `scripts/` et ce fichier.
+- Une CSP en `<meta>` ne peut pas interdire l'affichage du site dans un cadre.
+
+## Pistes pour une partie 2 (rien n'est décidé)
+
+- Page d'installation par système, avec les avertissements de Windows et de macOS.
+- Captures de l'interface en français, ou faites sous Windows.
+- Encart PMD à revoir quand l'export sera publié.
+- Note sous le bouton à revoir quand les installateurs seront signés ou macOS testé.

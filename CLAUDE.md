@@ -51,7 +51,12 @@ pnpm screenshots  # captures : PNG de Celvrite convertis en WebP sans perte
 - Couleurs : variables de `:root` dans `site.css` seulement. Une nouvelle paire texte et
   fond s'ajoute à `CONTRASTS` (`scripts/lib/checks.mjs`). Le bleu `#3044EF` sur la nuit
   `#0C1930` (2,67:1) et le vert `#3DE7AB` sur blanc (1,59:1) ne servent jamais à du texte.
-- Toute animation est coupée ou réduite avec `prefers-reduced-motion`.
+- Toute `animation`, `transition` ou `scroll-behavior` est dans le bloc
+  `@media (prefers-reduced-motion: no-preference)` de `site.css` (contrôlé). Un script qui
+  anime lit aussi cette préférence.
+- Démonstration : l'état final est dans la page, `demo.js` rejoue ce qui précède. Le texte
+  source et le document formaté doivent rester le même document (contrôlé). Libellés :
+  ceux de l'application (`src/i18n/en.ts` et `fr.ts` du dépôt Celvrite).
 - La page reste complète et utilisable sans JavaScript.
 - Vocabulaire français : « mode brut », précisé « mode brut (la source Markdown) » à la
   première mention, et « mode formaté ». En anglais : « source mode », « formatted mode ».
