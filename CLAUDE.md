@@ -46,6 +46,24 @@ pnpm og           # images de partage (après un changement de titre ou de logo)
 pnpm screenshots  # captures : PNG de Celvrite convertis en WebP sans perte
 ```
 
+## À chaque sortie de Celvrite
+
+Après la publication de la version (README, notes et `src/i18n/` à son étiquette font foi),
+dans les deux langues :
+
+1. **Page Nouveautés** : une section en tête (date et résumé tirés de la page de release).
+2. **Points forts** de l'accueil, dont la **carte PMD** : retirer « prévu » de ce qui est
+   sorti.
+3. **Documentation** : raccourcis, exports (pertes, refus), réglages, limites connues, FAQ.
+4. **Page Téléchargement** : seulement si les fichiers, la signature, la configuration
+   minimale ou la mise à jour ont changé. Jamais de numéro de version.
+5. **Note sous le bouton** de l'accueil : si les installateurs sont signés ou si macOS est
+   testé.
+6. **Captures** : si l'interface a changé (`pnpm screenshots`). **Démonstration** : si ses
+   libellés ont changé.
+
+Les textes nouveaux sont validés par EsyrisX avant d'être codés.
+
 ## Conventions
 
 - Pages en HTML : adresses internes écrites depuis la racine (`/assets/...`), car GitHub
