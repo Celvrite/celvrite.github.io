@@ -1071,12 +1071,26 @@ kbd {
     width: auto;
   }
 
-  .shortcuts :is(th, td) {
-    padding-right: 0.75rem;
+  /* Each shortcut above what it does; the headings stay for screen readers. */
+  .shortcuts thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
-  .shortcuts th[scope="row"] {
-    width: 46%;
+  .shortcuts tbody tr {
+    display: block;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .shortcuts tbody :is(th, td) {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
   }
 }
 
