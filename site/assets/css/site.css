@@ -16,7 +16,6 @@
   --night-line: #6f82a6;
   --blue: #3044ef;
   --blue-soft: #c9cffb;
-  --blue-deep: #1f2fb8;
   --mint: #3de7ab;
   --mint-light: #8ff3d0;
   --white: #ffffff;
@@ -684,6 +683,50 @@ main {
   }
 }
 
+/* The whole width, below the others. */
+.feature.feature-wide {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-column: 1 / -1;
+  gap: 1rem 2rem;
+  padding: clamp(1.75rem, 1rem + 2.2vw, 3rem);
+  background: linear-gradient(100deg, var(--night) 35%, var(--night-glow));
+  color: var(--white);
+}
+
+.feature-wide h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.feature-wide p {
+  max-width: 44rem;
+  color: var(--mist);
+}
+
+.feature-wide p + p {
+  margin-top: 0.75rem;
+}
+
+.feature-wide a {
+  color: var(--mint);
+}
+
+.feature-wide a:hover {
+  color: var(--mint-light);
+}
+
+.feature-wide :focus-visible {
+  outline-color: var(--mint);
+}
+
+@media (max-width: 40rem) {
+  .feature.feature-wide {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Screenshots: pairs side by side. Each one links to its file. */
 
 #features,
@@ -738,53 +781,6 @@ main {
   .screenshots {
     grid-template-columns: 1fr;
     gap: 2rem;
-  }
-}
-
-/* Coming soon */
-
-.coming {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  align-items: start;
-  padding: clamp(3rem, 2rem + 3.5vw, 5rem) var(--gutter);
-  background: linear-gradient(100deg, var(--blue) 35%, var(--blue-deep));
-}
-
-.coming h2 {
-  margin: 0;
-  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.coming p {
-  max-width: 36rem;
-  margin: 0 0 1rem;
-  font-size: 1.125rem;
-}
-
-.coming p:last-child {
-  margin: 0;
-}
-
-.coming a,
-.coming a:hover {
-  color: var(--white);
-}
-
-.coming a:hover {
-  text-decoration-thickness: 3px;
-}
-
-.coming :focus-visible {
-  outline-color: var(--white);
-}
-
-@media (max-width: 40rem) {
-  .coming {
-    grid-template-columns: 1fr;
   }
 }
 
