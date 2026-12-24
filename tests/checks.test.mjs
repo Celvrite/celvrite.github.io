@@ -218,6 +218,97 @@ const FAULTS = [
       return new Map(site).set("assets/screenshots/dark-source.webp", file);
     },
   ],
+  [
+    "English and French equivalent",
+    "command different in French",
+    () => edited("fr/telechargement/index.html", "sha256sum --check", "sha256sum"),
+  ],
+  [
+    "English and French equivalent",
+    "paragraph missing in the French download page",
+    () => edited("fr/telechargement/index.html", /<h3>macOS<\/h3>/, ""),
+  ],
+  [
+    "English and French equivalent",
+    "version missing in French",
+    () => edited("fr/nouveautes/index.html", "v0.1.1", "v0.1.0"),
+  ],
+  [
+    "English and French equivalent",
+    "different date in French",
+    () => edited("fr/nouveautes/index.html", "2026-12-24", "2026-12-25"),
+  ],
+  [
+    "English and French equivalent",
+    "language link to the home page",
+    () => edited("download/index.html", 'href="/fr/telechargement/"', 'href="/fr/"'),
+  ],
+  [
+    "English and French equivalent",
+    "hreflang to the home page",
+    () =>
+      edited(
+        "fr/nouveautes/index.html",
+        'hreflang="en" href="https://celvrite.github.io/whats-new/"',
+        'hreflang="en" href="https://celvrite.github.io/"',
+      ),
+  ],
+  [
+    "English and French equivalent",
+    "wrong lang on an inner page",
+    () => edited("fr/nouveautes/index.html", '<html lang="fr">', '<html lang="en">'),
+  ],
+  [
+    "English and French equivalent",
+    "sharing address of another page",
+    () =>
+      edited(
+        "download/index.html",
+        'og:url" content="https://celvrite.github.io/download/"',
+        'og:url" content="https://celvrite.github.io/"',
+      ),
+  ],
+  [
+    "download page without version",
+    "file name with a version",
+    () => edited("download/index.html", "_amd64.deb", "Celvrite_0.3.0_amd64.deb"),
+  ],
+  [
+    "download page without version",
+    "link to one release",
+    () => edited("fr/telechargement/index.html", "releases/latest", "releases/tag/v0.3.0"),
+  ],
+  [
+    "download page without version",
+    "French MSI missing",
+    () => edited("download/index.html", "_x64_fr-FR.msi", "_x64_en-US.msi"),
+  ],
+  [
+    "download page without version",
+    "word of the other language",
+    () => edited("download/index.html", "'FAILED'", "'ÉCHEC'"),
+  ],
+  [
+    "same menu everywhere",
+    "link missing on one page",
+    () =>
+      edited("fr/nouveautes/index.html", '<a href="/fr/telechargement/">Téléchargement</a>', ""),
+  ],
+  [
+    "same menu everywhere",
+    "current page not marked",
+    () => edited("download/index.html", ' aria-current="page"', ""),
+  ],
+  [
+    "no outside resource, security policy",
+    "inner page without policy",
+    () => edited("download/index.html", "default-src 'none'", "default-src *"),
+  ],
+  [
+    "internal links",
+    "missing section on an inner page",
+    () => edited("fr/telechargement/index.html", 'id="check"', 'id="x"'),
+  ],
   ["colors and contrast", "low contrast", () => edited(CSS, "--mist: #c3cde0", "--mist: #3044ef")],
   [
     "colors and contrast",

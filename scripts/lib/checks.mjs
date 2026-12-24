@@ -194,7 +194,7 @@ function checkPair(site, pair) {
       .map((e) => inEnglish(e.getAttribute("href")));
     // The only word that differs in a command: what it displays for a wrong file.
     const code = document
-      .querySelectorAll("code, time")
+      .querySelectorAll("pre, code, time")
       .map((e) => e.getAttribute("datetime") ?? e.text.replace("'ÉCHEC'", "'FAILED'"));
     const meta = document
       .querySelectorAll("meta")
@@ -476,6 +476,70 @@ export function checkOgImages(site) {
   return problems;
 }
 
+/**
+ * Download page: always the latest release, no version number (nothing to change when a
+ * version comes out), every kind of file, and the right word in the Windows command.
+ */
+export function checkDownload(site) {
+  const problems = [];
+  const names = [
+    "_x64-setup.exe",
+    "_x64_en-US.msi",
+    "_x64_fr-FR.msi",
+    "_amd64.deb",
+    ".x86_64.rpm",
+    "_amd64.AppImage",
+    "_universal.dmg",
+  ];
+  for (const [page, failure] of [
+    ["download/index.html", "'FAILED'"],
+    ["fr/telechargement/index.html", "'ÉCHEC'"],
+  ]) {
+    const html = text(site, page);
+    const version = html.match(/\b\d+\.\d+\.\d+\b|\bv\d+\.\d+|releases\/(?!latest")[\w/.-]*/);
+    if (version) problems.push(`${page}: "${version[0]}" depends on a version`);
+    const document = parse(html);
+    const button = document.querySelector("a.download")?.getAttribute("href");
+    if (button !== "https://github.com/EsyrisX/Celvrite/releases/latest") {
+      problems.push(`${page}: the button does not open the latest release`);
+    }
+    const listed = document.querySelectorAll(".files code").map((e) => e.text);
+    if (listed.join() !== names.join()) problems.push(`${page}: list of files incomplete`);
+    if (!document.querySelectorAll("pre").some((e) => e.text.includes(failure))) {
+      problems.push(`${page}: the Windows command must display ${failure}`);
+    }
+  }
+  return problems;
+}
+
+/** Same menu on every page of a language, and the current page marked in it. */
+export function checkMenu(site) {
+  const problems = [];
+  for (const language of ["en", "fr"]) {
+    const menus = PAIRS.map((pair) => {
+      const page = pair[language];
+      const links = parse(text(site, page)).querySelectorAll(".site-nav a");
+      const marked = links.filter((link) => link.hasAttribute("aria-current"));
+      const inMenu = links.some((link) => link.getAttribute("href") === addressOf(page));
+      const expected = inMenu ? [addressOf(page)] : [];
+      if (marked.map((link) => link.getAttribute("href")).join() !== expected.join()) {
+        problems.push(`${page}: the current page is not the one marked in the menu`);
+      }
+      const menu = links.map((link) => `${link.getAttribute("href")} ${link.text.trim()}`);
+      return { page, menu: menu.join(", ") };
+    });
+    for (const { page, menu } of menus) {
+      if (!menu || menu !== menus[0].menu) problems.push(`${page}: menu different`);
+    }
+    for (const pair of PAIRS.slice(1)) {
+      if (!menus[0].menu.includes(`${addressOf(pair[language])} `)) {
+        problems.push(`${pair[language]}: not in the menu`);
+      }
+    }
+  }
+  return problems;
+}
+
 /** What may be published, folder by folder: anything else in site/ is a mistake. */
 const PUBLISHED = [
   /^assets\/css\/[\w-]+\.css$/,
@@ -556,6 +620,8 @@ export const CHECKS = {
   "internal links": checkLinks,
   "no outside resource, security policy": checkResources,
   "English and French equivalent": checkLanguages,
+  "same menu everywhere": checkMenu,
+  "download page without version": checkDownload,
   "colors and contrast": checkColors,
   "motion stopped on request": checkMotion,
   "copied and converted files as listed": checkSources,
