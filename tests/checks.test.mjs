@@ -137,7 +137,7 @@ const FAULTS = [
   [
     "English and French equivalent",
     "navigation link different in French",
-    () => edited("fr/index.html", 'href="#screenshots"', 'href="#features"'),
+    () => edited("fr/index.html", 'href="/fr/nouveautes/"', 'href="/fr/telechargement/"'),
   ],
   [
     "English and French equivalent",

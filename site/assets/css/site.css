@@ -154,6 +154,13 @@ main:focus {
   border: 1px solid var(--night-line);
 }
 
+.site-nav [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--mint);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
 .language-link:hover {
   border-color: var(--mint);
 }
