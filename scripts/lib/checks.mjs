@@ -10,7 +10,13 @@ import { countText } from "../../site/assets/js/demo-timeline.js";
 import { composeOgSvg, OG_PAGES, OG_SIZE } from "../og-images.mjs";
 
 export const ORIGIN = "https://celvrite.github.io";
-export const PAGES = ["index.html", "fr/index.html", "404.html"];
+
+/** The same page in both languages. A new page is added here, and only here. */
+export const PAIRS = [
+  { en: "index.html", fr: "fr/index.html" },
+  { en: "download/index.html", fr: "fr/telechargement/index.html" },
+];
+export const PAGES = [...PAIRS.flatMap(({ en, fr }) => [en, fr]), "404.html"];
 
 /** Nothing but the files of the site, no inline script or style, no form. */
 export const CSP =
@@ -50,6 +56,16 @@ export const CONTRASTS = [
 const text = (site, path) => site.get(path).toString("utf8");
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const byExtension = (site, extension) => [...site.keys()].filter((p) => p.endsWith(extension));
+
+/** Address of a page ("fr/index.html" -> "/fr/"). */
+const addressOf = (page) => `/${page.replace(/index\.html$/, "")}`;
+
+/** English address of the same page: "/fr/telechargement/#check" -> "/download/#check". */
+function inEnglish(address) {
+  const [pathname, hash] = address.split("#");
+  const pair = PAIRS.find(({ fr }) => addressOf(fr) === pathname);
+  return (pair ? addressOf(pair.en) : pathname) + (hash === undefined ? "" : `#${hash}`);
+}
 
 /** File served for an address of the site ("/fr/" -> "fr/index.html"). */
 function servedFile(pathname) {
@@ -153,8 +169,14 @@ export function checkResources(site) {
 /** The only element that one language has and the other does not. */
 const FRENCH_ONLY = "p#.screenshots-language";
 
-/** Same structure, same outside links and same metadata in both languages. */
+/** Same structure, same links, same commands and same metadata in both languages. */
 export function checkLanguages(site) {
+  return PAIRS.flatMap((pair) =>
+    checkPair(site, pair).map((problem) => `${pair.en} / ${pair.fr}: ${problem}`),
+  );
+}
+
+function checkPair(site, pair) {
   const problems = [];
   const describe = (page) => {
     const document = parse(text(site, page), { comment: false });
@@ -166,18 +188,25 @@ export function checkLanguages(site) {
       .map((e) => e.getAttribute("href"));
     const images = document.querySelectorAll("img").map((e) => e.getAttribute("src"));
     const inside = document
-      .querySelectorAll("a[href^='#'], a[href^='/assets/']")
-      .map((e) => e.getAttribute("href"));
+      .querySelectorAll("a[href^='#'], a[href^='/']")
+      .filter((e) => !e.hasAttribute("hreflang"))
+      .map((e) => inEnglish(e.getAttribute("href")));
+    // The only word that differs in a command: what it displays for a wrong file.
+    const code = document
+      .querySelectorAll("code, time")
+      .map((e) => e.getAttribute("datetime") ?? e.text.replace("'ÉCHEC'", "'FAILED'"));
     const meta = document
       .querySelectorAll("meta")
       .map((e) => e.getAttribute("property") ?? e.getAttribute("name") ?? "");
-    return { document, body, outside, inside, images, meta };
+    return { document, body, outside, inside, code, images, meta };
   };
-  const pages = { en: describe("index.html"), fr: describe("fr/index.html") };
+  const pages = { en: describe(pair.en), fr: describe(pair.fr) };
   const only = pages.fr.body.indexOf(FRENCH_ONLY);
-  if (only < 0) problems.push("fr: the note about the language of the screenshots is missing");
-  else pages.fr.body.splice(only, 1);
-  for (const part of ["body", "outside", "inside", "images", "meta"]) {
+  if (only >= 0) pages.fr.body.splice(only, 1);
+  else if (pages.fr.images.some((src) => src.startsWith("/assets/screenshots/"))) {
+    problems.push("fr: the note about the language of the screenshots is missing");
+  }
+  for (const part of ["body", "outside", "inside", "code", "images", "meta"]) {
     const { [part]: en } = pages.en;
     const { [part]: fr } = pages.fr;
     const at = Array.from({ length: Math.max(en.length, fr.length) }, (_, i) => i).find(
@@ -187,7 +216,8 @@ export function checkLanguages(site) {
       problems.push(`the two languages differ (${part}): "${en[at]}" / "${fr[at]}"`);
     }
   }
-  const addresses = { en: `${ORIGIN}/`, fr: `${ORIGIN}/fr/`, "x-default": `${ORIGIN}/` };
+  const [en, fr] = [pair.en, pair.fr].map((page) => ORIGIN + addressOf(page));
+  const addresses = { en, fr, "x-default": en };
   for (const [language, { document }] of Object.entries(pages)) {
     const other = language === "en" ? "fr" : "en";
     if (document.querySelector("html").getAttribute("lang") !== language) {
@@ -198,6 +228,8 @@ export function checkLanguages(site) {
     ) {
       problems.push(`${language}: wrong canonical address`);
     }
+    const shared = document.querySelector("meta[property='og:url']")?.getAttribute("content");
+    if (shared !== addresses[language]) problems.push(`${language}: wrong og:url`);
     for (const [code, address] of Object.entries(addresses)) {
       const link = document.querySelector(`link[rel='alternate'][hreflang='${code}']`);
       if (link?.getAttribute("href") !== address) problems.push(`${language}: hreflang ${code}`);

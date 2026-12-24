@@ -1,6 +1,6 @@
 /*
- * Celvrite website. One fixed appearance, no theme switch: night blue for the hero and
- * the footer, white for the sections in between.
+ * Celvrite website. One fixed appearance, no theme switch: night blue at the top of each
+ * page and for the footer, white in between.
  *
  * Every color is a variable of :root: `pnpm check:site` refuses a color written
  * anywhere else, and measures the contrast of the pairs listed in
@@ -809,6 +809,155 @@ main {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Inner pages: a short night header, then one topic per row, title on the left. */
+
+.home-link {
+  display: block;
+}
+
+.page-head {
+  padding: clamp(2rem, 1rem + 4vw, 4.5rem) var(--gutter) clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  background: radial-gradient(ellipse 55% 90% at 88% 60%, var(--night-glow), var(--night));
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.page-head p {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  color: var(--mist);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+}
+
+.page-head .download {
+  margin-top: 2rem;
+}
+
+.topics {
+  padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) clamp(3.5rem, 2rem + 5vw, 6rem);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.topics a {
+  color: var(--blue);
+}
+
+.topics :focus-visible {
+  outline-color: var(--blue);
+}
+
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2rem, 1.25rem + 2.5vw, 3.25rem) 0;
+}
+
+.topic + .topic {
+  border-top: 1px solid var(--ink-line);
+}
+
+.topic h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.topic h3 {
+  margin: 1.75rem 0 0.4rem;
+  font-size: 1.125rem;
+}
+
+.topic p {
+  max-width: 44rem;
+  margin: 0 0 1rem;
+}
+
+.topic > div > :first-child {
+  margin-top: 0;
+}
+
+.topic > div > :last-child {
+  margin-bottom: 0;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/* A long command wraps: nothing to scroll, and copying it gives one line. */
+pre {
+  max-width: 52rem;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--night);
+  color: var(--app-text);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.files,
+.facts {
+  max-width: 52rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.files li,
+.facts div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 0.7rem 0;
+}
+
+.files li {
+  grid-template-columns: 11rem 13rem 1fr;
+}
+
+.files li + li,
+.facts div + div {
+  border-top: 1px solid var(--ink-line);
+}
+
+.files span {
+  color: var(--ink-soft);
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+@media (max-width: 62rem) {
+  .topic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .files li,
+  .facts div {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* 404 */

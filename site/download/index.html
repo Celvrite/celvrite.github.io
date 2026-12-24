@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Download Celvrite for Windows, Linux and macOS</title>
+    <meta
+      name="description"
+      content="Which file to choose for Windows, Linux and macOS, how to check it, install it, update it and uninstall it."
+    />
+    <meta name="theme-color" content="#0C1930" />
+    <link rel="canonical" href="https://celvrite.github.io/download/" />
+    <link rel="alternate" hreflang="en" href="https://celvrite.github.io/download/" />
+    <link rel="alternate" hreflang="fr" href="https://celvrite.github.io/fr/telechargement/" />
+    <link rel="alternate" hreflang="x-default" href="https://celvrite.github.io/download/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Celvrite" />
+    <meta property="og:title" content="Download Celvrite for Windows, Linux and macOS" />
+    <meta
+      property="og:description"
+      content="Which file to choose for Windows, Linux and macOS, how to check it, install it, update it and uninstall it."
+    />
+    <meta property="og:url" content="https://celvrite.github.io/download/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:image" content="https://celvrite.github.io/assets/og/og-en.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Celvrite logo with the words: One Markdown file, two ways to write it."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="home-link" href="/"
+        ><img
+          class="site-logo"
+          src="/assets/brand/logo-dark.svg"
+          alt="Celvrite"
+          width="886"
+          height="280"
+      /></a>
+      <a class="language-link" href="/fr/telechargement/" lang="fr" hreflang="fr">Français</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/download/" aria-current="page">Download</a>
+        <a href="https://github.com/EsyrisX/Celvrite">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <div class="page-head">
+        <h1>Download Celvrite</h1>
+        <p>
+          All the files are on the page of the latest release. Choose yours by the end of its name.
+        </p>
+        <a class="download" href="https://github.com/EsyrisX/Celvrite/releases/latest"
+          >Open the latest release</a
+        >
+      </div>
+      <div class="topics">
+        <section class="topic" aria-labelledby="files">
+          <h2 id="files">Which file?</h2>
+          <div>
+            <ul class="files">
+              <li>
+                <strong>Windows</strong><code>_x64-setup.exe</code
+                ><span>Recommended. In English or French, like Windows.</span>
+              </li>
+              <li>
+                <strong>Windows</strong><code>_x64_en-US.msi</code
+                ><span>MSI installer in English</span>
+              </li>
+              <li>
+                <strong>Windows</strong><code>_x64_fr-FR.msi</code
+                ><span>MSI installer in French</span>
+              </li>
+              <li>
+                <strong>Debian, Ubuntu</strong><code>_amd64.deb</code
+                ><span>Debian 12, Ubuntu 22.04 or later</span>
+              </li>
+              <li>
+                <strong>Fedora, openSUSE</strong><code>.x86_64.rpm</code
+                ><span>glibc 2.34 or later</span>
+              </li>
+              <li>
+                <strong>Other Linux</strong><code>_amd64.AppImage</code
+                ><span>glibc 2.35 or later</span>
+              </li>
+              <li>
+                <strong>macOS</strong><code>_universal.dmg</code
+                ><span>Intel and Apple Silicon. Not tested by hand yet.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="linux">
+          <h2 id="linux">Linux requirements</h2>
+          <div>
+            <p>
+              The .deb and .rpm packages need glibc 2.34 or later and WebKitGTK 4.1 from the
+              distribution. The AppImage needs glibc 2.35 or later and includes WebKitGTK.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="warnings">
+          <h2 id="warnings">Security warnings</h2>
+          <div>
+            <p>Before you go past a warning, <a href="#check">check your download</a>.</p>
+            <h3>Windows</h3>
+            <p>
+              The installers are not signed yet. If SmartScreen shows “Windows protected your PC”,
+              click <strong>More info</strong>, then <strong>Run anyway</strong>.
+            </p>
+            <h3>macOS</h3>
+            <p>
+              The application is neither signed nor notarized. If macOS refuses to open it, go to
+              <strong>System Settings &gt; Privacy &amp; Security</strong> and click
+              <strong>Open Anyway</strong>. On older versions, right click the application and
+              choose <strong>Open</strong>.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="check">
+          <h2 id="check">Check your download (SHA-256)</h2>
+          <div>
+            <p>
+              Download <code>SHA256SUMS.txt</code> from the same release, into the same folder, then
+              run the command for your system
+              <strong>in the folder that contains the downloaded files</strong>. Each file present
+              must show “OK”.
+            </p>
+            <h3>Windows (PowerShell)</h3>
+            <p>For example, go to the Downloads folder first:</p>
+            <pre><code>cd $HOME\Downloads</code></pre>
+            <pre><code>Get-Content .\SHA256SUMS.txt | ForEach-Object { $h, $f = $_ -split '\s+', 2; $f = $f.TrimStart('*'); if (Test-Path $f) { "{0}: {1}" -f $f, $(if ((Get-FileHash $f -Algorithm SHA256).Hash -eq $h) { 'OK' } else { 'FAILED' }) } }</code></pre>
+            <h3>Linux</h3>
+            <pre><code>sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre>
+            <h3>macOS</h3>
+            <pre><code>shasum -a 256 --check --ignore-missing SHA256SUMS.txt</code></pre>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="update">
+          <h2 id="update">Update</h2>
+          <div>
+            <p>
+              Install the new version over the previous one, with the same kind of installer. For
+              the AppImage, replace the file. Your settings, recent files and recovery copies are
+              kept. Celvrite does not check for updates by itself.
+            </p>
+            <p>
+              Coming from Velin, the former name of Celvrite? Follow
+              <a href="https://github.com/EsyrisX/Celvrite#upgrading-from-velin"
+                >Upgrading from Velin</a
+              >.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="uninstall">
+          <h2 id="uninstall">Uninstall</h2>
+          <div>
+            <dl class="facts">
+              <div>
+                <dt>Windows</dt>
+                <dd>
+                  Settings &gt; Apps &gt; Installed apps, then Celvrite &gt; Uninstall. The
+                  uninstaller of the .exe offers to delete the application data as well.
+                </dd>
+              </div>
+              <div>
+                <dt>Debian, Ubuntu</dt>
+                <dd><code>sudo apt remove celvrite</code></dd>
+              </div>
+              <div>
+                <dt>Fedora</dt>
+                <dd><code>sudo dnf remove celvrite</code></dd>
+              </div>
+              <div>
+                <dt>openSUSE</dt>
+                <dd><code>sudo zypper remove celvrite</code></dd>
+              </div>
+              <div>
+                <dt>AppImage</dt>
+                <dd>Delete the file.</dd>
+              </div>
+              <div>
+                <dt>macOS</dt>
+                <dd>Quit Celvrite, then move it from the Applications folder to the Trash.</dd>
+              </div>
+            </dl>
+            <p>
+              Your documents are not touched. Celvrite's own data stays in folders named
+              <code>io.github.esyrisx.celvrite</code>, which you can delete:
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Windows</dt>
+                <dd><code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code></dd>
+              </div>
+              <div>
+                <dt>Linux</dt>
+                <dd>
+                  <code>~/.config</code>, <code>~/.local/share</code> and <code>~/.cache</code>
+                </dd>
+              </div>
+              <div>
+                <dt>macOS</dt>
+                <dd>
+                  <code>~/Library/Application Support</code>, <code>~/Library/Logs</code>,
+                  <code>~/Library/Caches</code> and <code>~/Library/WebKit</code>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <ul class="footer-list">
+        <li>by EsyrisX</li>
+        <li><a href="https://github.com/EsyrisX/Celvrite/blob/main/LICENSE">MIT License</a></li>
+        <li><a href="https://github.com/EsyrisX/Celvrite">Source code on GitHub</a></li>
+      </ul>
+      <p>The Celvrite name and logo are reserved.</p>
+    </footer>
+  </body>
+</html>
