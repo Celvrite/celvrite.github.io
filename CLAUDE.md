@@ -5,8 +5,11 @@ de Celvrite. À lire avant chaque session, avec `HANDOVER.md` (état actuel).
 
 ## Le projet
 
-Site de [Celvrite](https://github.com/EsyrisX/Celvrite), publié par GitHub Pages sur
+Site de [Celvrite](https://github.com/EsyrisX/Celvrite), publié sur
 <https://celvrite.github.io>. HTML, CSS et un peu de JavaScript purs, servis tels quels.
+
+**Seul le dossier `site/` est publié**, par `.github/workflows/publish.yml`, depuis `main`
+seulement. Tout le reste (scripts, tests, documents) reste dans le dépôt.
 
 ## Règles non négociables
 
@@ -19,8 +22,8 @@ Site de [Celvrite](https://github.com/EsyrisX/Celvrite), publié par GitHub Page
    tiers, ni mesure d'audience, ni cookie. La CSP de chaque page l'impose.
 4. **Ni framework, ni générateur, ni étape de construction.** Les outils de contrôle sont
    des dépendances de développement seulement.
-5. **Les images d'identité** (`assets/brand/`) restent identiques à celles du dépôt
-   Celvrite. Tout fichier copié ou converti est inscrit dans `assets/SOURCES.md`.
+5. **Les images d'identité** (`site/assets/brand/`) restent identiques à celles du dépôt
+   Celvrite. Tout fichier copié ou converti est inscrit dans `SOURCES.md`.
 
 ## Méthode
 
@@ -64,11 +67,15 @@ pnpm screenshots  # captures : PNG de Celvrite convertis en WebP sans perte
   exception : la mention « Interface affichée en anglais » (`FRENCH_ONLY`).
 - Nouvelles captures : changer l'étiquette, le commit et les empreintes en tête de
   `scripts/screenshots.mjs`, puis lancer `pnpm screenshots`.
+- Une nouvelle page s'ajoute à `PAGES`, une nouvelle sorte de fichier à `PUBLISHED`
+  (`scripts/lib/checks.mjs`).
+- Workflows : actions épinglées par SHA, droits minimaux ; seul le travail `deploy` peut
+  publier (contrôlé).
 - Un nouveau contrôle est accompagné d'un test qui introduit la faute.
 
 ## Git
 
-- `main` = **le site en ligne**. La supervision l'avance seulement après la vérification
+- `main` = **le site en ligne** : tout envoi sur `main` le publie. La supervision l'avance seulement après la vérification
   d'EsyrisX.
 - Le développeur commite en local sur `develop`, un commit par tâche, message préfixé
   (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`). Il ne fait jamais de `git push`, ne crée

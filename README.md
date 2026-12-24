@@ -7,16 +7,21 @@ The home page, in English and French, presents Celvrite with an animated demonst
 its two modes, its features and its screenshots. It works without JavaScript, and nothing
 moves for visitors who asked their system for less motion.
 
-Plain HTML, CSS and a little JavaScript, served as is by GitHub Pages: no framework, no
-build step. The pages load nothing from other sites: no CDN, no web font, no analytics,
-no cookie. A content security policy in each page enforces it.
+Plain HTML, CSS and a little JavaScript: no framework, no build step. The pages load nothing
+from other sites: no CDN, no web font, no analytics, no cookie. A content security policy in
+each page enforces it.
 
-| Path                          | Content                                                                          |
-| ----------------------------- | -------------------------------------------------------------------------------- |
-| `index.html`, `fr/index.html` | Home page in English and in French                                               |
-| `404.html`                    | Missing page, in both languages                                                  |
-| `assets/`                     | Styles, scripts and images; [`SOURCES.md`](assets/SOURCES.md) gives their origin |
-| `scripts/`, `tests/`          | Development tools, never loaded by the pages                                     |
+| Path                                    | Content                              |
+| --------------------------------------- | ------------------------------------ |
+| `site/`                                 | The published site, and nothing else |
+| `site/index.html`, `site/fr/index.html` | Home page in English and in French   |
+| `site/404.html`                         | Missing page, in both languages      |
+| `site/assets/`                          | Styles, scripts and images           |
+| [`SOURCES.md`](SOURCES.md)              | Origin of the images                 |
+| `scripts/`, `tests/`                    | Development tools, not published     |
+
+GitHub Actions publishes `site/` from the `main` branch, once the checks pass
+([`publish.yml`](.github/workflows/publish.yml)).
 
 ## See the site locally
 
@@ -36,7 +41,7 @@ pnpm check
 
 `pnpm check` runs Prettier, `html-validate`, the checks of this site (internal links, no
 outside resource, equivalent languages, contrast, reduced motion, demonstration, files copied from Celvrite,
-screenshots, sharing images) and the tests of these checks. GitHub Actions runs the same command on every branch.
+screenshots, sharing images, content of `site/`, workflows) and the tests of these checks. GitHub Actions runs the same command on every branch.
 
 `pnpm og` writes the sharing images again after a change to a headline or to the logo.
 `pnpm screenshots` downloads the screenshots of the Celvrite repository again and converts

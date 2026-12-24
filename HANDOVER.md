@@ -1,72 +1,90 @@
 # HANDOVER
 
-État du site à la fin de l'étape 3 (23/12/2026), dernière étape de la partie 1.
+État du site à la fin de l'étape 4 (24/12/2026). Réécrit à la fin de chaque étape.
 
-## Partie 1 : page d'accueil bilingue
+La partie 1 (étapes 1 à 3, page d'accueil bilingue) est en ligne depuis le 23/12/2026
+(`3c25138`).
 
-- [x] **Étape 1** : dépôt, contrôles, bandeau, pied de page, 404. Acceptée (`5ee4e0b`).
-- [x] **Étape 2** : points forts, captures, encart PMD, responsive. Acceptée (`c31d97b`).
-- [x] **Étape 3** : démonstration animée, animations, accessibilité, mesures. En attente de
-      revue.
+## Partie 2 : téléchargement, documentation, nouveautés
 
-## Vérifier le site
+- [x] **Étape 4** : dossier `site/`, workflow de publication, carte « Export PMD » à la place
+      de l'encart « Bientôt ». En attente de revue. **Mise en ligne seule**, avant la suite.
+- [ ] **Étape 5** : pages Téléchargement et Nouveautés, menu, parité des nouvelles pages.
+- [ ] **Étape 6** : page Documentation, règle de mise à jour à chaque sortie de Celvrite dans
+      `CLAUDE.md`, contrôle complet et mesures.
 
-1. `node scripts/preview.mjs`, puis <http://localhost:8080/> et <http://localhost:8080/fr/>.
-2. Descendre jusqu'à la démonstration : elle se joue une fois (environ 12 s). Essayer
-   Pause, Rejouer et le changement de mode, à la souris puis au clavier (Tab, Entrée).
-3. Activer « réduire les animations » dans le système : rien ne bouge, la démonstration
-   montre son état final.
-4. `pnpm install`, puis `pnpm check`.
+Les étapes 5 et 6 attendent chacune la validation d'EsyrisX.
 
-## Mise en ligne
+## Mise en ligne de l'étape 4 : bascule de GitHub Pages
 
-Il reste la revue de la supervision, puis la vérification visuelle d'EsyrisX. La
-supervision avance ensuite `main`, que GitHub Pages publie. À vérifier alors en ligne : les
-deux pages, une adresse inexistante (404), le bouton de téléchargement, l'aperçu de partage.
+À faire une seule fois. Les étapes 3 et 4 se suivent **à une minute près** : la
+documentation de GitHub ne dit pas ce que devient le site déjà en ligne entre les deux.
 
-GitHub Pages publie tout le dépôt (`.nojekyll`), pas seulement le site : `README.md`,
-`CLAUDE.md`, `HANDOVER.md`, `LICENSE`, `package.json`, `pnpm-lock.yaml`, `scripts/`,
-`tests/` et `assets/SOURCES.md` auront une adresse. Tout est déjà public sur GitHub, sans
-donnée personnelle ni secret. **À décider par EsyrisX** : laisser ainsi (proposé), ou publier
-par un workflow GitHub Actions qui n'envoie que les pages et `assets/`.
+1. **Supervision** : vérifier que la CI de `develop` est verte, et préparer l'avance de
+   `main` sans la pousser.
+2. **EsyrisX** : ouvrir le dépôt `celvrite/celvrite.github.io`, Settings > Pages, et
+   s'arrêter à « Build and deployment ». Prévenir la supervision.
+3. **EsyrisX** : dans « Source », remplacer « Deploy from a branch » par « GitHub Actions ».
+   Ne choisir aucun des modèles proposés.
+4. **Supervision, aussitôt** : pousser `main`. Le workflow « Publish » démarre seul (onglet
+   Actions) : check, package, deploy.
+5. **EsyrisX** : dans Settings > Environments > `github-pages`, vérifier que seule la branche
+   `main` peut publier (« Deployment branches and tags »).
+6. **Vérifier en ligne**, sans cache (Ctrl+F5) :
+   - <https://celvrite.github.io/> et <https://celvrite.github.io/fr/> montrent la carte
+     « PMD export » / « Export PMD » ;
+   - <https://celvrite.github.io/inexistant> montre la page 404 bilingue ;
+   - <https://celvrite.github.io/package.json> et <https://celvrite.github.io/HANDOVER.md>
+     répondent par cette même page 404 ;
+   - le bouton de téléchargement mène à la dernière release.
+
+**Jamais dans l'autre ordre** : pousser `main` d'abord publierait la racine du dépôt, qui n'a
+plus d'`index.html`.
+
+**Si le workflow échoue** : si `deploy` refuse la branche, corriger la règle de l'étape 5,
+puis relancer (Actions > Publish > Run workflow, branche `main`).
+
+**Retour en arrière** : la supervision pousse sur `main` l'annulation de chaque commit
+(`git revert --no-edit 3c25138..main`, sans réécrire l'historique), puis EsyrisX remet la
+source sur « Deploy from a branch », `main`, `/ (root)`.
+
+Ensuite, chaque avance de `main` publie le site, sans autre réglage.
+
+## Décisions pour les étapes 5 et 6 (EsyrisX, 24/12/2026)
+
+- Plan et textes validés. Adresses : `/download/`, `/docs/`, `/whats-new/` et
+  `/fr/telechargement/`, `/fr/documentation/`, `/fr/nouveautes/`.
+- Le bouton de l'accueil garde `releases/latest`. Le lien « Aide à l'installation » ira vers
+  la page Téléchargement à l'étape 5 ; d'ici là, il mène au README de Celvrite.
+- Page Téléchargement : les deux MSI. Vérification SHA-256 sous Windows par la commande
+  fournie par EsyrisX, qui contrôle chaque fichier présent ; il la teste avant la mise en
+  ligne de la page.
+- Page Nouveautés : dates et résumés tirés des pages de release, pas du CHANGELOG ; lien vers
+  le CHANGELOG en fin de page. La 0.1.2 n'apparaît pas.
+- Captures de la `v0.2.0` et apparence fixe gardées.
 
 ## Mesures (octets, non compressés)
 
 | Page     | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
 | -------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
-| Anglais  | 14 420 | 16 568 | 9 474      | 5 728 | 158 890  | 46 190            | 205 080 |
-| Français | 15 180 | 16 568 | 9 474      | 5 728 | 158 890  | 46 950            | 205 840 |
-| 404      | 1 356  | 16 568 | 0          | 4 846 | 0        | 22 770            | 22 770  |
-
-Mesuré dans Chrome à 1440 et 360 px de large. Aucune police, aucune dépendance chargée.
+| Anglais  | 14 639 | 16 594 | 9 461      | 5 728 | 158 890  | 46 422            | 205 312 |
+| Français | 15 429 | 16 594 | 9 461      | 5 728 | 158 890  | 47 212            | 206 102 |
+| 404      | 1 356  | 16 594 | 0          | 4 846 | 0        | 22 796            | 22 796  |
 
 ## Validation
 
-| Niveau                                               | Statut                          |
-| ---------------------------------------------------- | ------------------------------- |
-| Contrôles automatiques (local)                       | réussi (`pnpm check`, 57 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 3      |
-| Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX           |
-
-Vu par le développeur dans Chrome 159, Firefox 155 et WebKit 26.6 (moteur de Safari), sous
-Linux : déroulement de la démonstration, apparitions, mouvement réduit, défilement
-horizontal.
+| Niveau                                               | Statut                                          |
+| ---------------------------------------------------- | ----------------------------------------------- |
+| Contrôles automatiques (local)                       | réussi (`pnpm check`, 68 tests ; `actionlint`)  |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 4                      |
+| Publication par GitHub Actions                       | non exécutée (seulement possible depuis `main`) |
+| Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX                           |
 
 ## Limites connues
 
+- Le workflow de publication n'a jamais tourné : seule l'archive qu'il envoie a été simulée
+  (identique à `site/`, 22 fichiers).
 - Aucun vrai lecteur d'écran essayé, ni Safari sur Mac ou iPhone, ni téléphone réel.
-- Le contraste du texte posé sur un dégradé est calculé sur ses deux couleurs extrêmes, pas
-  mesuré à l'écran.
-- La démonstration est un dessin simplifié : pas de point de modification sur l'onglet, une
-  partie seulement des boutons.
-- Le raccourci montré est Ctrl+E, aussi pour les visiteurs sur Mac (Cmd+E chez eux).
-- Sur téléphone, les captures sont petites : il faut ouvrir l'image pour la lire.
-- La page `releases/latest` n'a pas pu être ouverte depuis l'environnement du développeur.
+- Le contraste du texte posé sur un dégradé est calculé sur ses deux couleurs extrêmes.
+- La démonstration est un dessin simplifié et montre Ctrl+E, aussi pour les visiteurs sur Mac.
 - Une CSP en `<meta>` ne peut pas interdire l'affichage du site dans un cadre.
-
-## Pistes pour une partie 2 (rien n'est décidé)
-
-- Page d'installation par système, avec les avertissements de Windows et de macOS.
-- Captures de l'interface en français, ou faites sous Windows.
-- Encart PMD à revoir quand l'export sera publié.
-- Note sous le bouton à revoir quand les installateurs seront signés ou macOS testé.
