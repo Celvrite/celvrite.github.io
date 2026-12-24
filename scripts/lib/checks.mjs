@@ -513,6 +513,31 @@ export function checkDownload(site) {
   return problems;
 }
 
+/**
+ * Documentation: the table of contents lists every section, in order, with the name of its
+ * title; nine sections, and the fifteen shortcuts of the README of Celvrite.
+ */
+export function checkDocs(site) {
+  const problems = [];
+  const name = (element) => element.text.replace(/\s+/g, " ").trim();
+  for (const page of ["docs/index.html", "fr/documentation/index.html"]) {
+    const document = parse(text(site, page));
+    const listed = document
+      .querySelectorAll(".toc a")
+      .map((link) => `${link.getAttribute("href")} ${name(link)}`);
+    const sections = document
+      .querySelectorAll(".topic h2")
+      .map((title) => `#${title.id} ${name(title)}`);
+    if (sections.length !== 9) problems.push(`${page}: ${sections.length} sections instead of 9`);
+    if (listed.join() !== sections.join()) {
+      problems.push(`${page}: the table of contents does not match the sections`);
+    }
+    const shortcuts = document.querySelectorAll(".shortcuts tbody tr").length;
+    if (shortcuts !== 15) problems.push(`${page}: ${shortcuts} shortcuts instead of 15`);
+  }
+  return problems;
+}
+
 /** Same menu on every page of a language, and the current page marked in it. */
 export function checkMenu(site) {
   const problems = [];
@@ -623,6 +648,7 @@ export const CHECKS = {
   "English and French equivalent": checkLanguages,
   "same menu everywhere": checkMenu,
   "download page without version": checkDownload,
+  "documentation complete": checkDocs,
   "colors and contrast": checkColors,
   "motion stopped on request": checkMotion,
   "copied and converted files as listed": checkSources,

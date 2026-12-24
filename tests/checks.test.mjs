@@ -309,6 +309,45 @@ const FAULTS = [
     "missing section on an inner page",
     () => edited("fr/telechargement/index.html", 'id="check"', 'id="x"'),
   ],
+  [
+    "documentation complete",
+    "section missing from the contents",
+    () => edited("docs/index.html", /<li><a href="#privacy">.*?<\/li>/, ""),
+  ],
+  [
+    "documentation complete",
+    "title changed, not the contents",
+    () => edited("fr/documentation/index.html", ">Vie privée</h2>", ">Données</h2>"),
+  ],
+  [
+    "documentation complete",
+    "shortcut missing",
+    () => edited("docs/index.html", /<tr>\s*<th scope="row"><kbd>Ctrl\+W<\/kbd>[\s\S]*?<\/tr>/, ""),
+  ],
+  [
+    "English and French equivalent",
+    "different anchor in French",
+    () =>
+      edited("fr/documentation/index.html", /#exports"|id="exports"/g, (found) =>
+        found.replace("exports", "formats"),
+      ),
+  ],
+  [
+    "English and French equivalent",
+    "row of losses missing in French",
+    () =>
+      edited(
+        "fr/documentation/index.html",
+        /<tr>\s*<th scope="row">Images distantes[\s\S]*?<\/tr>/,
+        "",
+      ),
+  ],
+  [
+    "English and French equivalent",
+    "link to another section",
+    () =>
+      edited("fr/documentation/index.html", "telechargement/#warnings", "telechargement/#check"),
+  ],
   ["colors and contrast", "low contrast", () => edited(CSS, "--mist: #c3cde0", "--mist: #3044ef")],
   [
     "colors and contrast",
