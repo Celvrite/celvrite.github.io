@@ -826,7 +826,7 @@ main {
 
 .page-head {
   padding: clamp(2rem, 1rem + 4vw, 4.5rem) var(--gutter) clamp(2.5rem, 1.5rem + 4vw, 5rem);
-  background: radial-gradient(ellipse 55% 90% at 88% 60%, var(--night-glow), var(--night));
+  background: radial-gradient(ellipse 55% 50% at 88% 50%, var(--night-glow), var(--night));
 }
 
 .page-head h1 {
