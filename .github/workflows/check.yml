@@ -1,9 +1,12 @@
-# Checks of the site, on every branch. Publishes nothing: GitHub Pages serves `main`.
+# Checks of the site, on every branch. Publishes nothing. On `main`, publish.yml runs this
+# same workflow before publishing.
 name: Check
 
 on:
   push:
+    branches-ignore: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read

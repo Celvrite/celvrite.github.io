@@ -5,6 +5,7 @@
  */
 import { createHash } from "node:crypto";
 import { parse } from "node-html-parser";
+import { parse as parseYaml } from "yaml";
 import { countText } from "../../site/assets/js/demo-timeline.js";
 import { composeOgSvg, OG_PAGES, OG_SIZE } from "../og-images.mjs";
 
@@ -459,7 +460,65 @@ export function checkPublished(site) {
     .map((path) => `site/${path}: not a file to publish`);
 }
 
+/**
+ * Workflows: actions pinned by commit, minimal permissions, and a publication that sends
+ * site/ only, from `main` only, after the checks.
+ */
+export function checkWorkflows(site) {
+  const problems = [];
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const folder = "../.github/workflows/";
+  for (const path of [...site.keys()].filter((p) => p.startsWith(folder))) {
+    const name = path.slice(folder.length);
+    const workflow = parseYaml(text(site, path));
+    const publishes = name === "publish.yml";
+    if (!same(workflow.permissions, publishes ? {} : { contents: "read" })) {
+      problems.push(`${name}: default permissions too wide`);
+    }
+    for (const [id, job] of Object.entries(workflow.jobs)) {
+      const deploys = publishes && id === "deploy";
+      const allowed = deploys ? { pages: "write", "id-token": "write" } : { contents: "read" };
+      if (job.permissions ? !same(job.permissions, allowed) : publishes) {
+        problems.push(`${name}: permissions of the job "${id}"`);
+      }
+      for (const { uses } of [job, ...(job.steps ?? [])]) {
+        if (uses && !uses.startsWith("./") && !/@[0-9a-f]{40}$/.test(uses)) {
+          problems.push(`${name}: ${uses} is not pinned by commit`);
+        }
+        if (!deploys && uses?.startsWith("actions/deploy-pages@")) {
+          problems.push(`${name}: publishes from the job "${id}"`);
+        }
+      }
+    }
+  }
+  const path = `${folder}publish.yml`;
+  if (!site.has(path)) return [...problems, "publish.yml: missing"];
+  const { on, jobs } = parseYaml(text(site, path));
+  if (!same(on, { push: { branches: ["main"] }, workflow_dispatch: null })) {
+    problems.push("publish.yml: must start on main only, or by hand");
+  }
+  if (jobs.check?.if !== "github.ref == 'refs/heads/main'") {
+    problems.push("publish.yml: a manual run outside main is not refused");
+  }
+  if (
+    jobs.check?.uses !== "./.github/workflows/check.yml" ||
+    jobs.package?.needs !== "check" ||
+    jobs.deploy?.needs !== "package"
+  ) {
+    problems.push("publish.yml: must check, then package, then deploy");
+  }
+  if (jobs.deploy?.environment?.name !== "github-pages") {
+    problems.push("publish.yml: must use the github-pages environment");
+  }
+  const upload = jobs.package?.steps?.find((step) =>
+    step.uses?.startsWith("actions/upload-pages-artifact@"),
+  );
+  if (!same(upload?.with, { path: "site" })) problems.push("publish.yml: must send site/ only");
+  return problems;
+}
+
 export const CHECKS = {
+  "safe publication": checkWorkflows,
   "only the site is published": checkPublished,
   "internal links": checkLinks,
   "no outside resource, security policy": checkResources,

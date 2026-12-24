@@ -22,7 +22,38 @@ function without(path) {
 const LOGO = 'src="/assets/brand/logo-dark.svg"';
 const CSS = "assets/css/site.css";
 
+const PUBLISH = "../.github/workflows/publish.yml";
+const CHECK = "../.github/workflows/check.yml";
+
 const FAULTS = [
+  ["safe publication", "whole repository", () => edited(PUBLISH, "path: site", "path: .")],
+  [
+    "safe publication",
+    "from any branch",
+    () => edited(PUBLISH, "branches: [main]", "branches: ['**']"),
+  ],
+  [
+    "safe publication",
+    "manual run from any branch",
+    () => edited(PUBLISH, "if: github.ref == 'refs/heads/main'", "if: true"),
+  ],
+  ["safe publication", "without the checks", () => edited(PUBLISH, "    needs: check\n", "")],
+  [
+    "safe publication",
+    "too many permissions",
+    () => edited(PUBLISH, "contents: read", "contents: write"),
+  ],
+  [
+    "safe publication",
+    "permissions by default",
+    () => edited(CHECK, "contents: read", "contents: write"),
+  ],
+  [
+    "safe publication",
+    "action not pinned",
+    () => edited(PUBLISH, /deploy-pages@[0-9a-f]+/, "deploy-pages@v5"),
+  ],
+  ["safe publication", "no workflow", () => without(PUBLISH)],
   [
     "only the site is published",
     "working document",
