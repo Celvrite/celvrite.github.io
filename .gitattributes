@@ -3,5 +3,5 @@
 *.png binary
 *.webp binary
 *.ico binary
-# Identity files: exact bytes, compared with assets/SOURCES.md.
-assets/brand/** -text
+# Identity files: exact bytes, compared with SOURCES.md.
+site/assets/brand/** -text

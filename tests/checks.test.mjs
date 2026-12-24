@@ -23,6 +23,17 @@ const LOGO = 'src="/assets/brand/logo-dark.svg"';
 const CSS = "assets/css/site.css";
 
 const FAULTS = [
+  [
+    "only the site is published",
+    "working document",
+    () => new Map(site).set("HANDOVER.md", Buffer.from("# HANDOVER")),
+  ],
+  [
+    "only the site is published",
+    "hidden file",
+    () => new Map(site).set("assets/js/.env", Buffer.from("A=1")),
+  ],
+  ["only the site is published", "unknown page", () => new Map(site).set("old.html", Buffer.of())],
   ["internal links", "missing file", () => without("assets/js/site.js")],
   ["internal links", "missing anchor", () => edited("index.html", 'id="content"', 'id="other"')],
   ["internal links", "relative address", () => edited("404.html", LOGO, 'src="assets/x.svg"')],

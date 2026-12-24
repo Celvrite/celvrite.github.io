@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { countText, DURATION, stateAt, typingTimes } from "../assets/js/demo-timeline.js";
+import { countText, DURATION, stateAt, typingTimes } from "../site/assets/js/demo-timeline.js";
 
 const text = "# Weekend hike\n\n- [ ] Trail map";
 const times = typingTimes(text);

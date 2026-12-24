@@ -4,7 +4,7 @@
  * Reads the PNG files of the Celvrite repository at a fixed commit (downloaded from
  * GitHub, or from the clone given), refuses a file whose SHA-256 is not the expected one,
  * converts it to lossless WebP and compares every decoded pixel with the original before
- * writing anything. Then writes the table of assets/SOURCES.md, which `pnpm check:site`
+ * writing anything. Then writes the table of SOURCES.md, which `pnpm check:site`
  * compares with the files.
  */
 import { createHash } from "node:crypto";
@@ -67,8 +67,9 @@ for (const [name, expected] of Object.entries(ORIGINALS)) {
   console.log(`${name}: identical pixels, PNG ${png.length} bytes, WebP ${webp.length} bytes`);
 }
 
-mkdirSync(join(root, FOLDER), { recursive: true });
-for (const { name, webp } of converted) writeFileSync(join(root, FOLDER, `${name}.webp`), webp);
+mkdirSync(join(root, "site", FOLDER), { recursive: true });
+for (const { name, webp } of converted)
+  writeFileSync(join(root, "site", FOLDER, `${name}.webp`), webp);
 
 const block = `${START}
 
@@ -85,10 +86,10 @@ ${converted
   .join("\n")}
 
 ${END}`;
-const sources = join(root, "assets/SOURCES.md");
+const sources = join(root, "SOURCES.md");
 const text = readFileSync(sources, "utf8");
 const [from, to] = [text.indexOf(START), text.indexOf(END)];
-if (from < 0 || to < from) throw new Error("assets/SOURCES.md: markers not found");
+if (from < 0 || to < from) throw new Error("SOURCES.md: markers not found");
 const updated = text.slice(0, from) + block + text.slice(to + END.length);
 writeFileSync(
   sources,

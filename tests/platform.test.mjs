@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { detectSystem } from "../assets/js/platform.js";
+import { detectSystem } from "../site/assets/js/platform.js";
 
 const CASES = [
   ["Windows (Firefox)", { userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }, "windows"],

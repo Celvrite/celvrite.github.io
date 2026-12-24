@@ -1,8 +1,8 @@
 /**
  * Sharing images (Open Graph), one per language: `pnpm og`.
  *
- * Reads the headline in the <h1> of each page and the untouched files of assets/brand/,
- * then writes assets/og/og-<language>.png (1200 x 630) and scripts/og-images.lock.json.
+ * Reads the headline in the <h1> of each page and the untouched files of site/assets/brand/,
+ * then writes site/assets/og/og-<language>.png (1200 x 630) and scripts/og-images.lock.json.
  * `pnpm check:site` uses that file to refuse images that no longer match the page or
  * the logo. The font (Inter, SIL OFL 1.1) comes from a development dependency: the
  * result does not depend on the fonts of the computer, and visitors never load it.
@@ -15,8 +15,8 @@ import { parse } from "node-html-parser";
 export const OG_PAGES = { en: "index.html", fr: "fr/index.html" };
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const FONT = "node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf";
-const LOCK = "scripts/og-images.lock.json";
+const FONT = "../node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf";
+const LOCK = "../scripts/og-images.lock.json";
 
 export const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 
@@ -26,7 +26,7 @@ const escapeXml = (text) =>
 /**
  * The image as SVG.
  * @param {string} html page of the language
- * @param {(path: string) => Buffer} read reads a file of the repository
+ * @param {(path: string) => Buffer} read reads a file of site/
  */
 export function composeOgSvg(html, read) {
   const headline = parse(html).querySelector("h1")?.text.trim();
@@ -47,7 +47,7 @@ ${lines.map((line, i) => `<text x="80" y="${430 + i * 82}">${escapeXml(line)}</t
 
 async function main() {
   const { Resvg } = await import("@resvg/resvg-js");
-  const root = new URL("../", import.meta.url);
+  const root = new URL("../site/", import.meta.url);
   const path = (file) => fileURLToPath(new URL(file, root));
   const read = (file) => readFileSync(path(file));
   mkdirSync(path("assets/og"), { recursive: true });

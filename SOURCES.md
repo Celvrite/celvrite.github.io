@@ -2,7 +2,8 @@
 
 Files copied from the [Celvrite repository](https://github.com/EsyrisX/Celvrite), tag
 `v0.2.0` (commit `edc9bbe8971157ea7aad612f79a56ad2cd9ccfc4`), **without any change**.
-`pnpm check:site` compares each file with its SHA-256 below.
+`pnpm check:site` compares each file with its SHA-256 below. In the first column, paths start from
+`site/assets/`.
 
 The Celvrite name, logos, symbol and icons are reserved: they are not covered by the MIT
 License of this repository. See

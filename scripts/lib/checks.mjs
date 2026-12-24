@@ -5,7 +5,7 @@
  */
 import { createHash } from "node:crypto";
 import { parse } from "node-html-parser";
-import { countText } from "../../assets/js/demo-timeline.js";
+import { countText } from "../../site/assets/js/demo-timeline.js";
 import { composeOgSvg, OG_PAGES, OG_SIZE } from "../og-images.mjs";
 
 export const ORIGIN = "https://celvrite.github.io";
@@ -296,20 +296,20 @@ export function checkSources(site) {
   const problems = [];
   const listed = new Map(
     [
-      ...text(site, "assets/SOURCES.md").matchAll(
+      ...text(site, "../SOURCES.md").matchAll(
         /^\| `((?:brand|screenshots)\/[^`]+)` .*`([0-9a-f]{64})`/gm,
       ),
     ].map(([, path, hash]) => [`assets/${path}`, hash]),
   );
   const copied = [...site.keys()].filter((path) => /^assets\/(brand|screenshots)\//.test(path));
   for (const path of copied) {
-    if (!listed.has(path)) problems.push(`${path}: not listed in assets/SOURCES.md`);
+    if (!listed.has(path)) problems.push(`${path}: not listed in SOURCES.md`);
     else if (listed.get(path) !== sha256(site.get(path))) {
-      problems.push(`${path}: different from assets/SOURCES.md`);
+      problems.push(`${path}: different from SOURCES.md`);
     }
   }
   for (const path of listed.keys()) {
-    if (!site.has(path)) problems.push(`${path}: listed in assets/SOURCES.md but missing`);
+    if (!site.has(path)) problems.push(`${path}: listed in SOURCES.md but missing`);
   }
   return problems;
 }
@@ -420,7 +420,7 @@ export function checkScreenshots(site) {
 /** Sharing images: right size, made from the current headline and logo. */
 export function checkOgImages(site) {
   const problems = [];
-  const lock = JSON.parse(text(site, "scripts/og-images.lock.json"));
+  const lock = JSON.parse(text(site, "../scripts/og-images.lock.json"));
   for (const [language, page] of Object.entries(OG_PAGES)) {
     const path = `assets/og/og-${language}.png`;
     const png = site.get(path);
@@ -442,7 +442,25 @@ export function checkOgImages(site) {
   return problems;
 }
 
+/** What may be published, folder by folder: anything else in site/ is a mistake. */
+const PUBLISHED = [
+  /^assets\/css\/[\w-]+\.css$/,
+  /^assets\/js\/[\w-]+\.js$/,
+  /^assets\/brand\/[\w-]+\.(svg|ico)$/,
+  /^assets\/screenshots\/[\w-]+\.webp$/,
+  /^assets\/og\/[\w-]+\.png$/,
+];
+
+/** site/ holds the pages and their files, nothing else. */
+export function checkPublished(site) {
+  return [...site.keys()]
+    .filter((path) => !path.startsWith("../") && !PAGES.includes(path))
+    .filter((path) => !PUBLISHED.some((pattern) => pattern.test(path)))
+    .map((path) => `site/${path}: not a file to publish`);
+}
+
 export const CHECKS = {
+  "only the site is published": checkPublished,
   "internal links": checkLinks,
   "no outside resource, security policy": checkResources,
   "English and French equivalent": checkLanguages,

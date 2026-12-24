@@ -1,5 +1,5 @@
 /**
- * Serves the site locally, like GitHub Pages does: `pnpm preview`, or
+ * Serves the site/ folder locally, like GitHub Pages does: `pnpm preview`, or
  * `node scripts/preview.mjs [port]` (no dependency to install).
  * Only for this computer (127.0.0.1).
  */
@@ -8,7 +8,7 @@ import { createServer } from "node:http";
 import { extname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+const root = fileURLToPath(new URL("../site/", import.meta.url));
 const port = Number(process.argv[2] ?? 8080);
 
 const TYPES = {
