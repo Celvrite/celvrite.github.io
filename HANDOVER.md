@@ -1,89 +1,87 @@
 # HANDOVER
 
-État du site à la fin de l'étape 4 (24/12/2026). Réécrit à la fin de chaque étape.
+État du site à la fin de l'étape 5 (24/12/2026). Réécrit à la fin de chaque étape.
 
-La partie 1 (étapes 1 à 3, page d'accueil bilingue) est en ligne depuis le 23/12/2026
-(`3c25138`).
+- **En ligne** : partie 1 et étape 4 (`5132678`), publiées par GitHub Actions depuis le
+  24/12/2026.
+- **Sur `develop`** : étape 5, en attente de revue.
 
 ## Partie 2 : téléchargement, documentation, nouveautés
 
-- [x] **Étape 4** : dossier `site/`, workflow de publication, carte « Export PMD » à la place
-      de l'encart « Bientôt ». En attente de revue. **Mise en ligne seule**, avant la suite.
-- [ ] **Étape 5** : pages Téléchargement et Nouveautés, menu, parité des nouvelles pages.
-- [ ] **Étape 6** : page Documentation, règle de mise à jour à chaque sortie de Celvrite dans
-      `CLAUDE.md`, contrôle complet et mesures.
+- [x] **Étape 4** : dossier `site/`, workflow de publication, carte « Export PMD ». En ligne,
+      bascule de GitHub Pages faite le 24/12/2026.
+- [x] **Étape 5** : pages Téléchargement et Nouveautés, menu, lien d'aide, page 404, contrôles.
+      En attente de revue.
+- [ ] **Étape 6** : page Documentation (et son lien dans le menu), règle de mise à jour à
+      chaque sortie de Celvrite dans `CLAUDE.md`, contrôle complet et mesures.
 
-Les étapes 5 et 6 attendent chacune la validation d'EsyrisX.
+L'étape 6 attend la validation d'EsyrisX.
 
-## Mise en ligne de l'étape 4 : bascule de GitHub Pages
+## Vérifier l'étape 5
 
-À faire une seule fois. Les étapes 3 et 4 se suivent **à une minute près** : la
-documentation de GitHub ne dit pas ce que devient le site déjà en ligne entre les deux.
+`node scripts/preview.mjs`, puis <http://localhost:8080/download/>,
+<http://localhost:8080/fr/telechargement/>, <http://localhost:8080/whats-new/> et
+<http://localhost:8080/fr/nouveautes/> : menu, lien de langue vers la page équivalente, retour
+à l'accueil par le logo, liens vers les releases.
 
-1. **Supervision** : vérifier que la CI de `develop` est verte, et préparer l'avance de
-   `main` sans la pousser.
-2. **EsyrisX** : ouvrir le dépôt `celvrite/celvrite.github.io`, Settings > Pages, et
-   s'arrêter à « Build and deployment ». Prévenir la supervision.
-3. **EsyrisX** : dans « Source », remplacer « Deploy from a branch » par « GitHub Actions ».
-   Ne choisir aucun des modèles proposés.
-4. **Supervision, aussitôt** : pousser `main`. Le workflow « Publish » démarre seul (onglet
-   Actions) : check, package, deploy.
-5. **EsyrisX** : dans Settings > Environments > `github-pages`, vérifier que seule la branche
-   `main` peut publier (« Deployment branches and tags »).
-6. **Vérifier en ligne**, sans cache (Ctrl+F5) :
-   - <https://celvrite.github.io/> et <https://celvrite.github.io/fr/> montrent la carte
-     « PMD export » / « Export PMD » ;
-   - <https://celvrite.github.io/inexistant> montre la page 404 bilingue ;
-   - <https://celvrite.github.io/package.json> et <https://celvrite.github.io/HANDOVER.md>
-     répondent par cette même page 404 ;
-   - le bouton de téléchargement mène à la dernière release.
+## Mise en ligne
 
-**Jamais dans l'autre ordre** : pousser `main` d'abord publierait la racine du dépôt, qui n'a
-plus d'`index.html`.
+Tout envoi sur `main` publie le site (workflow « Publish » : check, package, deploy). La
+supervision n'avance `main` qu'après la vérification d'EsyrisX.
 
-**Si le workflow échoue** : si `deploy` refuse la branche, corriger la règle de l'étape 5,
-puis relancer (Actions > Publish > Run workflow, branche `main`).
+### Retour en arrière
 
-**Retour en arrière** : la supervision pousse sur `main` l'annulation de chaque commit
-(`git revert --no-edit 3c25138..main`, sans réécrire l'historique), puis EsyrisX remet la
-source sur « Deploy from a branch », `main`, `/ (root)`.
+1. La supervision pousse sur `main` l'annulation des commits en cause
+   (`git revert --no-edit <dernier bon commit>..main`, sans réécrire l'historique). Le
+   workflow republie alors l'état précédent.
+2. Seulement si GitHub Actions ne peut plus publier : annuler aussi l'étape 4
+   (`git revert --no-edit 3c25138..main`), puis EsyrisX remet Settings > Pages > Source sur
+   « Deploy from a branch », `main`, `/ (root)`.
 
-Ensuite, chaque avance de `main` publie le site, sans autre réglage.
+### Référence : bascule du 24/12/2026
 
-## Décisions pour les étapes 5 et 6 (EsyrisX, 24/12/2026)
+Source de GitHub Pages passée par EsyrisX de « Deploy from a branch » à « GitHub Actions »,
+puis `main` avancé aussitôt par la supervision (jamais dans l'autre ordre : la racine du dépôt
+n'a pas d'`index.html`). Workflow réussi (run 51553012797). Dans Settings > Environments >
+`github-pages`, seule `main` peut publier.
 
-- Plan et textes validés. Adresses : `/download/`, `/docs/`, `/whats-new/` et
-  `/fr/telechargement/`, `/fr/documentation/`, `/fr/nouveautes/`.
-- Le bouton de l'accueil garde `releases/latest`. Le lien « Aide à l'installation » ira vers
-  la page Téléchargement à l'étape 5 ; d'ici là, il mène au README de Celvrite.
-- Page Téléchargement : les deux MSI. Vérification SHA-256 sous Windows par la commande
-  fournie par EsyrisX, qui contrôle chaque fichier présent ; il la teste avant la mise en
-  ligne de la page.
-- Page Nouveautés : dates et résumés tirés des pages de release, pas du CHANGELOG ; lien vers
-  le CHANGELOG en fin de page. La 0.1.2 n'apparaît pas.
+## Décisions pour l'étape 6 (EsyrisX, 24/12/2026)
+
+- Une seule page, avec un sommaire et des sections ancrées : `/docs/` et
+  `/fr/documentation/`. Plan et textes validés.
+- Menu final : langue, Download, Documentation, What's new, GitHub.
 - Captures de la `v0.2.0` et apparence fixe gardées.
 
 ## Mesures (octets, non compressés)
 
-| Page     | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
-| -------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
-| Anglais  | 14 639 | 16 594 | 9 461      | 5 728 | 158 890  | 46 422            | 205 312 |
-| Français | 15 429 | 16 594 | 9 461      | 5 728 | 158 890  | 47 212            | 206 102 |
-| 404      | 1 356  | 16 594 | 0          | 4 846 | 0        | 22 796            | 22 796  |
+| Page              | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
+| ----------------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
+| Accueil, anglais  | 14 600 | 19 536 | 9 461      | 5 728 | 158 890  | 49 325            | 208 215 |
+| Accueil, français | 15 411 | 19 536 | 9 461      | 5 728 | 158 890  | 50 136            | 209 026 |
+| Download          | 10 227 | 19 536 | 0          | 4 846 | 0        | 34 609            | 34 609  |
+| Téléchargement    | 10 922 | 19 536 | 0          | 4 846 | 0        | 35 304            | 35 304  |
+| What's new        | 5 860  | 19 536 | 0          | 4 846 | 0        | 30 242            | 30 242  |
+| Nouveautés        | 6 045  | 19 536 | 0          | 4 846 | 0        | 30 427            | 30 427  |
+| 404               | 1 486  | 19 536 | 0          | 4 846 | 0        | 25 868            | 25 868  |
 
 ## Validation
 
-| Niveau                                               | Statut                                          |
-| ---------------------------------------------------- | ----------------------------------------------- |
-| Contrôles automatiques (local)                       | réussi (`pnpm check`, 68 tests ; `actionlint`)  |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 4                      |
-| Publication par GitHub Actions                       | non exécutée (seulement possible depuis `main`) |
-| Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX                           |
+| Niveau                                               | Statut                          |
+| ---------------------------------------------------- | ------------------------------- |
+| Contrôles automatiques (local)                       | réussi (`pnpm check`, 84 tests) |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 5      |
+| Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX           |
+
+Vu par le développeur dans Chrome (320 à 1920 px), Firefox et WebKit (320 à 1280 px), sous
+Linux.
 
 ## Limites connues
 
-- Le workflow de publication n'a jamais tourné : seule l'archive qu'il envoie a été simulée
-  (identique à `site/`, 22 fichiers).
+- Commande SHA-256 pour Windows : testée par EsyrisX, pas par le développeur. Celles de Linux
+  et de macOS ont été essayées sous Linux seulement.
+- Les notes de version et l'aide « Upgrading from Velin » sont en anglais : la page française
+  le signale. Le CHANGELOG de Celvrite est en français.
+- Les nouvelles pages réutilisent les images de partage de l'accueil.
 - Aucun vrai lecteur d'écran essayé, ni Safari sur Mac ou iPhone, ni téléphone réel.
 - Le contraste du texte posé sur un dégradé est calculé sur ses deux couleurs extrêmes.
 - La démonstration est un dessin simplifié et montre Ctrl+E, aussi pour les visiteurs sur Mac.

@@ -60,6 +60,8 @@ pnpm screenshots  # captures : PNG de Celvrite convertis en WebP sans perte
 - Démonstration : l'état final est dans la page, `demo.js` rejoue ce qui précède. Le texte
   source et le document formaté doivent rester le même document (contrôlé). Libellés :
   ceux de l'application (`src/i18n/en.ts` et `fr.ts` du dépôt Celvrite).
+- Page Téléchargement : aucun numéro de version, toujours `releases/latest` (contrôlé).
+- Page Nouveautés : dates et résumés tirés des pages de release de Celvrite.
 - La page reste complète et utilisable sans JavaScript.
 - Vocabulaire français : « mode brut », précisé « mode brut (la source Markdown) » à la
   première mention, et « mode formaté ». En anglais : « source mode », « formatted mode ».
@@ -67,7 +69,7 @@ pnpm screenshots  # captures : PNG de Celvrite convertis en WebP sans perte
   exception : la mention « Interface affichée en anglais » (`FRENCH_ONLY`).
 - Nouvelles captures : changer l'étiquette, le commit et les empreintes en tête de
   `scripts/screenshots.mjs`, puis lancer `pnpm screenshots`.
-- Une nouvelle page s'ajoute à `PAGES`, une nouvelle sorte de fichier à `PUBLISHED`
+- Une nouvelle page s'ajoute dans les deux langues à `PAIRS` et au menu de toutes les pages ; une nouvelle sorte de fichier à `PUBLISHED`
   (`scripts/lib/checks.mjs`).
 - Workflows : actions épinglées par SHA, droits minimaux ; seul le travail `deploy` peut
   publier (contrôlé).
