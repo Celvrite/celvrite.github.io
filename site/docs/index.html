@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Celvrite documentation</title>
+    <meta
+      name="description"
+      content="Installation, editing modes, keyboard shortcuts, exports, recovery, settings, privacy and known limitations of Celvrite."
+    />
+    <meta name="theme-color" content="#0C1930" />
+    <link rel="canonical" href="https://celvrite.github.io/docs/" />
+    <link rel="alternate" hreflang="en" href="https://celvrite.github.io/docs/" />
+    <link rel="alternate" hreflang="fr" href="https://celvrite.github.io/fr/documentation/" />
+    <link rel="alternate" hreflang="x-default" href="https://celvrite.github.io/docs/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Celvrite" />
+    <meta property="og:title" content="Celvrite documentation" />
+    <meta
+      property="og:description"
+      content="Installation, editing modes, keyboard shortcuts, exports, recovery, settings, privacy and known limitations of Celvrite."
+    />
+    <meta property="og:url" content="https://celvrite.github.io/docs/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:image" content="https://celvrite.github.io/assets/og/og-en.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Celvrite logo with the words: One Markdown file, two ways to write it."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="home-link" href="/"
+        ><img
+          class="site-logo"
+          src="/assets/brand/logo-dark.svg"
+          alt="Celvrite"
+          width="886"
+          height="280"
+      /></a>
+      <a class="language-link" href="/fr/documentation/" lang="fr" hreflang="fr">Français</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/download/">Download</a>
+        <a href="/docs/" aria-current="page">Documentation</a>
+        <a href="/whats-new/">What's new</a>
+        <a href="https://github.com/EsyrisX/Celvrite">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <div class="page-head">
+        <h1>Documentation</h1>
+        <p>How Celvrite works, what each export keeps, and what to know before you start.</p>
+      </div>
+      <div class="topics">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">Contents</h2>
+          <ol>
+            <li><a href="#install">Installation</a></li>
+            <li><a href="#modes">Two editing modes</a></li>
+            <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+            <li><a href="#exports">Exports</a></li>
+            <li><a href="#recovery">Recovery after a crash</a></li>
+            <li><a href="#settings">Settings</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#limits">Known limitations</a></li>
+            <li><a href="#faq">Questions and answers</a></li>
+          </ol>
+        </nav>
+        <section class="topic" aria-labelledby="install">
+          <h2 id="install">Installation</h2>
+          <div>
+            <p>
+              Choose your file and install it: see <a href="/download/">Download</a>. Celvrite can
+              open .md and .markdown files from your file manager.
+            </p>
+            <p>
+              On Windows, if you already chose another program for these files, Windows keeps your
+              choice. On Linux, Celvrite is listed in “Open with”.
+            </p>
+            <p>Files open in tabs of a single window.</p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="modes">
+          <h2 id="modes">Two editing modes</h2>
+          <div>
+            <p>
+              Source mode shows the Markdown itself; formatted mode shows the rendered document,
+              which you can edit. Ctrl+E switches between them. Switching without editing never
+              changes the file.
+            </p>
+            <h3>Before formatted mode</h3>
+            <p>
+              Celvrite warns you if the document contains elements that an edit in formatted mode
+              would not preserve:
+            </p>
+            <ul>
+              <li>a metadata header (front matter): it would be destroyed;</li>
+              <li>reference links: they would become regular links;</li>
+              <li>wiki links: they would no longer work.</li>
+            </ul>
+            <p>
+              Raw HTML is kept, but shown as code. Celvrite also warns you above 100 KB of text,
+              because formatted mode may be slow.
+            </p>
+            <h3>After an edit</h3>
+            <p>
+              Formatted mode rewrites some Markdown in its own way: for example
+              <code>---</code> becomes <code>***</code>, and tables are realigned. The rendered
+              document is the same.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="shortcuts">
+          <h2 id="shortcuts">Keyboard shortcuts</h2>
+          <div>
+            <p>On macOS, use Cmd instead of Ctrl.</p>
+            <table class="shortcuts">
+              <thead>
+                <tr>
+                  <th scope="col">Shortcut</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+N</kbd>, <kbd>Ctrl+O</kbd></th>
+                  <td>New document, open a file</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+S</kbd>, <kbd>Ctrl+Shift+S</kbd></th>
+                  <td>Save, save as</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+E</kbd></th>
+                  <td>Switch between source mode and formatted mode</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd>, <kbd>Ctrl+K</kbd></th>
+                  <td>Bold, italic, link</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Y</kbd> (or <kbd>Ctrl+Shift+Z</kbd>)
+                  </th>
+                  <td>Undo, redo</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+F</kbd>, <kbd>Ctrl+H</kbd></th>
+                  <td>Find, find and replace</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+W</kbd></th>
+                  <td>Close the tab</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+Tab</kbd>, <kbd>Ctrl+Shift+Tab</kbd></th>
+                  <td>Next tab, previous tab</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+Minus</kbd>, <kbd>Ctrl+0</kbd>,
+                    <kbd>Ctrl+wheel</kbd>
+                  </th>
+                  <td>Zoom in, zoom out, default zoom (50 % to 300 %)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+Shift+F</kbd></th>
+                  <td>Focus mode (only the text stays visible)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Esc</kbd></th>
+                  <td>Close a dialog, then the search panel, then focus mode</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+Shift+Enter</kbd>, <kbd>Ctrl+Shift+Backspace</kbd></th>
+                  <td>In a table (formatted mode): add, delete a row</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+Alt+Enter</kbd>, <kbd>Ctrl+Alt+Backspace</kbd></th>
+                  <td>In a table (formatted mode): add, delete a column</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Tab</kbd> in the last cell of a table</th>
+                  <td>Add a row</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Cmd+Q</kbd> (macOS)</th>
+                  <td>Quit, with the usual question if documents are not saved</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              F5 and Ctrl+R do nothing, on purpose: they would reload the window and lose unsaved
+              work.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="exports">
+          <h2 id="exports">Exports</h2>
+          <div>
+            <p>
+              What a format cannot keep is listed before the export: you can cancel. An export never
+              changes your document.
+            </p>
+            <p>
+              HTML gives one standalone page. PDF goes through the print dialog, on Windows only: on
+              Linux and macOS, export to HTML, then print the page from a browser. PMD gives one
+              .pmd file, in the Portable Markdown 0.1 format, which is still a draft.
+            </p>
+            <h3>What each format keeps</h3>
+            <table class="losses">
+              <thead>
+                <tr>
+                  <th scope="col">Element</th>
+                  <th scope="col">HTML</th>
+                  <th scope="col">PDF</th>
+                  <th scope="col">PMD</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Formulas and diagrams</th>
+                  <td>shown</td>
+                  <td>shown</td>
+                  <td>kept as source text</td>
+                </tr>
+                <tr>
+                  <th scope="row">Code colors</th>
+                  <td>kept</td>
+                  <td>kept</td>
+                  <td>lost</td>
+                </tr>
+                <tr>
+                  <th scope="row">Footnotes</th>
+                  <td>kept</td>
+                  <td>kept</td>
+                  <td>plain text</td>
+                </tr>
+                <tr>
+                  <th scope="row">Relative links</th>
+                  <td>kept</td>
+                  <td>no destination</td>
+                  <td>no destination</td>
+                </tr>
+                <tr>
+                  <th scope="row">Remote images</th>
+                  <td>alternative text</td>
+                  <td>alternative text</td>
+                  <td>alternative text</td>
+                </tr>
+                <tr>
+                  <th scope="row">GIF, WebP, BMP, ICO and AVIF images</th>
+                  <td>shown if readable</td>
+                  <td>shown if readable</td>
+                  <td>alternative text</td>
+                </tr>
+                <tr>
+                  <th scope="row">Raw HTML</th>
+                  <td>shown as text</td>
+                  <td>shown as text</td>
+                  <td>shown as text</td>
+                </tr>
+                <tr>
+                  <th scope="row">Metadata header (front matter)</th>
+                  <td>shown as text</td>
+                  <td>shown as text</td>
+                  <td>title, author, date and keywords only</td>
+                </tr>
+              </tbody>
+            </table>
+            <h3>When PMD export is refused</h3>
+            <p>Celvrite refuses the export, and writes nothing, in two cases:</p>
+            <ul>
+              <li>
+                the text uses characters missing from the embedded fonts, which cover the Latin
+                script only (no Greek, Cyrillic, emoji or arrows);
+              </li>
+              <li>quotes or lists are nested more than 32 levels deep.</li>
+            </ul>
+            <p>
+              The fonts are part of the file: about 75 KB for each one used (regular, bold, italic,
+              bold italic, monospace). A short document with a heading takes about 150 KB.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="recovery">
+          <h2 id="recovery">Recovery after a crash</h2>
+          <div>
+            <p>
+              Celvrite regularly copies unsaved changes, even in untitled documents. After an
+              unexpected shutdown, it offers three choices: <strong>Recover</strong>,
+              <strong>Ignore</strong> (deletes the copy) or <strong>Later</strong>.
+            </p>
+            <p>A recovered document is not saved yet: check it, then save it.</p>
+            <p>
+              If another program changes a file you have open, Celvrite reloads it, or asks you
+              first if you have unsaved changes.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="settings">
+          <h2 id="settings">Settings</h2>
+          <div>
+            <p>Open Settings (⚙). A new language is applied the next time Celvrite starts.</p>
+            <dl class="facts">
+              <div>
+                <dt>Language</dt>
+                <dd>Same as the system, Français or English</dd>
+              </div>
+              <div>
+                <dt>Theme</dt>
+                <dd>Same as the system, Light or Dark</dd>
+              </div>
+              <div>
+                <dt>Editor font</dt>
+                <dd>Sans serif, serif or monospace</dd>
+              </div>
+              <div>
+                <dt>Text size</dt>
+                <dd>From 12 to 24 px</dd>
+              </div>
+              <div>
+                <dt>Default zoom</dt>
+                <dd>From 50 to 300 %</dd>
+              </div>
+              <div>
+                <dt>Mode for new documents</dt>
+                <dd>Source or Formatted</dd>
+              </div>
+              <div>
+                <dt>Auto save</dt>
+                <dd>
+                  Off by default. Saves 5 seconds after the last keystroke, never for an untitled
+                  document.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="privacy">
+          <h2 id="privacy">Privacy</h2>
+          <div>
+            <p>
+              No feature of Celvrite connects to the network: no account, no telemetry, no update
+              check. One exception, during installation: on Windows, the installer downloads
+              WebView2 from Microsoft if it is missing.
+            </p>
+            <p>Celvrite keeps on your computer:</p>
+            <ul>
+              <li>your settings and the list of recent files;</li>
+              <li>recovery copies of unsaved documents;</li>
+              <li>
+                a diagnostic log, where file names and paths may appear, never the text of a
+                document.
+              </li>
+            </ul>
+            <p><a href="/download/#uninstall">Where these files are, and how to delete them</a></p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="limits">
+          <h2 id="limits">Known limitations</h2>
+          <div>
+            <ul>
+              <li>
+                The installers are not signed yet, and the macOS version has not been tested by
+                hand.
+              </li>
+              <li>PDF export works on Windows only.</li>
+              <li>PMD is a draft format and may change. Celvrite cannot open .pmd files yet.</li>
+              <li>
+                In formatted mode, find and replace has no regular expressions, and the undo history
+                of a tab is lost when you switch tabs.
+              </li>
+              <li>
+                Some regular expressions are too complex and may freeze the window for a while.
+              </li>
+              <li>
+                Celvrite only opens UTF-8 files. Files larger than 20 MB open after a confirmation.
+              </li>
+            </ul>
+            <p>
+              <a href="https://github.com/EsyrisX/Celvrite#known-limitations"
+                >Known limitations in the README</a
+              >,
+              <a href="https://github.com/EsyrisX/Celvrite/blob/main/ROADMAP.md"
+                >full list, phase by phase</a
+              >
+              (in French)
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="faq">
+          <h2 id="faq">Questions and answers</h2>
+          <div>
+            <h3>Does Celvrite use its own file format?</h3>
+            <p>No. It saves standard Markdown, which any other editor can open.</p>
+            <h3>Why does Windows or macOS show a warning?</h3>
+            <p>
+              Because Celvrite is not signed yet. See
+              <a href="/download/#warnings">Security warnings</a>.
+            </p>
+            <h3>Why is an image from the web not shown?</h3>
+            <p>Celvrite never loads remote images. Save the image next to your document.</p>
+            <h3>Why does PDF export not open on Linux or macOS?</h3>
+            <p>The print window cannot open there. Export to HTML, then print from a browser.</p>
+            <h3>Can Celvrite open .pmd files?</h3>
+            <p>Not yet. Viewing and editing them is planned.</p>
+            <h3>Why is my file refused?</h3>
+            <p>Celvrite only opens UTF-8 files, so as not to damage the others.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <ul class="footer-list">
+        <li>by EsyrisX</li>
+        <li><a href="https://github.com/EsyrisX/Celvrite/blob/main/LICENSE">MIT License</a></li>
+        <li><a href="https://github.com/EsyrisX/Celvrite">Source code on GitHub</a></li>
+      </ul>
+      <p>The Celvrite name and logo are reserved.</p>
+    </footer>
+  </body>
+</html>

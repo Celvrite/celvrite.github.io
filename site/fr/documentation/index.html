@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentation de Celvrite</title>
+    <meta
+      name="description"
+      content="Installation, modes d'édition, raccourcis clavier, exports, récupération, réglages, vie privée et limites connues de Celvrite."
+    />
+    <meta name="theme-color" content="#0C1930" />
+    <link rel="canonical" href="https://celvrite.github.io/fr/documentation/" />
+    <link rel="alternate" hreflang="en" href="https://celvrite.github.io/docs/" />
+    <link rel="alternate" hreflang="fr" href="https://celvrite.github.io/fr/documentation/" />
+    <link rel="alternate" hreflang="x-default" href="https://celvrite.github.io/docs/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Celvrite" />
+    <meta property="og:title" content="Documentation de Celvrite" />
+    <meta
+      property="og:description"
+      content="Installation, modes d'édition, raccourcis clavier, exports, récupération, réglages, vie privée et limites connues de Celvrite."
+    />
+    <meta property="og:url" content="https://celvrite.github.io/fr/documentation/" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://celvrite.github.io/assets/og/og-fr.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Logo de Celvrite avec les mots : Un fichier Markdown, deux façons de l'écrire."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Aller au contenu</a>
+
+    <header class="site-header">
+      <a class="home-link" href="/fr/"
+        ><img
+          class="site-logo"
+          src="/assets/brand/logo-dark.svg"
+          alt="Celvrite"
+          width="886"
+          height="280"
+      /></a>
+      <a class="language-link" href="/docs/" lang="en" hreflang="en">English</a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="/fr/telechargement/">Téléchargement</a>
+        <a href="/fr/documentation/" aria-current="page">Documentation</a>
+        <a href="/fr/nouveautes/">Nouveautés</a>
+        <a href="https://github.com/EsyrisX/Celvrite">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <div class="page-head">
+        <h1>Documentation</h1>
+        <p>
+          Comment Celvrite fonctionne, ce que garde chaque export et ce qu'il faut savoir avant de
+          commencer.
+        </p>
+      </div>
+      <div class="topics">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">Sommaire</h2>
+          <ol>
+            <li><a href="#install">Installation</a></li>
+            <li><a href="#modes">Deux modes d'édition</a></li>
+            <li><a href="#shortcuts">Raccourcis clavier</a></li>
+            <li><a href="#exports">Exports</a></li>
+            <li><a href="#recovery">Récupération après un plantage</a></li>
+            <li><a href="#settings">Réglages</a></li>
+            <li><a href="#privacy">Vie privée</a></li>
+            <li><a href="#limits">Limites connues</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ol>
+        </nav>
+        <section class="topic" aria-labelledby="install">
+          <h2 id="install">Installation</h2>
+          <div>
+            <p>
+              Choisissez votre fichier et installez-le&nbsp;: voir
+              <a href="/fr/telechargement/">Téléchargement</a>. Celvrite peut ouvrir les fichiers
+              .md et .markdown depuis votre gestionnaire de fichiers.
+            </p>
+            <p>
+              Sous Windows, si vous avez déjà choisi un autre programme pour ces fichiers, Windows
+              garde votre choix. Sous Linux, Celvrite est proposé dans «&nbsp;Ouvrir avec&nbsp;».
+            </p>
+            <p>Les fichiers s'ouvrent dans les onglets d'une seule fenêtre.</p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="modes">
+          <h2 id="modes">Deux modes d'édition</h2>
+          <div>
+            <p>
+              Le mode brut (la source Markdown) montre le texte du fichier&nbsp;; le mode formaté
+              montre le document mis en forme, que vous pouvez modifier. Ctrl+E passe de l'un à
+              l'autre. Changer de mode sans rien modifier ne change jamais le fichier.
+            </p>
+            <h3>Avant le mode formaté</h3>
+            <p>
+              Celvrite vous avertit si le document contient des éléments qu'une modification en mode
+              formaté ne garderait pas&nbsp;:
+            </p>
+            <ul>
+              <li>des métadonnées en tête (front matter)&nbsp;: elles seraient détruites&nbsp;;</li>
+              <li>des liens de référence&nbsp;: ils deviendraient des liens ordinaires&nbsp;;</li>
+              <li>des liens wiki&nbsp;: ils ne fonctionneraient plus.</li>
+            </ul>
+            <p>
+              Le HTML brut est gardé, mais affiché comme du code. Celvrite vous avertit aussi
+              au-delà de 100 Ko de texte, car le mode formaté peut être lent.
+            </p>
+            <h3>Après une modification</h3>
+            <p>
+              Le mode formaté réécrit certains éléments Markdown à sa façon&nbsp;: par exemple
+              <code>---</code> devient <code>***</code>, et les tableaux sont réalignés. Le document
+              mis en forme reste le même.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="shortcuts">
+          <h2 id="shortcuts">Raccourcis clavier</h2>
+          <div>
+            <p>Sur macOS, utilisez Cmd à la place de Ctrl.</p>
+            <table class="shortcuts">
+              <thead>
+                <tr>
+                  <th scope="col">Raccourci</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+N</kbd>, <kbd>Ctrl+O</kbd></th>
+                  <td>Nouveau document, ouvrir un fichier</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+S</kbd>, <kbd>Ctrl+Maj+S</kbd></th>
+                  <td>Enregistrer, enregistrer sous</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+E</kbd></th>
+                  <td>Passer du mode brut au mode formaté, et inversement</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd>, <kbd>Ctrl+K</kbd></th>
+                  <td>Gras, italique, lien</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Y</kbd> (ou <kbd>Ctrl+Maj+Z</kbd>)
+                  </th>
+                  <td>Annuler, rétablir</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+F</kbd>, <kbd>Ctrl+H</kbd></th>
+                  <td>Rechercher, rechercher et remplacer</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+W</kbd></th>
+                  <td>Fermer l'onglet</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+Tab</kbd>, <kbd>Ctrl+Maj+Tab</kbd></th>
+                  <td>Onglet suivant, onglet précédent</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+Moins</kbd>, <kbd>Ctrl+0</kbd>,
+                    <kbd>Ctrl+molette</kbd>
+                  </th>
+                  <td>Agrandir, réduire, zoom par défaut (de 50 % à 300 %)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Ctrl+Maj+F</kbd></th>
+                  <td>Mode concentration (seul le texte reste visible)</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Échap</kbd></th>
+                  <td>
+                    Fermer un dialogue, puis le panneau de recherche, puis le mode concentration
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <kbd>Ctrl+Maj+Entrée</kbd>, <kbd>Ctrl+Maj+Retour arrière</kbd>
+                  </th>
+                  <td>Dans un tableau (mode formaté)&nbsp;: ajouter, supprimer une ligne</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <kbd>Ctrl+Alt+Entrée</kbd>, <kbd>Ctrl+Alt+Retour arrière</kbd>
+                  </th>
+                  <td>Dans un tableau (mode formaté)&nbsp;: ajouter, supprimer une colonne</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Tab</kbd> dans la dernière cellule d'un tableau</th>
+                  <td>Ajouter une ligne</td>
+                </tr>
+                <tr>
+                  <th scope="row"><kbd>Cmd+Q</kbd> (macOS)</th>
+                  <td>
+                    Quitter, avec la question habituelle si des documents ne sont pas enregistrés
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              F5 et Ctrl+R sont sans effet, volontairement&nbsp;: ils rechargeraient la fenêtre et
+              feraient perdre le travail non enregistré.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="exports">
+          <h2 id="exports">Exports</h2>
+          <div>
+            <p>
+              Ce qu'un format ne peut pas garder est annoncé avant l'export&nbsp;: vous pouvez
+              annuler. Un export ne modifie jamais votre document.
+            </p>
+            <p>
+              L'export HTML donne une seule page autonome. L'export PDF passe par la boîte
+              d'impression, sous Windows seulement&nbsp;: sous Linux et macOS, exportez en HTML,
+              puis imprimez la page depuis un navigateur. L'export PMD donne un seul fichier .pmd,
+              au format Portable Markdown 0.1, encore en brouillon.
+            </p>
+            <h3>Ce que garde chaque format</h3>
+            <table class="losses">
+              <thead>
+                <tr>
+                  <th scope="col">Élément</th>
+                  <th scope="col">HTML</th>
+                  <th scope="col">PDF</th>
+                  <th scope="col">PMD</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Formules et diagrammes</th>
+                  <td>affichés</td>
+                  <td>affichés</td>
+                  <td>gardés comme texte source</td>
+                </tr>
+                <tr>
+                  <th scope="row">Couleurs du code</th>
+                  <td>gardées</td>
+                  <td>gardées</td>
+                  <td>perdues</td>
+                </tr>
+                <tr>
+                  <th scope="row">Notes de bas de page</th>
+                  <td>gardées</td>
+                  <td>gardées</td>
+                  <td>texte simple</td>
+                </tr>
+                <tr>
+                  <th scope="row">Liens relatifs</th>
+                  <td>gardés</td>
+                  <td>sans destination</td>
+                  <td>sans destination</td>
+                </tr>
+                <tr>
+                  <th scope="row">Images distantes</th>
+                  <td>texte alternatif</td>
+                  <td>texte alternatif</td>
+                  <td>texte alternatif</td>
+                </tr>
+                <tr>
+                  <th scope="row">Images GIF, WebP, BMP, ICO et AVIF</th>
+                  <td>affichées si lisibles</td>
+                  <td>affichées si lisibles</td>
+                  <td>texte alternatif</td>
+                </tr>
+                <tr>
+                  <th scope="row">HTML brut</th>
+                  <td>affiché comme texte</td>
+                  <td>affiché comme texte</td>
+                  <td>affiché comme texte</td>
+                </tr>
+                <tr>
+                  <th scope="row">Métadonnées en tête (front matter)</th>
+                  <td>affichées comme texte</td>
+                  <td>affichées comme texte</td>
+                  <td>titre, auteur, date et mots-clés seulement</td>
+                </tr>
+              </tbody>
+            </table>
+            <h3>Quand l'export PMD est refusé</h3>
+            <p>Celvrite refuse l'export, sans rien écrire, dans deux cas&nbsp;:</p>
+            <ul>
+              <li>
+                le texte utilise des caractères absents des polices intégrées, qui ne couvrent que
+                l'alphabet latin (ni grec, ni cyrillique, ni émojis, ni flèches)&nbsp;;
+              </li>
+              <li>des citations ou des listes sont imbriquées sur plus de 32 niveaux.</li>
+            </ul>
+            <p>
+              Les polices font partie du fichier&nbsp;: environ 75 Ko pour chacune de celles
+              utilisées (romain, gras, italique, gras italique, chasse fixe). Un document court avec
+              un titre pèse environ 150 Ko.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="recovery">
+          <h2 id="recovery">Récupération après un plantage</h2>
+          <div>
+            <p>
+              Celvrite copie régulièrement les modifications non enregistrées, même dans un document
+              sans titre. Après un arrêt inattendu, il propose trois choix&nbsp;:
+              <strong>Récupérer</strong>, <strong>Ignorer</strong> (efface la copie) ou
+              <strong>Plus tard</strong>.
+            </p>
+            <p>
+              Un document récupéré n'est pas encore enregistré&nbsp;: vérifiez-le, puis
+              enregistrez-le.
+            </p>
+            <p>
+              Si un autre programme modifie un fichier que vous avez ouvert, Celvrite le recharge,
+              ou vous pose d'abord la question si vous avez des modifications non enregistrées.
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="settings">
+          <h2 id="settings">Réglages</h2>
+          <div>
+            <p>
+              Ouvrez les Paramètres (⚙). Une nouvelle langue s'applique au prochain démarrage de
+              Celvrite.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Langue</dt>
+                <dd>Comme le système, Français ou English</dd>
+              </div>
+              <div>
+                <dt>Thème</dt>
+                <dd>Comme le système, Clair ou Sombre</dd>
+              </div>
+              <div>
+                <dt>Police des éditeurs</dt>
+                <dd>Sans empattement, avec empattement ou chasse fixe</dd>
+              </div>
+              <div>
+                <dt>Taille du texte</dt>
+                <dd>De 12 à 24 px</dd>
+              </div>
+              <div>
+                <dt>Zoom par défaut</dt>
+                <dd>De 50 à 300 %</dd>
+              </div>
+              <div>
+                <dt>Mode des nouveaux documents</dt>
+                <dd>Brut ou Formaté</dd>
+              </div>
+              <div>
+                <dt>Sauvegarde automatique</dt>
+                <dd>
+                  Désactivée par défaut. Enregistre 5 secondes après la dernière frappe, jamais pour
+                  un document sans titre.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="privacy">
+          <h2 id="privacy">Vie privée</h2>
+          <div>
+            <p>
+              Aucune fonction de Celvrite ne se connecte au réseau&nbsp;: aucun compte, aucune
+              télémétrie, aucune recherche de mise à jour. Une exception, à l'installation&nbsp;:
+              sous Windows, l'installateur télécharge WebView2 chez Microsoft s'il manque.
+            </p>
+            <p>Celvrite garde sur votre ordinateur&nbsp;:</p>
+            <ul>
+              <li>vos réglages et la liste des fichiers récents&nbsp;;</li>
+              <li>les copies de récupération des documents non enregistrés&nbsp;;</li>
+              <li>
+                un journal de diagnostic, où peuvent figurer des noms et des chemins de fichiers,
+                jamais le texte d'un document.
+              </li>
+            </ul>
+            <p>
+              <a href="/fr/telechargement/#uninstall"
+                >Où sont ces fichiers et comment les supprimer</a
+              >
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="limits">
+          <h2 id="limits">Limites connues</h2>
+          <div>
+            <ul>
+              <li>
+                Les installateurs ne sont pas encore signés, et la version macOS n'a pas été testée
+                à la main.
+              </li>
+              <li>L'export PDF fonctionne sous Windows seulement.</li>
+              <li>
+                PMD est un format en brouillon, qui peut changer. Celvrite ne peut pas encore ouvrir
+                les fichiers .pmd.
+              </li>
+              <li>
+                En mode formaté, la recherche n'accepte pas les expressions régulières, et
+                l'historique d'annulation d'un onglet est perdu quand vous changez d'onglet.
+              </li>
+              <li>
+                Certaines expressions régulières, trop complexes, peuvent figer la fenêtre un
+                moment.
+              </li>
+              <li>
+                Celvrite n'ouvre que les fichiers en UTF-8. Ceux de plus de 20 Mo s'ouvrent après
+                une confirmation.
+              </li>
+            </ul>
+            <p>
+              <a href="https://github.com/EsyrisX/Celvrite#known-limitations"
+                >Les limites dans le README</a
+              >
+              (en anglais),
+              <a href="https://github.com/EsyrisX/Celvrite/blob/main/ROADMAP.md"
+                >liste complète, phase par phase</a
+              >
+            </p>
+          </div>
+        </section>
+        <section class="topic" aria-labelledby="faq">
+          <h2 id="faq">Questions fréquentes</h2>
+          <div>
+            <h3>Celvrite a-t-il son propre format&nbsp;?</h3>
+            <p>Non. Il enregistre du Markdown standard, lisible par les autres éditeurs.</p>
+            <h3>Pourquoi Windows ou macOS affiche-t-il un avertissement&nbsp;?</h3>
+            <p>
+              Parce que Celvrite n'est pas encore signé. Voir
+              <a href="/fr/telechargement/#warnings">Avertissements de sécurité</a>.
+            </p>
+            <h3>Pourquoi une image du web ne s'affiche-t-elle pas&nbsp;?</h3>
+            <p>
+              Celvrite ne charge jamais les images distantes. Enregistrez l'image à côté de votre
+              document.
+            </p>
+            <h3>Pourquoi l'export PDF ne s'ouvre-t-il pas sous Linux ou macOS&nbsp;?</h3>
+            <p>
+              La fenêtre d'impression ne peut pas s'y ouvrir. Exportez en HTML, puis imprimez depuis
+              un navigateur.
+            </p>
+            <h3>Celvrite peut-il ouvrir les fichiers .pmd&nbsp;?</h3>
+            <p>Pas encore. Leur affichage et leur modification sont prévus.</p>
+            <h3>Pourquoi mon fichier est-il refusé&nbsp;?</h3>
+            <p>Celvrite n'ouvre que les fichiers en UTF-8, pour ne pas abîmer les autres.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <ul class="footer-list">
+        <li>by EsyrisX</li>
+        <li><a href="https://github.com/EsyrisX/Celvrite/blob/main/LICENSE">Licence MIT</a></li>
+        <li><a href="https://github.com/EsyrisX/Celvrite">Code source sur GitHub</a></li>
+      </ul>
+      <p>Le nom et le logo Celvrite sont réservés.</p>
+    </footer>
+  </body>
+</html>

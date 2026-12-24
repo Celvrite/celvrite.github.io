@@ -954,6 +954,79 @@ pre {
   margin: 0;
 }
 
+/* Documentation */
+
+.toc {
+  padding: clamp(2rem, 1.25rem + 2.5vw, 3.25rem) 0;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.toc h2 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  columns: 3 14rem;
+  column-gap: 2rem;
+  list-style: none;
+}
+
+.toc li {
+  padding: 0.3rem 0;
+  break-inside: avoid;
+}
+
+.topic ul:not(.files) {
+  max-width: 44rem;
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.topic ul:not(.files) li {
+  margin-bottom: 0.35rem;
+}
+
+table {
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 0 1.5rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid var(--ink-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th[scope="row"] {
+  width: 38%;
+  font-weight: 600;
+}
+
+td {
+  color: var(--ink-soft);
+}
+
+.losses th[scope="row"] {
+  width: 31%;
+}
+
+.shortcuts th[scope="row"] {
+  font-weight: 400;
+}
+
+kbd {
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* What's new */
 
 .release-date {
@@ -976,6 +1049,34 @@ pre {
   .files li,
   .facts div {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Four columns do not fit: the element on its own line, the three formats below. */
+  .losses tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .losses :is(th, td) {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .losses tr > :first-child {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .shortcuts :is(th, td) {
+    padding-right: 0.75rem;
+  }
+
+  .shortcuts th[scope="row"] {
+    width: 46%;
   }
 }
 

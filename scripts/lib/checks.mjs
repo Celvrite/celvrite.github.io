@@ -15,6 +15,7 @@ export const ORIGIN = "https://celvrite.github.io";
 export const PAIRS = [
   { en: "index.html", fr: "fr/index.html" },
   { en: "download/index.html", fr: "fr/telechargement/index.html" },
+  { en: "docs/index.html", fr: "fr/documentation/index.html" },
   { en: "whats-new/index.html", fr: "fr/nouveautes/index.html" },
 ];
 export const PAGES = [...PAIRS.flatMap(({ en, fr }) => [en, fr]), "404.html"];
