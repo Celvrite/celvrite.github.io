@@ -1,28 +1,22 @@
 # HANDOVER
 
-État du site à la fin de l'étape 5 (24/12/2026). Réécrit à la fin de chaque étape.
+État du site à la fin de l'étape 6 (24/12/2026), dernière étape de la partie 2.
 
-- **En ligne** : partie 1 et étape 4 (`5132678`), publiées par GitHub Actions depuis le
-  24/12/2026.
-- **Sur `develop`** : étape 5, en attente de revue.
+- **En ligne** : jusqu'à l'étape 5 (`dd26848`).
+- **Sur `develop`** : étape 6, en attente de revue.
 
 ## Partie 2 : téléchargement, documentation, nouveautés
 
-- [x] **Étape 4** : dossier `site/`, workflow de publication, carte « Export PMD ». En ligne,
-      bascule de GitHub Pages faite le 24/12/2026.
-- [x] **Étape 5** : pages Téléchargement et Nouveautés, menu, lien d'aide, page 404, contrôles.
-      En attente de revue.
-- [ ] **Étape 6** : page Documentation (et son lien dans le menu), règle de mise à jour à
-      chaque sortie de Celvrite dans `CLAUDE.md`, contrôle complet et mesures.
+- [x] **Étape 4** : dossier `site/`, workflow de publication, carte « Export PMD ». En ligne.
+- [x] **Étape 5** : pages Téléchargement et Nouveautés, menu. En ligne.
+- [x] **Étape 6** : page Documentation, menu complet, phrase de la carte PMD, règle de mise à
+      jour dans `CLAUDE.md`, contrôle complet. En attente de revue.
 
-L'étape 6 attend la validation d'EsyrisX.
+## Vérifier l'étape 6
 
-## Vérifier l'étape 5
-
-`node scripts/preview.mjs`, puis <http://localhost:8080/download/>,
-<http://localhost:8080/fr/telechargement/>, <http://localhost:8080/whats-new/> et
-<http://localhost:8080/fr/nouveautes/> : menu, lien de langue vers la page équivalente, retour
-à l'accueil par le logo, liens vers les releases.
+`node scripts/preview.mjs`, puis <http://localhost:8080/docs/> et
+<http://localhost:8080/fr/documentation/> : sommaire, tableaux (aussi en fenêtre étroite), lien
+de langue, menu sur toutes les pages, et la carte PMD de l'accueil.
 
 ## Mise en ligne
 
@@ -45,31 +39,26 @@ puis `main` avancé aussitôt par la supervision (jamais dans l'autre ordre : la
 n'a pas d'`index.html`). Workflow réussi (run 51553012797). Dans Settings > Environments >
 `github-pages`, seule `main` peut publier.
 
-## Décisions pour l'étape 6 (EsyrisX, 24/12/2026)
-
-- Une seule page, avec un sommaire et des sections ancrées : `/docs/` et
-  `/fr/documentation/`. Plan et textes validés.
-- Menu final : langue, Download, Documentation, What's new, GitHub.
-- Captures de la `v0.2.0` et apparence fixe gardées.
-
 ## Mesures (octets, non compressés)
 
 | Page              | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
 | ----------------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
-| Accueil, anglais  | 14 600 | 19 536 | 9 461      | 5 728 | 158 890  | 49 325            | 208 215 |
-| Accueil, français | 15 411 | 19 536 | 9 461      | 5 728 | 158 890  | 50 136            | 209 026 |
-| Download          | 10 227 | 19 536 | 0          | 4 846 | 0        | 34 609            | 34 609  |
-| Téléchargement    | 10 922 | 19 536 | 0          | 4 846 | 0        | 35 304            | 35 304  |
-| What's new        | 5 860  | 19 536 | 0          | 4 846 | 0        | 30 242            | 30 242  |
-| Nouveautés        | 6 045  | 19 536 | 0          | 4 846 | 0        | 30 427            | 30 427  |
-| 404               | 1 486  | 19 536 | 0          | 4 846 | 0        | 25 868            | 25 868  |
+| Accueil, anglais  | 14 655 | 21 382 | 9 461      | 5 728 | 158 890  | 51 226            | 210 116 |
+| Accueil, français | 15 482 | 21 382 | 9 461      | 5 728 | 158 890  | 52 053            | 210 943 |
+| Download          | 10 270 | 21 382 | 0          | 4 846 | 0        | 36 498            | 36 498  |
+| Téléchargement    | 10 977 | 21 382 | 0          | 4 846 | 0        | 37 205            | 37 205  |
+| Docs              | 18 459 | 21 382 | 0          | 4 846 | 0        | 44 687            | 44 687  |
+| Documentation     | 20 724 | 21 382 | 0          | 4 846 | 0        | 46 952            | 46 952  |
+| What's new        | 5 903  | 21 382 | 0          | 4 846 | 0        | 32 131            | 32 131  |
+| Nouveautés        | 6 100  | 21 382 | 0          | 4 846 | 0        | 32 328            | 32 328  |
+| 404               | 1 486  | 21 382 | 0          | 4 846 | 0        | 27 714            | 27 714  |
 
 ## Validation
 
 | Niveau                                               | Statut                          |
 | ---------------------------------------------------- | ------------------------------- |
-| Contrôles automatiques (local)                       | réussi (`pnpm check`, 84 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 5      |
+| Contrôles automatiques (local)                       | réussi (`pnpm check`, 90 tests) |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 6      |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX           |
 
 Vu par le développeur dans Chrome (320 à 1920 px), Firefox et WebKit (320 à 1280 px), sous
@@ -77,12 +66,20 @@ Linux.
 
 ## Limites connues
 
-- Commande SHA-256 pour Windows : testée par EsyrisX, pas par le développeur. Celles de Linux
-  et de macOS ont été essayées sous Linux seulement.
-- Les notes de version et l'aide « Upgrading from Velin » sont en anglais : la page française
-  le signale. Le CHANGELOG de Celvrite est en français.
-- Les nouvelles pages réutilisent les images de partage de l'accueil.
+- Les raccourcis, les pertes à l'export et les limites sont ceux de la 0.3.0 : à relire à chaque
+  sortie de Celvrite (`CLAUDE.md`).
+- La vérification SHA-256 a été testée par EsyrisX sous Windows, et sous Linux par le
+  développeur ; pas sur un Mac.
 - Aucun vrai lecteur d'écran essayé, ni Safari sur Mac ou iPhone, ni téléphone réel.
 - Le contraste du texte posé sur un dégradé est calculé sur ses deux couleurs extrêmes.
+- Les pages intérieures réutilisent les images de partage de l'accueil.
 - La démonstration est un dessin simplifié et montre Ctrl+E, aussi pour les visiteurs sur Mac.
 - Une CSP en `<meta>` ne peut pas interdire l'affichage du site dans un cadre.
+
+## Pistes pour une partie 3 (rien n'est décidé ni commencé)
+
+- Mise à jour pour la 0.4.0 de Celvrite : affichage et modification des fichiers PMD.
+- Captures de l'interface actuelle, en français sur les pages françaises.
+- Images de partage propres à chaque page, `sitemap.xml`.
+- Essai avec un vrai lecteur d'écran, un téléphone et un Mac.
+- Note sur la signature des installateurs, quand elle sera active.

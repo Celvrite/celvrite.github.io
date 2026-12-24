@@ -16,6 +16,7 @@ each page enforces it.
 | `site/`                                     | The published site, and nothing else |
 | `site/index.html`, `site/fr/index.html`     | Home page in English and in French   |
 | `site/download/`, `site/fr/telechargement/` | Download page                        |
+| `site/docs/`, `site/fr/documentation/`      | Documentation                        |
 | `site/whats-new/`, `site/fr/nouveautes/`    | What's new: the published versions   |
 | `site/404.html`                             | Missing page, in both languages      |
 | `site/assets/`                              | Styles, scripts and images           |
@@ -43,7 +44,7 @@ pnpm check
 
 `pnpm check` runs Prettier, `html-validate`, the checks of this site and the tests of these
 checks: internal links, no outside resource, equivalent languages, same menu, no version
-number on the download page, contrast, reduced motion, demonstration, files copied from
+number on the download page, documentation complete, contrast, reduced motion, demonstration, files copied from
 Celvrite, screenshots, sharing images, content of `site/`, workflows. GitHub Actions runs the
 same command on every branch.
 
