@@ -348,6 +348,31 @@ const FAULTS = [
     () =>
       edited("fr/documentation/index.html", "telechargement/#warnings", "telechargement/#check"),
   ],
+  [
+    "tables labelled for phones",
+    "label missing",
+    () => edited("docs/index.html", ' data-label="PDF"', ""),
+  ],
+  [
+    "tables labelled for phones",
+    "label of another column",
+    () => edited("fr/documentation/index.html", 'data-label="PMD"', 'data-label="PDF"'),
+  ],
+  [
+    "tables labelled for phones",
+    "heading changed, not the labels",
+    () => edited("docs/index.html", '<th scope="col">PMD</th>', '<th scope="col">Portable</th>'),
+  ],
+  [
+    "tables labelled for phones",
+    "value missing",
+    () => edited("fr/documentation/index.html", /<td data-label="HTML">.*?<\/td>/, ""),
+  ],
+  [
+    "English and French equivalent",
+    "label different in French",
+    () => edited("fr/documentation/index.html", 'data-label="HTML"', 'data-label="Page"'),
+  ],
   ["colors and contrast", "low contrast", () => edited(CSS, "--mist: #c3cde0", "--mist: #3044ef")],
   [
     "colors and contrast",

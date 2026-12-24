@@ -197,10 +197,13 @@ function checkPair(site, pair) {
     const code = document
       .querySelectorAll("pre, code, time")
       .map((e) => e.getAttribute("datetime") ?? e.text.replace("'ÉCHEC'", "'FAILED'"));
+    const labels = document
+      .querySelectorAll("[data-label]")
+      .map((e) => e.getAttribute("data-label"));
     const meta = document
       .querySelectorAll("meta")
       .map((e) => e.getAttribute("property") ?? e.getAttribute("name") ?? "");
-    return { document, body, outside, inside, code, images, meta };
+    return { document, body, outside, inside, code, labels, images, meta };
   };
   const pages = { en: describe(pair.en), fr: describe(pair.fr) };
   const only = pages.fr.body.indexOf(FRENCH_ONLY);
@@ -208,7 +211,7 @@ function checkPair(site, pair) {
   else if (pages.fr.images.some((src) => src.startsWith("/assets/screenshots/"))) {
     problems.push("fr: the note about the language of the screenshots is missing");
   }
-  for (const part of ["body", "outside", "inside", "code", "images", "meta"]) {
+  for (const part of ["body", "outside", "inside", "code", "labels", "images", "meta"]) {
     const { [part]: en } = pages.en;
     const { [part]: fr } = pages.fr;
     const at = Array.from({ length: Math.max(en.length, fr.length) }, (_, i) => i).find(
@@ -538,6 +541,35 @@ export function checkDocs(site) {
   return problems;
 }
 
+/**
+ * Tables: on a phone, the columns become lines and each value shows its `data-label`. It must
+ * be the heading of its column. With two columns, the only value needs no label.
+ */
+export function checkTables(site) {
+  const problems = [];
+  const name = (element) => element.text.replace(/\s+/g, " ").trim();
+  for (const page of PAGES) {
+    for (const table of parse(text(site, page)).querySelectorAll("table")) {
+      const headings = table.querySelectorAll("thead th").map(name);
+      for (const row of table.querySelectorAll("tbody tr")) {
+        const title = name(row.querySelector("th") ?? row);
+        const cells = row.querySelectorAll("td");
+        if (cells.length !== headings.length - 1) {
+          problems.push(`${page}: "${title}": ${cells.length} values for ${headings.length - 1}`);
+        }
+        if (headings.length <= 2) continue;
+        cells.forEach((cell, i) => {
+          const label = cell.getAttribute("data-label");
+          if (label !== headings[i + 1]) {
+            problems.push(`${page}: "${title}": label "${label}" under "${headings[i + 1]}"`);
+          }
+        });
+      }
+    }
+  }
+  return problems;
+}
+
 /** Same menu on every page of a language, and the current page marked in it. */
 export function checkMenu(site) {
   const problems = [];
@@ -649,6 +681,7 @@ export const CHECKS = {
   "same menu everywhere": checkMenu,
   "download page without version": checkDownload,
   "documentation complete": checkDocs,
+  "tables labelled for phones": checkTables,
   "colors and contrast": checkColors,
   "motion stopped on request": checkMotion,
   "copied and converted files as listed": checkSources,

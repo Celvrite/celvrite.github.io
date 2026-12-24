@@ -1051,28 +1051,11 @@ kbd {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Four columns do not fit: the element on its own line, the three formats below. */
-  .losses tr {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 0.75rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--ink-line);
-  }
-
-  .losses :is(th, td) {
-    padding: 0;
-    border: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .losses tr > :first-child {
-    grid-column: 1 / -1;
-    width: auto;
-  }
-
-  /* Each shortcut above what it does; the headings stay for screen readers. */
-  .shortcuts thead {
+  /*
+   * Tables stacked: one line per value, under the name of its row. The headings are only
+   * hidden from view: they still name the cells for screen readers.
+   */
+  thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1080,17 +1063,37 @@ kbd {
     clip-path: inset(50%);
   }
 
-  .shortcuts tbody tr {
+  tbody tr {
     display: block;
     padding: 0.7rem 0;
     border-bottom: 1px solid var(--ink-line);
   }
 
-  .shortcuts tbody :is(th, td) {
+  tbody :is(th, td) {
     display: block;
-    width: auto;
     padding: 0;
     border: 0;
+  }
+
+  :is(.losses, .shortcuts) th[scope="row"] {
+    width: auto;
+  }
+
+  /*
+   * The heading of the column in front of its value. The second line, for the browsers that
+   * know it, keeps screen readers from saying it twice.
+   */
+  td[data-label]::before {
+    content: attr(data-label) ": ";
+    content: attr(data-label) ": " / "";
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* French: a space that does not break before the colon. */
+  :lang(fr) td[data-label]::before {
+    content: attr(data-label) "\a0: ";
+    content: attr(data-label) "\a0: " / "";
   }
 }
 

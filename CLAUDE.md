@@ -91,6 +91,8 @@ Les textes nouveaux sont validés par EsyrisX avant d'être codés.
   (`scripts/lib/checks.mjs`).
 - Workflows : actions épinglées par SHA, droits minimaux ; seul le travail `deploy` peut
   publier (contrôlé).
+- Tableaux : sur téléphone, les colonnes s'empilent. Au-delà de deux colonnes, chaque valeur
+  porte un `data-label` égal à l'en-tête de sa colonne (contrôlé).
 - Un nouveau contrôle est accompagné d'un test qui introduit la faute.
 
 ## Git

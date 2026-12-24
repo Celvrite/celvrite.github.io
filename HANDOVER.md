@@ -1,22 +1,24 @@
 # HANDOVER
 
-État du site à la fin de l'étape 6 (24/12/2026), dernière étape de la partie 2.
+État du site après le correctif de l'étape 7 (24/12/2026).
 
-- **En ligne** : jusqu'à l'étape 5 (`dd26848`).
-- **Sur `develop`** : étape 6, en attente de revue.
+- **En ligne** : partie 2 complète (`438c374`).
+- **Sur `develop`** : étape 7, en attente de revue.
 
 ## Partie 2 : téléchargement, documentation, nouveautés
 
 - [x] **Étape 4** : dossier `site/`, workflow de publication, carte « Export PMD ». En ligne.
 - [x] **Étape 5** : pages Téléchargement et Nouveautés, menu. En ligne.
 - [x] **Étape 6** : page Documentation, menu complet, phrase de la carte PMD, règle de mise à
-      jour dans `CLAUDE.md`, contrôle complet. En attente de revue.
+      jour dans `CLAUDE.md`, contrôle complet. En ligne.
+- [x] **Étape 7 (correctif)** : sur téléphone, chaque valeur du tableau des exports est précédée
+      de son format (défaut vu par EsyrisX sur son téléphone). En attente de revue.
 
-## Vérifier l'étape 6
+## Vérifier l'étape 7
 
-`node scripts/preview.mjs`, puis <http://localhost:8080/docs/> et
-<http://localhost:8080/fr/documentation/> : sommaire, tableaux (aussi en fenêtre étroite), lien
-de langue, menu sur toutes les pages, et la carte PMD de l'accueil.
+`node scripts/preview.mjs`, puis <http://localhost:8080/docs/#exports> et
+<http://localhost:8080/fr/documentation/#exports>, en fenêtre étroite (moins de 640 px) puis
+large.
 
 ## Mise en ligne
 
@@ -43,22 +45,22 @@ n'a pas d'`index.html`). Workflow réussi (run 51553012797). Dans Settings > Env
 
 | Page              | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
 | ----------------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
-| Accueil, anglais  | 14 655 | 21 382 | 9 461      | 5 728 | 158 890  | 51 226            | 210 116 |
-| Accueil, français | 15 482 | 21 382 | 9 461      | 5 728 | 158 890  | 52 053            | 210 943 |
-| Download          | 10 270 | 21 382 | 0          | 4 846 | 0        | 36 498            | 36 498  |
-| Téléchargement    | 10 977 | 21 382 | 0          | 4 846 | 0        | 37 205            | 37 205  |
-| Docs              | 18 459 | 21 382 | 0          | 4 846 | 0        | 44 687            | 44 687  |
-| Documentation     | 20 724 | 21 382 | 0          | 4 846 | 0        | 46 952            | 46 952  |
-| What's new        | 5 903  | 21 382 | 0          | 4 846 | 0        | 32 131            | 32 131  |
-| Nouveautés        | 6 100  | 21 382 | 0          | 4 846 | 0        | 32 328            | 32 328  |
-| 404               | 1 486  | 21 382 | 0          | 4 846 | 0        | 27 714            | 27 714  |
+| Accueil, anglais  | 14 655 | 21 551 | 9 461      | 5 728 | 158 890  | 51 395            | 210 285 |
+| Accueil, français | 15 482 | 21 551 | 9 461      | 5 728 | 158 890  | 52 222            | 211 112 |
+| Download          | 10 270 | 21 551 | 0          | 4 846 | 0        | 36 667            | 36 667  |
+| Téléchargement    | 10 977 | 21 551 | 0          | 4 846 | 0        | 37 374            | 37 374  |
+| Docs              | 18 875 | 21 551 | 0          | 4 846 | 0        | 45 272            | 45 272  |
+| Documentation     | 21 140 | 21 551 | 0          | 4 846 | 0        | 47 537            | 47 537  |
+| What's new        | 5 903  | 21 551 | 0          | 4 846 | 0        | 32 300            | 32 300  |
+| Nouveautés        | 6 100  | 21 551 | 0          | 4 846 | 0        | 32 497            | 32 497  |
+| 404               | 1 486  | 21 551 | 0          | 4 846 | 0        | 27 883            | 27 883  |
 
 ## Validation
 
 | Niveau                                               | Statut                          |
 | ---------------------------------------------------- | ------------------------------- |
-| Contrôles automatiques (local)                       | réussi (`pnpm check`, 90 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 6      |
+| Contrôles automatiques (local)                       | réussi (`pnpm check`, 95 tests) |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 7      |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX           |
 
 Vu par le développeur dans Chrome (320 à 1920 px), Firefox et WebKit (320 à 1280 px), sous
