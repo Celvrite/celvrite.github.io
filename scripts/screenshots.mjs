@@ -18,7 +18,7 @@ const FOLDER = "assets/screenshots";
 /** What to read, commit by commit: name of the file and SHA-256 of the PNG. */
 const ORIGINALS = [
   {
-    commit: "edc9bbe8971157ea7aad612f79a56ad2cd9ccfc4", // v0.2.0
+    commit: "5ad5fbbb0f5209868fe7078ad02b86db87b23202", // v0.2.0
     files: {
       "light-formatted": "21aa9bd0ecd3356887ae8af13f1f494ddf0a137fa618d2e74a8647d39d65b21f",
       "light-source": "1b796b3666a8a3ca20ff87b00a5ad8b5cb2543be147fbe2e67bb6689d6f5e93b",
@@ -29,7 +29,7 @@ const ORIGINALS = [
     },
   },
   {
-    commit: "bf3794a3f2815a3ef1d85337ece75b27fe69ed78", // made with Celvrite 0.4.0
+    commit: "dee9f9fe042f9af9b255b4eda79f98fd08f1f0ff", // made with Celvrite 0.4.0
     files: {
       "pmd-preview": "6d18318b9de27b44d66da6a832e29beec7ad1a3570c1bdbbfd9c5bd9f4ff7d75",
       "pmd-source": "33ff02979a65a1753d20d80419e9f4a798168844b3e4e96a022b5e947c3a5725",
