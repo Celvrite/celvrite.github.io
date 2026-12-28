@@ -380,6 +380,26 @@ const FAULTS = [
       edited("fr/documentation/index.html", "telechargement/#warnings", "telechargement/#check"),
   ],
   [
+    "versions in order",
+    "former version still marked as the latest",
+    () =>
+      edited(
+        "whats-new/index.html",
+        '<li class="release">',
+        '<li class="release is-latest"><p class="badge">Latest version</p>',
+      ),
+  ],
+  [
+    "versions in order",
+    "versions out of order",
+    () => edited("fr/nouveautes/index.html", ">0.2.0</h2>", ">0.5.0</h2>"),
+  ],
+  [
+    "versions in order",
+    "notes of another version",
+    () => edited("whats-new/index.html", "releases/tag/v0.4.0", "releases/tag/v0.3.0"),
+  ],
+  [
     "tables labelled for phones",
     "label missing",
     () => edited("docs/index.html", ' data-label="PDF"', ""),

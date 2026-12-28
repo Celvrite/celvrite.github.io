@@ -685,6 +685,28 @@ export function checkTables(site) {
   return problems;
 }
 
+/** What's new: the versions from the latest to the first, and only the first one marked. */
+export function checkReleases(site) {
+  const problems = [];
+  for (const page of ["whats-new/index.html", "fr/nouveautes/index.html"]) {
+    const releases = parse(text(site, page)).querySelectorAll(".timeline > .release");
+    const names = releases.map((release) => release.querySelector("h2").text.trim());
+    const sorted = names.toSorted((a, b) => b.localeCompare(a, "en", { numeric: true }));
+    if (names.length === 0 || names.join() !== sorted.join()) {
+      problems.push(`${page}: versions missing or out of order`);
+    }
+    releases.forEach((release, i) => {
+      const marked = release.classList.contains("is-latest") && release.querySelector(".badge");
+      if (Boolean(marked) !== (i === 0)) problems.push(`${page}: ${names[i]}: wrong mark`);
+      const notes = release.querySelector("a").getAttribute("href");
+      if (!notes.endsWith(`/releases/tag/v${names[i]}`)) {
+        problems.push(`${page}: ${names[i]}: link to the notes of another version`);
+      }
+    });
+  }
+  return problems;
+}
+
 /** Same menu on every page of a language, and the current page marked in it. */
 export function checkMenu(site) {
   const problems = [];
@@ -798,6 +820,7 @@ export const CHECKS = {
   "same menu everywhere": checkMenu,
   "download page without version": checkDownload,
   "documentation complete": checkDocs,
+  "versions in order": checkReleases,
   "tables labelled for phones": checkTables,
   "colors and contrast": checkColors,
   "theme on every page": checkTheme,

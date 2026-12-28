@@ -40,6 +40,7 @@
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js?v=468d694e"></script>
     <link rel="stylesheet" href="/assets/css/site.css?v=4709fe02" />
+    <script type="module" src="/assets/js/inner.js?v=12be1bb5"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -83,85 +84,105 @@
     <main id="content" tabindex="-1">
       <div class="page-head">
         <h1>What's new in Celvrite</h1>
-        <p>The published versions, the latest first.</p>
+        <p>What changed in Celvrite, version by version.</p>
+        <img class="band-art" src="/assets/art/news.svg" alt="" width="640" height="520" />
       </div>
       <div class="topics">
-        <section class="topic" aria-labelledby="v0-4-0">
-          <h2 id="v0-4-0">0.4.0</h2>
-          <div>
-            <p class="release-date"><time datetime="2026-12-28">December 28, 2026</time></p>
-            <p>
-              Open, preview, edit and save Portable Markdown (.pmd) files, and export them to PDF or
-              HTML. The format is still a draft. When Celvrite adds an extension to a file name, it
-              never replaces an existing file.
-            </p>
-            <p>
-              <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.4.0"
-                >Release notes for 0.4.0</a
-              >
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="v0-3-0">
-          <h2 id="v0-3-0">0.3.0</h2>
-          <div>
-            <p class="release-date"><time datetime="2026-12-24">December 24, 2026</time></p>
-            <p>
-              Export to Portable Markdown (.pmd), a format that is still a draft. Losses are listed
-              before the export.
-            </p>
-            <p>
-              <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.3.0"
-                >Release notes for 0.3.0</a
-              >
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="v0-2-0">
-          <h2 id="v0-2-0">0.2.0</h2>
-          <div>
-            <p class="release-date"><time datetime="2026-12-23">December 23, 2026</time></p>
-            <p>
-              Velin becomes Celvrite, because another Markdown editor already used that name. New
-              logo and icons.
-            </p>
-            <p>
-              <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.2.0"
-                >Release notes for 0.2.0</a
-              >
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="v0-1-1">
-          <h2 id="v0-1-1">0.1.1</h2>
-          <div>
-            <p class="release-date"><time datetime="2026-12-23">December 23, 2026</time></p>
-            <p>
-              Linux packages that work on more distributions. The application itself does not
-              change.
-            </p>
-            <p>
-              <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.1.1"
-                >Release notes for 0.1.1</a
-              >
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="v0-1-0">
-          <h2 id="v0-1-0">0.1.0</h2>
-          <div>
-            <p class="release-date"><time datetime="2026-12-23">December 23, 2026</time></p>
-            <p>
-              First release: two editing modes, tabs, HTML and PDF export, recovery after a crash,
-              light and dark themes, English and French.
-            </p>
-            <p>
-              <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.1.0"
-                >Release notes for 0.1.0</a
-              >
-            </p>
-          </div>
-        </section>
+        <ol class="timeline">
+          <li class="release is-latest">
+            <div class="release-head">
+              <h2 id="v0-4-0">0.4.0</h2>
+              <p class="release-date"><time datetime="2026-12-28">December 28, 2026</time></p>
+            </div>
+            <div class="card">
+              <p class="badge">Latest version</p>
+              <h3>PMD files can be opened and edited</h3>
+              <p>
+                Open, preview, edit and save Portable Markdown (.pmd) files, and export them to PDF
+                or HTML. The format is still a draft. When Celvrite adds an extension to a file
+                name, it never replaces an existing file.
+              </p>
+              <p>
+                <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.4.0"
+                  >Release notes for 0.4.0</a
+                >
+              </p>
+            </div>
+          </li>
+          <li class="release">
+            <div class="release-head">
+              <h2 id="v0-3-0">0.3.0</h2>
+              <p class="release-date"><time datetime="2026-12-24">December 24, 2026</time></p>
+            </div>
+            <div class="card">
+              <h3>PMD export</h3>
+              <p>
+                Export to Portable Markdown (.pmd), a format that is still a draft. Losses are
+                listed before the export.
+              </p>
+              <p>
+                <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.3.0"
+                  >Release notes for 0.3.0</a
+                >
+              </p>
+            </div>
+          </li>
+          <li class="release">
+            <div class="release-head">
+              <h2 id="v0-2-0">0.2.0</h2>
+              <p class="release-date"><time datetime="2026-12-23">December 23, 2026</time></p>
+            </div>
+            <div class="card">
+              <h3>A new name</h3>
+              <p>
+                Velin becomes Celvrite, because another Markdown editor already used that name. New
+                logo and icons.
+              </p>
+              <p>
+                <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.2.0"
+                  >Release notes for 0.2.0</a
+                >
+              </p>
+            </div>
+          </li>
+          <li class="release">
+            <div class="release-head">
+              <h2 id="v0-1-1">0.1.1</h2>
+              <p class="release-date"><time datetime="2026-12-23">December 23, 2026</time></p>
+            </div>
+            <div class="card">
+              <h3>More Linux distributions</h3>
+              <p>
+                Linux packages that work on more distributions. The application itself does not
+                change.
+              </p>
+              <p>
+                <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.1.1"
+                  >Release notes for 0.1.1</a
+                >
+              </p>
+            </div>
+          </li>
+          <li class="release">
+            <div class="release-head">
+              <h2 id="v0-1-0">0.1.0</h2>
+              <p class="release-date"><time datetime="2026-12-23">December 23, 2026</time></p>
+            </div>
+            <div class="card">
+              <h3>The first version</h3>
+              <p>
+                First release: two editing modes, tabs, HTML and PDF export, recovery after a crash,
+                light and dark themes, English and French.
+              </p>
+              <p>
+                <a href="https://github.com/EsyrisX/Celvrite/releases/tag/v0.1.0"
+                  >Release notes for 0.1.0</a
+                >
+              </p>
+            </div>
+          </li>
+        </ol>
+
         <p class="topics-end">
           For every detail, see
           <a href="https://github.com/EsyrisX/Celvrite/blob/main/CHANGELOG.md"
