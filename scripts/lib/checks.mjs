@@ -8,6 +8,7 @@ import { parse } from "node-html-parser";
 import { parse as parseYaml } from "yaml";
 import { countText } from "../../site/assets/js/demo-timeline.js";
 import { composeOgSvg, OG_PAGES, OG_SIZE } from "../og-images.mjs";
+import { checkFingerprints } from "./fingerprints.mjs";
 
 export const ORIGIN = "https://celvrite.github.io";
 
@@ -676,6 +677,7 @@ export const CHECKS = {
   "safe publication": checkWorkflows,
   "only the site is published": checkPublished,
   "internal links": checkLinks,
+  "styles and scripts with their fingerprint": checkFingerprints,
   "no outside resource, security policy": checkResources,
   "English and French equivalent": checkLanguages,
   "same menu everywhere": checkMenu,

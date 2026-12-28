@@ -1,4 +1,4 @@
-import { countText, DURATION, stateAt, typingTimes } from "./demo-timeline.js";
+import { countText, DURATION, stateAt, typingTimes } from "./demo-timeline.js?v=4a88c962";
 
 /**
  * Demonstration of the two modes. The page contains its final state (formatted mode),

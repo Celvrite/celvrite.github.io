@@ -42,6 +42,7 @@ pnpm install
 pnpm preview      # site local sur http://localhost:8080
 pnpm check        # tous les contrôles
 pnpm format       # Prettier
+pnpm stamp        # empreintes des CSS et JS (après tout changement dans site/assets/css ou js)
 pnpm og           # images de partage (après un changement de titre ou de logo)
 pnpm screenshots  # captures : PNG de Celvrite convertis en WebP sans perte
 ```
@@ -69,6 +70,10 @@ Les textes nouveaux sont validés par EsyrisX avant d'être codés.
 - Pages en HTML : adresses internes écrites depuis la racine (`/assets/...`), car GitHub
   Pages sert `404.html` à n'importe quelle profondeur.
 - Aucun style ni script en ligne (refusés par la CSP).
+- Cache : les CSS et JS sont demandés avec l'empreinte de leur contenu
+  (`/assets/css/site.css?v=<8 caractères>`), aussi entre modules (`./demo.js?v=...`). Après
+  tout changement, lancer `pnpm stamp` et commiter le résultat : une empreinte périmée est
+  refusée par `pnpm check`. Rien n'est calculé à la publication.
 - Couleurs : variables de `:root` dans `site.css` seulement. Une nouvelle paire texte et
   fond s'ajoute à `CONTRASTS` (`scripts/lib/checks.mjs`). Le bleu `#3044EF` sur la nuit
   `#0C1930` (2,67:1) et le vert `#3DE7AB` sur blanc (1,59:1) ne servent jamais à du texte.
@@ -87,8 +92,8 @@ Les textes nouveaux sont validés par EsyrisX avant d'être codés.
   exception : la mention « Interface affichée en anglais » (`FRENCH_ONLY`).
 - Nouvelles captures : changer l'étiquette, le commit et les empreintes en tête de
   `scripts/screenshots.mjs`, puis lancer `pnpm screenshots`.
-- Une nouvelle page s'ajoute dans les deux langues à `PAIRS` et au menu de toutes les pages ; une nouvelle sorte de fichier à `PUBLISHED`
-  (`scripts/lib/checks.mjs`).
+- Une nouvelle page s'ajoute dans les deux langues à `PAIRS` et au menu de toutes les pages ;
+  une nouvelle sorte de fichier à `PUBLISHED` (`scripts/lib/checks.mjs`).
 - Workflows : actions épinglées par SHA, droits minimaux ; seul le travail `deploy` peut
   publier (contrôlé).
 - Tableaux : sur téléphone, les colonnes s'empilent. Au-delà de deux colonnes, chaque valeur

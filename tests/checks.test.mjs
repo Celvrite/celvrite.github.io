@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { CHECKS, contrastRatio } from "../scripts/lib/checks.mjs";
+import { stampedFiles } from "../scripts/lib/fingerprints.mjs";
 import { readSite } from "../scripts/lib/site.mjs";
 
 const site = readSite();
@@ -395,6 +396,36 @@ const FAULTS = [
       ),
   ],
   [
+    "styles and scripts with their fingerprint",
+    "style changed, old address",
+    () => edited(CSS, ":root {", ":root {\n  /* changed */"),
+  ],
+  [
+    "styles and scripts with their fingerprint",
+    "script of the page changed, old address",
+    () => edited("assets/js/site.js", "if (label)", "if (label != null)"),
+  ],
+  [
+    "styles and scripts with their fingerprint",
+    "imported module changed, old address",
+    () => edited("assets/js/demo-timeline.js", "TICK + 1000", "TICK + 2000"),
+  ],
+  [
+    "styles and scripts with their fingerprint",
+    "style without fingerprint",
+    () => edited("fr/documentation/index.html", /site\.css\?v=\w+/, "site.css"),
+  ],
+  [
+    "styles and scripts with their fingerprint",
+    "module without fingerprint",
+    () => edited("assets/js/site.js", /demo\.js\?v=\w+/, "demo.js"),
+  ],
+  [
+    "styles and scripts with their fingerprint",
+    "address written in a way that is not recognized",
+    () => edited("index.html", /src="\/assets\/js\/site\.js[^"]*"/, "src='/assets/js/site.js'"),
+  ],
+  [
     "motion stopped on request",
     "transition for everyone",
     () => edited(CSS, "  text-underline-offset: 0.2em;", "  transition: color 1s;"),
@@ -446,4 +477,26 @@ for (const [name, fault, make] of FAULTS) {
 test("contrast ratio: known values", () => {
   assert.equal(contrastRatio("#000000", "#ffffff"), 21);
   assert.equal(contrastRatio("#3044ef", "#0c1930").toFixed(2), "2.67");
+});
+
+test("fingerprints: a change to a module reaches the pages, and only the right addresses", () => {
+  const scriptOf = (files) => files.get("index.html").match(/site\.js\?v=(\w+)/)[1];
+  const styleOf = (files) => files.get("index.html").match(/site\.css\?v=(\w+)/)[1];
+  const before = stampedFiles(site);
+  // demo-timeline.js is imported by demo.js, itself imported by site.js.
+  const after = stampedFiles(edited("assets/js/demo-timeline.js", "TICK + 1000", "TICK + 2000"));
+  assert.notEqual(scriptOf(after), scriptOf(before));
+  assert.equal(styleOf(after), styleOf(before));
+  assert.equal(
+    after.get("assets/js/site.js").match(/platform\.js\?v=\w+/)[0],
+    before.get("assets/js/site.js").match(/platform\.js\?v=\w+/)[0],
+  );
+});
+
+test("fingerprints: once written, they pass the check and do not change again", () => {
+  const changed = edited("assets/js/demo-timeline.js", "TICK + 1000", "TICK + 2000");
+  const written = new Map(changed);
+  for (const [path, text] of stampedFiles(changed)) written.set(path, Buffer.from(text));
+  assert.deepEqual(CHECKS["styles and scripts with their fingerprint"](written), []);
+  assert.deepEqual(stampedFiles(written), stampedFiles(changed));
 });

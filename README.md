@@ -44,9 +44,13 @@ pnpm check
 
 `pnpm check` runs Prettier, `html-validate`, the checks of this site and the tests of these
 checks: internal links, no outside resource, equivalent languages, same menu, no version
-number on the download page, documentation complete, contrast, reduced motion, demonstration, files copied from
-Celvrite, screenshots, sharing images, content of `site/`, workflows. GitHub Actions runs the
+number on the download page, documentation complete, up-to-date fingerprints, contrast, reduced motion, demonstration,
+files copied from Celvrite, screenshots, sharing images, content of `site/`, workflows. GitHub Actions runs the
 same command on every branch.
+
+`pnpm stamp` must be run after any change to a style or a script: it writes the fingerprint of
+each file in its address (`site.css?v=...`), so that browsers never use an old copy. The result
+is committed: nothing is computed when the site is published.
 
 `pnpm og` writes the sharing images again after a change to a headline or to the logo.
 `pnpm screenshots` downloads the screenshots of the Celvrite repository again and converts
