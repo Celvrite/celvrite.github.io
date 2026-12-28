@@ -377,6 +377,82 @@ const FAULTS = [
   ["colors and contrast", "low contrast", () => edited(CSS, "--mist: #c3cde0", "--mist: #3044ef")],
   [
     "colors and contrast",
+    "low contrast in the light theme",
+    () => edited(CSS, "--text-soft: #465063", "--text-soft: #8a94a6"),
+  ],
+  [
+    "colors and contrast",
+    "low contrast in the dark theme",
+    () => edited(CSS, /--link: #3de7ab/g, "--link: #3044ef"),
+  ],
+  [
+    "colors and contrast",
+    "two different dark themes",
+    () => edited(CSS, "--card: #13223e", "--card: #14233f"),
+  ],
+  [
+    "colors and contrast",
+    "color without a dark value",
+    () => edited(CSS, /    --control: #6f82a6;\n/g, ""),
+  ],
+  [
+    "theme on every page",
+    "script missing from one page",
+    () => edited("404.html", /<script src="\/assets\/js\/theme\.js[^>]*><\/script>/, ""),
+  ],
+  [
+    "theme on every page",
+    "script after the styles",
+    () =>
+      edited(
+        "docs/index.html",
+        /(<script src="\/assets\/js\/theme\.js[^>]*><\/script>)\s*(<link rel="stylesheet"[^>]*>)/,
+        "$2$1",
+      ),
+  ],
+  [
+    "theme on every page",
+    "script loaded as a module",
+    () =>
+      edited(
+        "fr/index.html",
+        '<script src="/assets/js/theme',
+        '<script type="module" src="/assets/js/theme',
+      ),
+  ],
+  [
+    "theme on every page",
+    "button visible without script",
+    () => edited("index.html", /(data-label-system="[^"]*")\s+hidden/, "$1"),
+  ],
+  [
+    "theme on every page",
+    "text of the button in the other language",
+    () =>
+      edited(
+        "fr/nouveautes/index.html",
+        'data-label-system="Revenir au thème du système"',
+        'data-label-system="Use the system theme"',
+      ),
+  ],
+  [
+    "no outside resource, security policy",
+    "storage in another script",
+    () =>
+      edited("assets/js/site.js", "if (label)", 'localStorage.setItem("theme", "x"); if (label)'),
+  ],
+  [
+    "no outside resource, security policy",
+    "something else stored by the script of the theme",
+    () =>
+      edited(
+        "assets/js/theme.js",
+        'localStorage.removeItem("theme")',
+        'localStorage.setItem("visits", 1)',
+      ),
+  ],
+  [
+    "colors and contrast",
     "color outside :root",
     () => edited(CSS, "color: var(--white);", "color: #abcdef;"),
   ],

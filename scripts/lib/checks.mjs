@@ -26,34 +26,41 @@ export const CSP =
   "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; " +
   "base-uri 'none'; form-action 'none'";
 
-/** Text and background pairs used by site.css, with the minimum ratio (WCAG AA). */
+/** Text and background pairs that are the same in both themes, with the minimum ratio (WCAG AA). */
 export const CONTRASTS = [
-  ["white", "night", 4.5],
-  ["white", "night-glow", 4.5],
-  ["mist", "night", 4.5],
-  ["mist", "night-glow", 4.5],
-  ["mist", "night-raised", 4.5],
-  ["mint", "night", 4.5],
-  ["mint", "night-glow", 4.5],
-  ["mint", "night-raised", 4.5],
-  ["mint-light", "night", 4.5],
-  ["mint-light", "night-glow", 4.5],
-  ["mint-light", "night-raised", 4.5],
+  ...["white", "mist", "mint", "mint-light"].flatMap((front) =>
+    ["night", "night-raised", "night-glow", "glow-blue", "glow-green"].map((back) => [
+      front,
+      back,
+      4.5,
+    ]),
+  ),
   ["night", "mint", 4.5],
   ["night", "mint-light", 4.5],
   ["night", "white", 4.5],
-  ["night-line", "night", 3],
-  ["ink", "white", 4.5],
-  ["ink", "paper", 4.5],
-  ["ink-soft", "paper", 4.5],
-  ["ink-soft", "white", 4.5],
   ["white", "blue", 4.5],
-  ["blue", "white", 4.5],
+  ["night-line", "night", 3],
+  ["band-line", "night", 3],
+  ["band-line", "glow-blue", 3],
   ["app-text", "night", 4.5],
   ["app-text", "night-raised", 4.5],
   ["app-muted", "night", 4.5],
   ["app-muted", "night-raised", 4.5],
+  ["app-muted", "app-deep", 4.5],
   ["app-markup", "night", 4.5],
+  ["app-page-text", "app-page", 4.5],
+];
+
+/** Pairs measured in the light theme and in the dark theme. */
+export const THEME_CONTRASTS = [
+  ...["text", "text-soft", "link", "link-hover"].flatMap((front) => [
+    [front, "surface", 4.5],
+    [front, "card", 4.5],
+  ]),
+  ["text", "tint", 4.5],
+  ["link", "tint", 4.5],
+  ["control", "surface", 3],
+  ["control", "card", 3],
 ];
 
 const text = (site, path) => site.get(path).toString("utf8");
@@ -163,7 +170,10 @@ export function checkResources(site) {
   for (const path of byExtension(site, ".js").filter((p) => p.startsWith("assets/"))) {
     const forbidden =
       /https?:\/\/|\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|document\.cookie|\b(local|session)Storage\b|\beval\s*\(/;
-    const found = text(site, path).match(forbidden);
+    // One exception: the theme chosen by the visitor, in the script of the theme only.
+    const allowed =
+      path === "assets/js/theme.js" ? /\blocalStorage\.(get|set|remove)Item\("theme"[,)]/g : /$^/g;
+    const found = text(site, path).replace(allowed, "").match(forbidden);
     if (found) problems.push(`${path}: "${found[0]}" is not allowed`);
   }
   return problems;
@@ -270,24 +280,96 @@ export function contrastRatio(a, b) {
   return (light + 0.05) / (dark + 0.05);
 }
 
-/** Colors only in :root, and enough contrast for each pair of CONTRASTS. */
+/** The blocks of site.css that may contain colors: light, dark by the system, dark forced. */
+const THEMES = [
+  /^:root\s*\{([^}]*)\}/m,
+  /@media screen and \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/,
+  /@media screen \{\s*:root\[data-theme="dark"\]\s*\{([^}]*)\}/,
+];
+
+/** Colors only in the blocks of the themes, and enough contrast for each pair, in both. */
 export function checkColors(site) {
   const problems = [];
-  const css = text(site, "assets/css/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
-  const root = css.match(/:root\s*\{([^}]*)\}/)?.[1] ?? "";
-  const colors = Object.fromEntries(
-    [...root.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)].map(([, name, hex]) => [name, hex]),
-  );
-  const elsewhere = css.replace(root, "").match(/#[0-9a-f]{3,8}\b(?=[^{}]*[;}])|\b(rgb|hsl)a?\(/i);
+  let css = text(site, "assets/css/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const [light, bySystem, forced] = THEMES.map((pattern) => {
+    const block = css.match(pattern)?.[1] ?? "";
+    css = css.replace(block, "");
+    return block;
+  });
+  const colorsOf = (block) =>
+    Object.fromEntries(
+      [...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{3,8})\b/gi)].map(([, name, hex]) => [name, hex]),
+    );
+  const elsewhere = css.match(/#[0-9a-f]{3,8}\b(?=[^{}]*[;}])|\b(rgb|hsl)a?\(/i);
   if (elsewhere) problems.push(`site.css: color "${elsewhere[0]}" written outside :root`);
-  for (const [front, back, minimum] of CONTRASTS) {
-    if (!colors[front] || !colors[back]) {
-      problems.push(`site.css: --${front} or --${back} is missing`);
+  const oneLine = (block) => block.replace(/\s+/g, " ").trim();
+  if (!bySystem || oneLine(bySystem) !== oneLine(forced)) {
+    problems.push("site.css: the two blocks of the dark theme are missing or different");
+  }
+  const themes = { light: colorsOf(light), dark: { ...colorsOf(light), ...colorsOf(forced) } };
+  const measure = (theme, pairs) => {
+    for (const [front, back, minimum] of pairs) {
+      const [a, b] = [themes[theme][front], themes[theme][back]];
+      if (!a || !b) {
+        problems.push(`site.css: --${front} or --${back} is missing`);
+        continue;
+      }
+      const ratio = contrastRatio(a, b);
+      if (ratio < minimum) {
+        problems.push(
+          `${theme}: --${front} on --${back}: ${ratio.toFixed(2)}, at least ${minimum} expected`,
+        );
+      }
+    }
+  };
+  measure("light", CONTRASTS);
+  for (const theme of ["light", "dark"]) measure(theme, THEME_CONTRASTS);
+  for (const [name] of THEME_CONTRASTS) {
+    if (!(name in colorsOf(forced))) problems.push(`site.css: --${name} has no dark value`);
+  }
+  return problems;
+}
+
+/** Texts of the theme button: what the next click does. */
+export const THEME_LABELS = {
+  en: {
+    dark: "Switch to dark theme",
+    light: "Switch to light theme",
+    system: "Use the system theme",
+  },
+  fr: {
+    dark: "Passer au thème sombre",
+    light: "Passer au thème clair",
+    system: "Revenir au thème du système",
+  },
+};
+
+/**
+ * Theme: the script in the <head> of every page, before the styles and never as a module
+ * (it would run too late), and one hidden button with its three texts.
+ */
+export function checkTheme(site) {
+  const problems = [];
+  for (const page of PAGES) {
+    const document = parse(text(site, page));
+    const loaded = document.querySelectorAll("head script, head link[rel='stylesheet']");
+    const [first] = loaded;
+    if (
+      !/^\/assets\/js\/theme\.js(\?|$)/.test(first?.getAttribute("src") ?? "") ||
+      ["type", "async", "defer"].some((name) => first.hasAttribute(name))
+    ) {
+      problems.push(`${page}: theme.js must come first in the <head>, as a plain script`);
+    }
+    const buttons = document.querySelectorAll("button.theme-toggle");
+    if (buttons.length !== 1 || !buttons[0].hasAttribute("hidden")) {
+      problems.push(`${page}: one theme button expected, hidden until the script runs`);
       continue;
     }
-    const ratio = contrastRatio(colors[front], colors[back]);
-    if (ratio < minimum) {
-      problems.push(`--${front} on --${back}: ${ratio.toFixed(2)}, at least ${minimum} expected`);
+    const labels = THEME_LABELS[document.querySelector("html").getAttribute("lang")];
+    for (const [next, label] of Object.entries(labels)) {
+      if (buttons[0].getAttribute(`data-label-${next}`) !== label) {
+        problems.push(`${page}: theme button, "${label}" expected`);
+      }
     }
   }
   return problems;
@@ -685,6 +767,7 @@ export const CHECKS = {
   "documentation complete": checkDocs,
   "tables labelled for phones": checkTables,
   "colors and contrast": checkColors,
+  "theme on every page": checkTheme,
   "motion stopped on request": checkMotion,
   "copied and converted files as listed": checkSources,
   "demonstration complete": checkDemo,

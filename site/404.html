@@ -12,7 +12,8 @@
     <meta name="theme-color" content="#0C1930" />
     <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/css/site.css?v=fa28f94f" />
+    <script src="/assets/js/theme.js?v=468d694e"></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=0f5e841e" />
   </head>
   <body>
     <header class="site-header">
@@ -23,6 +24,24 @@
         width="886"
         height="280"
       />
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark theme"
+        data-label-dark="Switch to dark theme"
+        data-label-light="Switch to light theme"
+        data-label-system="Use the system theme"
+        hidden
+      >
+        <svg class="icon-dark" viewBox="0 0 24 24">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg
+        ><svg class="icon-light" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg
+        ><svg class="icon-system" viewBox="0 0 24 24">
+          <path d="M3 4h18v12H3zM8 21h8M12 16v5" />
+        </svg>
+      </button>
     </header>
 
     <!-- GitHub Pages serves this single file for every missing address, at any depth:
