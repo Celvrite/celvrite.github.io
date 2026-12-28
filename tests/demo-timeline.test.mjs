@@ -5,33 +5,46 @@ import { countText, DURATION, stateAt, typingTimes } from "../site/assets/js/dem
 const text = "# Weekend hike\n\n- [ ] Trail map";
 const times = typingTimes(text);
 
-test("typing: one time per character, always increasing, about 7 s", () => {
+test("typing: one time per character, always increasing, about 5 s", () => {
   assert.equal(times.length, text.length);
   assert.ok(times.every((time, i) => i === 0 || time > times[i - 1]));
-  assert.ok(Math.abs(times.at(-1) - 7400) < 1);
+  assert.ok(Math.abs(times.at(-1) - 5400) < 1);
 });
 
-test("course: typed, Ctrl+E, formatted mode, box ticked, end", () => {
+test("course: a note in both modes, then a PMD file changed in its body", () => {
   const steps = [];
   for (let time = 0; time <= DURATION; time += 10) {
-    const { typed, ...state } = stateAt(time, times);
-    const step = JSON.stringify({ all: typed === text.length, ...state });
+    const { mode, ticked, hour, done } = stateAt(time, times);
+    const step = [mode, ticked ? "ticked" : "", hour, done ? "end" : ""].filter(Boolean).join(" ");
     if (step !== steps.at(-1)) steps.push(step);
   }
-  const step = (all, mode, keys, ticked, done) => JSON.stringify({ all, mode, keys, ticked, done });
   assert.deepEqual(steps, [
-    step(false, "raw", false, false, false),
-    step(true, "raw", false, false, false),
-    step(true, "raw", true, false, false),
-    step(true, "rich", true, false, false),
-    step(true, "rich", false, false, false),
-    step(true, "rich", false, true, false),
-    step(true, "rich", false, true, true),
+    "raw before",
+    "rich before",
+    "rich ticked before",
+    "preview ticked before",
+    "body ticked before",
+    "body ticked erased",
+    "body ticked after",
+    "preview ticked after",
+    "preview ticked after end",
   ]);
 });
 
-test("duration: between 11 and 13 s, as validated", () => {
-  assert.ok(DURATION >= 11000 && DURATION <= 13000, `${DURATION} ms`);
+test("Ctrl+E: shown around each change of mode, not when the PMD file opens", () => {
+  const shown = [];
+  for (let time = 0; time <= DURATION; time += 10) {
+    const { mode, keys } = stateAt(time, times);
+    if (keys && stateAt(time - 10, times).mode !== mode) shown.push(mode);
+  }
+  assert.deepEqual(shown, ["rich", "body", "preview"]);
+  assert.equal(stateAt(9800, times).keys, false);
+  // Everything is typed before the first Ctrl+E.
+  assert.equal(stateAt(5800, times).typed, text.length);
+});
+
+test("duration: 17 s, plus or minus 1 s, as validated", () => {
+  assert.ok(DURATION >= 16000 && DURATION <= 18000, `${DURATION} ms`);
 });
 
 test("counting: same rules as the status bar of Celvrite", () => {

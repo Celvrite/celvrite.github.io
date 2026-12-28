@@ -500,8 +500,8 @@ export function checkSources(site) {
 
 /**
  * Demonstration: hidden from screen readers, nothing in it can be reached with the
- * keyboard, real buttons hidden until the script runs, and a final state that is the same
- * document in both modes.
+ * keyboard, real buttons hidden until the script runs, the same note in both modes, and a final
+ * state that is the preview of the PMD file, the same document as its body.
  */
 export function checkDemo(site) {
   const problems = [];
@@ -520,8 +520,8 @@ export function checkDemo(site) {
     if (!clean(demo.querySelector(".demo-foot p") ?? demo.querySelector("h2"))) {
       problems.push(`${page}: the demonstration has no description`);
     }
-    if (view.getAttribute("data-mode") !== "rich") {
-      problems.push(`${page}: without script, the final state must be the formatted mode`);
+    if (view.getAttribute("data-mode") !== "preview" || !view.classList.contains("is-edited")) {
+      problems.push(`${page}: without script, the final state must be the preview, changed`);
     }
     const controls = demo.querySelector(".demo-controls");
     if (!controls?.hasAttribute("hidden")) {
@@ -540,7 +540,16 @@ export function checkDemo(site) {
     if (source.length !== 5 || source.join("\n") !== rich.join("\n")) {
       problems.push(`${page}: the two modes do not show the same document`);
     }
-    const { words, characters } = countText(rich.join("\n"));
+    for (const hour of view.querySelectorAll(".demo-hour")) {
+      if (hour.text !== hour.getAttribute("data-after")) problems.push(`${page}: former hour`);
+    }
+    const body = view.querySelectorAll(".demo-body > div").map(clean);
+    const written = body.filter(Boolean).map((l) => l.replace(/^(# |- )/, "").replaceAll("**", ""));
+    const preview = view.querySelectorAll(".demo-page [data-line]").map(clean);
+    if (written.length !== 4 || written.join("\n") !== preview.join("\n")) {
+      problems.push(`${page}: the preview and the body are not the same PMD file`);
+    }
+    const { words, characters } = countText(body.join("\n"));
     const counts = clean(view.querySelector(".demo-counts")).match(/\d+/g)?.map(Number);
     if (counts?.[0] !== words || counts?.[1] !== characters) {
       problems.push(`${page}: status bar, ${words} words and ${characters} characters expected`);

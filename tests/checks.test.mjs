@@ -145,11 +145,7 @@ const FAULTS = [
     "note about the language of the screenshots missing",
     () => edited("fr/index.html", /<p class="screenshots-language">.*?<\/p>/, ""),
   ],
-  [
-    "demonstration complete",
-    "announced",
-    () => edited("index.html", 'data-mode="rich" aria-hidden="true"', ""),
-  ],
+  ["demonstration complete", "announced", () => edited("index.html", ' aria-hidden="true"', "")],
   [
     "demonstration complete",
     "button inside the window",
@@ -168,12 +164,22 @@ const FAULTS = [
   [
     "demonstration complete",
     "source shown without script",
-    () => edited("index.html", 'data-mode="rich"', 'data-mode="raw"'),
+    () => edited("index.html", 'data-mode="preview"', 'data-mode="raw"'),
+  ],
+  [
+    "demonstration complete",
+    "preview different from the body",
+    () => edited("index.html", "Way back: 50 minutes</p>", "Way back: 55 minutes</p>"),
+  ],
+  [
+    "demonstration complete",
+    "hour before the change in the final state",
+    () => edited("fr/index.html", 'data-after="9">9<', 'data-after="9">8<'),
   ],
   [
     "demonstration complete",
     "wrong count",
-    () => edited("fr/index.html", "124 caractères", "125 caractères"),
+    () => edited("fr/index.html", /(\d+) caractères</, "1$1 caractères<"),
   ],
   ["screenshots complete", "wrong size", () => edited("index.html", 'height="800"', 'height="80"')],
   [
@@ -540,7 +546,7 @@ const FAULTS = [
   [
     "styles and scripts with their fingerprint",
     "imported module changed, old address",
-    () => edited("assets/js/demo-timeline.js", "TICK + 1000", "TICK + 2000"),
+    () => edited("assets/js/demo-timeline.js", "const TICK = 8200", "const TICK = 8300"),
   ],
   [
     "styles and scripts with their fingerprint",
@@ -656,7 +662,9 @@ test("fingerprints: a change to a module reaches the pages, and only the right a
   const styleOf = (files) => files.get("index.html").match(/site\.css\?v=(\w+)/)[1];
   const before = stampedFiles(site);
   // demo-timeline.js is imported by demo.js, itself imported by site.js.
-  const after = stampedFiles(edited("assets/js/demo-timeline.js", "TICK + 1000", "TICK + 2000"));
+  const after = stampedFiles(
+    edited("assets/js/demo-timeline.js", "const TICK = 8200", "const TICK = 8300"),
+  );
   assert.notEqual(scriptOf(after), scriptOf(before));
   assert.equal(styleOf(after), styleOf(before));
   assert.equal(
@@ -666,7 +674,7 @@ test("fingerprints: a change to a module reaches the pages, and only the right a
 });
 
 test("fingerprints: once written, they pass the check and do not change again", () => {
-  const changed = edited("assets/js/demo-timeline.js", "TICK + 1000", "TICK + 2000");
+  const changed = edited("assets/js/demo-timeline.js", "const TICK = 8200", "const TICK = 8300");
   const written = new Map(changed);
   for (const [path, text] of stampedFiles(changed)) written.set(path, Buffer.from(text));
   assert.deepEqual(CHECKS["styles and scripts with their fingerprint"](written), []);

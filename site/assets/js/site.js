@@ -1,4 +1,4 @@
-import { startDemo } from "./demo.js?v=2465a363";
+import { startDemo } from "./demo.js?v=2c209b7c";
 import { detectSystem } from "./platform.js?v=20779450";
 import { startReveal } from "./reveal.js?v=e7b760c4";
 

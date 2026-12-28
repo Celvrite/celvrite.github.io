@@ -39,8 +39,8 @@
     <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js?v=468d694e"></script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=6adabea9" />
-    <script type="module" src="/assets/js/site.js?v=921d9222"></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=96599def" />
+    <script type="module" src="/assets/js/site.js?v=769da389"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -109,14 +109,14 @@
 
       <section class="section demo" id="demo" aria-labelledby="demo-title">
         <div class="demo-head">
-          <h2 id="demo-title">See both modes</h2>
+          <h2 id="demo-title">Celvrite in action</h2>
           <p>Type Markdown, press Ctrl+E, and keep editing in the formatted document.</p>
         </div>
 
         <!-- Drawing of the application, not a real editor: hidden from screen readers, and
              described by the paragraph below. The page contains the final state; demo.js
              plays what comes before. -->
-        <div class="demo-window" data-mode="rich" aria-hidden="true">
+        <div class="demo-window is-edited" data-mode="preview" aria-hidden="true">
           <div class="demo-bar">
             <span class="demo-brand"
               ><img src="/assets/brand/icon.svg" alt="" width="1024" height="1024" />Celvrite</span
@@ -133,9 +133,14 @@
             <span>•</span>
             <span>☑</span>
             <span>❝</span>
-            <span class="demo-toggle">Formatted mode</span>
+            <span class="demo-toggle" data-markdown="Formatted mode" data-pmd="Preview"
+              >Preview</span
+            >
           </div>
-          <div class="demo-tabs"><span>hike.md</span></div>
+          <div class="demo-tabs">
+            <span class="demo-tab-markdown">hike.md</span
+            ><span class="demo-tab-pmd">route.pmd <b class="demo-badge">PMD</b></span>
+          </div>
           <div class="demo-editor">
             <div class="demo-source">
               <div class="demo-source-title"><span class="demo-mark"># </span>Weekend hike</div>
@@ -164,6 +169,31 @@
               </div>
               <div class="demo-rich-quote" data-text>Check the weather before leaving.</div>
             </div>
+            <div class="demo-body">
+              <div class="demo-source-title"><span class="demo-mark"># </span>Route</div>
+              <div></div>
+              <div>
+                Departure at <span class="demo-mark">**</span
+                ><b><span class="demo-hour" data-before="8" data-after="9">9</span> am</b
+                ><span class="demo-mark">**</span>, market square.
+              </div>
+              <div></div>
+              <div><span class="demo-mark">- </span>Way there: 40 minutes</div>
+              <div><span class="demo-mark">- </span>Way back: 50 minutes</div>
+            </div>
+            <div class="demo-preview">
+              <p class="demo-unsaved">Unsaved changes.</p>
+              <div class="demo-page">
+                <div class="demo-page-title" data-line="">Route</div>
+                <p data-line="">
+                  Departure at
+                  <b><span class="demo-hour" data-before="8" data-after="9">9</span> am</b>, market
+                  square.
+                </p>
+                <p class="demo-page-item" data-line="">Way there: 40 minutes</p>
+                <p class="demo-page-item" data-line="">Way back: 50 minutes</p>
+              </div>
+            </div>
             <div class="demo-keys"><kbd>Ctrl</kbd> + <kbd>E</kbd></div>
           </div>
           <div class="demo-status">
@@ -173,7 +203,7 @@
               data-wordother="words"
               data-characterone="character"
               data-characterother="characters"
-              >20 words, 105 characters</span
+              >15 words, 89 characters</span
             >
             <span
               class="demo-position demo-wide"
@@ -182,19 +212,27 @@
             ></span>
             <span class="demo-wide">UTF-8</span>
             <span class="demo-wide">LF</span>
-            <span class="demo-mode" data-raw="Source" data-rich="Formatted">Formatted</span>
+            <span
+              class="demo-mode"
+              data-raw="Source"
+              data-rich="Formatted"
+              data-body="PMD, source mode"
+              data-preview="PMD, preview"
+              >PMD, preview</span
+            >
           </div>
         </div>
         <div class="demo-foot">
           <p>
-            A short list for a hike is typed in source mode. Ctrl+E then shows it in formatted mode,
-            where “Trail map” is ticked.
+            A short list for a hike is typed in source mode, then Ctrl+E shows it in formatted mode.
+            A PMD file then opens in its preview; Ctrl+E shows its body: the departure time changes,
+            and the preview follows.
           </p>
           <!-- Shown by demo.js: without it, there is nothing to control. -->
           <div class="demo-controls" role="group" aria-label="Demonstration controls" hidden>
             <button type="button" data-pause="Pause" data-resume="Resume">Pause</button>
             <button type="button">Replay</button>
-            <button type="button" data-raw="Show source mode" data-rich="Show formatted mode">
+            <button type="button" data-body="Show source mode" data-preview="Show the preview">
               Show source mode
             </button>
           </div>

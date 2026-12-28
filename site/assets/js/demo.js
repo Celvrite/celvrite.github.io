@@ -1,8 +1,9 @@
-import { countText, DURATION, stateAt, typingTimes } from "./demo-timeline.js?v=4a88c962";
+import { countText, DURATION, stateAt, typingTimes } from "./demo-timeline.js?v=76a3f38f";
 
 /**
- * Demonstration of the two modes. The page contains its final state (formatted mode),
- * shown as it is without this script or when the visitor asked for less motion.
+ * Demonstration: a Markdown note in both modes, then a PMD file. The page contains its final
+ * state (the preview of the PMD file, changed), shown as it is without this script or when the
+ * visitor asked for less motion.
  */
 export function startDemo() {
   const root = document.getElementById("demo");
@@ -10,9 +11,10 @@ export function startDemo() {
   if (!view) return;
 
   const find = (selector) => root.querySelector(selector);
-  const [counts, position, mode] = ["counts", "position", "mode"].map((name) =>
+  const [counts, position, mode, toggle] = ["counts", "position", "mode", "toggle"].map((name) =>
     find(`.demo-${name}`),
   );
+  const hours = [...view.querySelectorAll(".demo-hour")];
   const controls = find(".demo-controls");
   const [pauseButton, replayButton, modeButton] = controls.querySelectorAll("button");
   const plural = new Intl.PluralRules(document.documentElement.lang);
@@ -47,6 +49,10 @@ export function startDemo() {
   const richText = [...view.querySelectorAll(".demo-rich [data-text]")]
     .map((e) => e.textContent.replace(/\s+/g, " ").trim())
     .join("\n");
+  const bodyText = () =>
+    [...view.querySelectorAll(".demo-body > div")]
+      .map((e) => e.textContent.replace(/\s+/g, " ").trim())
+      .join("\n");
 
   let elapsed = 0;
   let started = false;
@@ -61,6 +67,11 @@ export function startDemo() {
     view.dataset.mode = shown;
     view.classList.toggle("shows-keys", state.keys);
     view.classList.toggle("is-ticked", state.ticked);
+    view.classList.toggle("is-edited", state.hour === "after");
+    for (const hour of hours) {
+      hour.textContent = state.hour === "erased" ? "" : hour.dataset[state.hour];
+      hour.classList.toggle("has-caret", !state.done);
+    }
 
     const current = segments.findLast((s) => s.start <= state.typed);
     for (const segment of segments) {
@@ -68,11 +79,15 @@ export function startDemo() {
       const length = Math.max(0, state.typed - segment.start);
       segment.typed.textContent = text.slice(0, length);
       segment.rest.textContent = text.slice(length);
-      segment.typed.classList.toggle("has-caret", segment === current && !state.done);
+      segment.typed.classList.toggle("has-caret", segment === current && raw);
     }
 
     const raw = shown === "raw";
-    const { words, characters } = countText(raw ? source.slice(0, state.typed) : richText);
+    const pmd = shown === "preview" || shown === "body";
+    // Celvrite counts the body of a PMD file as it is written, in both of its views.
+    const { words, characters } = countText(
+      pmd ? bodyText() : raw ? source.slice(0, state.typed) : richText,
+    );
     const label = (count, name) => `${count} ${counts.dataset[name + plural.select(count)]}`;
     counts.textContent = `${label(words, "word")}, ${label(characters, "character")}`;
     const line = lines.findLastIndex((start) => start <= state.typed);
@@ -81,8 +96,9 @@ export function startDemo() {
       .replace("{line}", line + 1)
       .replace("{column}", state.typed - lines[line] + 1);
     mode.textContent = mode.dataset[shown];
+    toggle.textContent = toggle.dataset[pmd ? "pmd" : "markdown"];
 
-    modeButton.textContent = modeButton.dataset[raw ? "rich" : "raw"];
+    modeButton.textContent = modeButton.dataset[shown === "body" ? "preview" : "body"];
     pauseButton.textContent = pauseButton.dataset[paused ? "resume" : "pause"];
     pauseButton.setAttribute("aria-disabled", String(state.done));
     return state;
@@ -123,7 +139,7 @@ export function startDemo() {
   });
   modeButton.addEventListener("click", () => {
     // During the demonstration, the visitor takes over: straight to the end.
-    chosenMode = view.dataset.mode === "raw" ? "rich" : "raw";
+    chosenMode = view.dataset.mode === "body" ? "preview" : "body";
     finish();
   });
 
