@@ -500,8 +500,8 @@ function losslessWebpSize(file) {
 }
 
 /**
- * Screenshots: every file shown once in each language, lossless, with its real size (no
- * shift while loading), a description, a caption and a link to the file itself.
+ * Screenshots: every file shown in each language, never twice on a page, lossless, with its
+ * real size (no shift while loading), a description, a caption and a link to the file itself.
  */
 export function checkScreenshots(site) {
   const problems = [];
@@ -509,39 +509,52 @@ export function checkScreenshots(site) {
   for (const path of files) {
     if (!losslessWebpSize(site.get(path))) problems.push(`${path}: not a lossless WebP file`);
   }
-  for (const page of ["index.html", "fr/index.html"]) {
-    const figures = parse(text(site, page)).querySelectorAll("figure.screenshot");
-    const shown = figures.map((f) => f.querySelector("img")?.getAttribute("src")?.slice(1));
-    for (const path of files) {
-      const count = shown.filter((src) => src === path).length;
-      if (count !== 1) problems.push(`${page}: ${path} is shown ${count} times`);
+  for (const language of ["en", "fr"]) {
+    const seen = new Set();
+    for (const pair of PAIRS) {
+      const page = pair[language];
+      const document = parse(text(site, page));
+      const here = document
+        .querySelectorAll("img[src^='/assets/screenshots/']")
+        .map((image) => image.getAttribute("src").slice(1));
+      if (new Set(here).size !== here.length) problems.push(`${page}: a screenshot shown twice`);
+      for (const src of here) seen.add(src);
+      const figures = document.querySelectorAll("figure.screenshot");
+      if (figures.length !== here.length) {
+        problems.push(`${page}: a screenshot outside a figure, or a figure without one`);
+      }
+      for (const figure of figures) checkScreenshot(site, page, figure, problems);
     }
-    for (const figure of figures) {
-      const image = figure.querySelector("a > img");
-      if (!image) {
-        problems.push(`${page}: a screenshot without an image in a link`);
-        continue;
-      }
-      const src = image.getAttribute("src");
-      const size = site.has(src.slice(1)) && losslessWebpSize(site.get(src.slice(1)));
-      if (
-        !size ||
-        image.getAttribute("width") !== String(size.width) ||
-        image.getAttribute("height") !== String(size.height)
-      ) {
-        problems.push(`${page}: ${src}: width or height is not the size of the file`);
-      }
-      if (image.getAttribute("loading") !== "lazy") problems.push(`${page}: ${src}: not lazy`);
-      if (!image.getAttribute("alt")?.trim()) problems.push(`${page}: ${src}: no description`);
-      if (!figure.querySelector("figcaption")?.text.trim()) {
-        problems.push(`${page}: ${src}: no caption`);
-      }
-      if (figure.querySelector("a").getAttribute("href") !== src) {
-        problems.push(`${page}: ${src}: the link does not open this file`);
-      }
+    for (const path of files) {
+      if (!seen.has(path)) problems.push(`${path}: not shown (${language})`);
     }
   }
   return problems;
+}
+
+function checkScreenshot(site, page, figure, problems) {
+  const image = figure.querySelector("a > img");
+  if (!image) {
+    problems.push(`${page}: a screenshot without an image in a link`);
+    return;
+  }
+  const src = image.getAttribute("src");
+  const size = site.has(src.slice(1)) && losslessWebpSize(site.get(src.slice(1)));
+  if (
+    !size ||
+    image.getAttribute("width") !== String(size.width) ||
+    image.getAttribute("height") !== String(size.height)
+  ) {
+    problems.push(`${page}: ${src}: width or height is not the size of the file`);
+  }
+  if (image.getAttribute("loading") !== "lazy") problems.push(`${page}: ${src}: not lazy`);
+  if (!image.getAttribute("alt")?.trim()) problems.push(`${page}: ${src}: no description`);
+  if (!figure.querySelector("figcaption")?.text.trim()) {
+    problems.push(`${page}: ${src}: no caption`);
+  }
+  if (figure.querySelector("a").getAttribute("href") !== src) {
+    problems.push(`${page}: ${src}: the link does not open this file`);
+  }
 }
 
 /** Sharing images: right size, made from the current headline and logo. */

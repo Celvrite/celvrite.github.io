@@ -212,6 +212,21 @@ const FAULTS = [
   ],
   [
     "screenshots complete",
+    "file no longer shown in French",
+    () =>
+      edited(
+        "fr/documentation/index.html",
+        /<li>\s*<figure(?:(?!<\/li>)[\s\S])*pmd-source[\s\S]*?<\/li>/,
+        "",
+      ),
+  ],
+  [
+    "screenshots complete",
+    "loaded at once on an inner page",
+    () => edited("docs/index.html", 'loading="lazy"', 'loading="eager"'),
+  ],
+  [
+    "screenshots complete",
     "lossy file",
     () => {
       const file = Buffer.from(site.get("assets/screenshots/dark-source.webp"));
