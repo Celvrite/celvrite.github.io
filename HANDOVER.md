@@ -1,33 +1,25 @@
 # HANDOVER
 
-État du site après l'étape 9 (28/12/2026).
+État du site après l'étape 10 (28/12/2026).
 
-- **En ligne** : parties 1 à 3 (`b9e62ad`).
-- **Sur `develop`** : étape 9, en attente de revue.
+- **En ligne** : parties 1 à 4 (`6a940bc`).
+- **Sur `develop`** : étape 10, en attente de revue.
 
-## Partie 4 : refonte visuelle
+## Sortie de Celvrite 0.4.1
 
-- [x] **Étape 9** : maquettes, palettes, animations et textes validés par EsyrisX le 28/12/2026.
-      En attente de revue.
-  - Thème clair ou sombre selon le système ; un bouton force l'autre, un second clic revient au
-    système.
-  - Bandeau nuit, icônes et cartes sur Téléchargement, Documentation et Nouveautés (en frise).
-  - Documentation : sommaire qui suit la lecture, replié sur téléphone.
-  - Téléchargement : la carte du système du visiteur est marquée.
-  - Démonstration de 17 s, avec un fichier PMD. Deux captures d'un fichier PMD.
-  - Apparitions au défilement et effets au survol sur toutes les pages.
+- [x] **Étape 10** : textes validés par EsyrisX le 28/12/2026. En attente de revue.
+  - Nouveautés : jalon 0.4.1 en tête de la frise ; « Dernière version » passe de la 0.4.0 à la
+    0.4.1.
+  - Historique du dépôt Celvrite réécrit : nouveaux numéros de commit dans
+    `scripts/screenshots.mjs` et `SOURCES.md`. Logos et captures PNG relus à ces commits : mêmes
+    SHA-256. Captures WebP converties à nouveau : identiques octet pour octet.
+- Rien d'autre ne change sur le site, vérifié entre `v0.4.0` et `v0.4.1` : fonctions,
+  documentation, fichiers à télécharger, signature, captures, libellés de la démonstration.
 
-## Vérifier l'étape 9
+## Vérifier l'étape 10
 
-`node scripts/preview.mjs`, puis <http://localhost:8080/fr/> et les pages du menu, en fenêtre
-étroite et large :
-
-- le bouton de thème : trois états, choix gardé d'une page à l'autre, aucun flash au
-  rechargement ;
-- la démonstration jusqu'au bout, puis son dernier bouton ;
-- <http://localhost:8080/fr/documentation/> : le sommaire pendant le défilement ;
-- <http://localhost:8080/fr/telechargement/> : « Votre système » sur la bonne carte ;
-- le site avec JavaScript désactivé, et avec les animations réduites dans le système.
+`node scripts/preview.mjs`, puis <http://localhost:8080/whats-new/> et
+<http://localhost:8080/fr/nouveautes/>, en fenêtre étroite et large, dans les deux thèmes.
 
 ## Cache des CSS et JS
 
@@ -63,30 +55,30 @@ n'a pas d'`index.html`). Workflow réussi (run 51553012797). Dans Settings > Env
 
 ## Mesures (octets, non compressés)
 
-Avant : étape 8 (`b9e62ad`). Le total compte les captures chargées au défilement.
+Le total compte les captures chargées au défilement.
 
-| Page              | HTML   | CSS    | JavaScript | SVG   | Premier affichage, avant | après  | Total, avant | après   |
-| ----------------- | ------ | ------ | ---------- | ----- | ------------------------ | ------ | ------------ | ------- |
-| Accueil, anglais  | 18 400 | 33 875 | 12 780     | 8 917 | 51 547                   | 73 972 | 210 437      | 257 550 |
-| Accueil, français | 19 241 | 33 875 | 12 780     | 8 917 | 52 378                   | 74 813 | 211 268      | 258 391 |
-| Download          | 13 740 | 33 875 | 5 926      | 7 965 | 36 678                   | 61 506 | 36 678       | 61 506  |
-| Téléchargement    | 14 585 | 33 875 | 5 926      | 7 965 | 37 385                   | 62 351 | 37 385       | 62 351  |
-| Docs              | 33 797 | 33 875 | 5 926      | 8 889 | 52 158                   | 82 487 | 52 158       | 140 009 |
-| Documentation     | 36 932 | 33 875 | 5 926      | 8 889 | 55 052                   | 85 622 | 55 052       | 143 144 |
-| What's new        | 8 246  | 33 875 | 5 926      | 5 069 | 33 004                   | 53 116 | 33 004       | 53 116  |
-| Nouveautés        | 8 534  | 33 875 | 5 926      | 5 069 | 33 254                   | 53 404 | 33 254       | 53 404  |
-| 404               | 2 405  | 33 875 | 1 821      | 5 122 | 27 894                   | 43 223 | 27 894       | 43 223  |
+| Page              | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
+| ----------------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
+| Accueil, anglais  | 18 400 | 33 875 | 12 780     | 8 917 | 183 578  | 73 972            | 257 550 |
+| Accueil, français | 19 241 | 33 875 | 12 780     | 8 917 | 183 578  | 74 813            | 258 391 |
+| Download          | 13 740 | 33 875 | 5 926      | 7 965 | 0        | 61 506            | 61 506  |
+| Téléchargement    | 14 585 | 33 875 | 5 926      | 7 965 | 0        | 62 351            | 62 351  |
+| Docs              | 33 797 | 33 875 | 5 926      | 8 889 | 57 522   | 82 487            | 140 009 |
+| Documentation     | 36 932 | 33 875 | 5 926      | 8 889 | 57 522   | 85 622            | 143 144 |
+| What's new        | 9 032  | 33 875 | 5 926      | 5 069 | 0        | 53 902            | 53 902  |
+| Nouveautés        | 9 406  | 33 875 | 5 926      | 5 069 | 0        | 54 276            | 54 276  |
+| 404               | 2 405  | 33 875 | 1 821      | 5 122 | 0        | 43 223            | 43 223  |
 
 ## Validation
 
 | Niveau                                               | Statut                           |
 | ---------------------------------------------------- | -------------------------------- |
 | Contrôles automatiques (local)                       | réussi (`pnpm check`, 142 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 9       |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 10      |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX            |
 
-Vu par le développeur sous Linux, neuf pages, dans les deux thèmes : Chrome (dix largeurs, de 320
-à 1920 px), Firefox et WebKit (quatre largeurs, de 320 à 1280 px) ; axe, sans violation.
+Vu par le développeur sous Linux : les deux pages Nouveautés dans Chrome, Firefox et WebKit (cinq
+largeurs, de 320 à 1920 px, deux thèmes). Les autres pages n'ont pas changé depuis l'étape 9.
 
 ## Limites connues
 
