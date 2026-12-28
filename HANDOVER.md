@@ -1,30 +1,33 @@
 # HANDOVER
 
-État du site après l'étape 8 (28/12/2026).
+État du site après l'étape 9 (28/12/2026).
 
-- **En ligne** : parties 1 et 2, correctif de l'étape 7 compris (`9268bfa`).
-- **Sur `develop`** : étape 8, en attente de revue.
+- **En ligne** : parties 1 à 3 (`b9e62ad`).
+- **Sur `develop`** : étape 9, en attente de revue.
 
-## Partie 3 : sortie de Celvrite 0.4.0
+## Partie 4 : refonte visuelle
 
-- [x] **Étape 8** : textes validés par EsyrisX le 28/12/2026 (sources : notes de la release,
-      README, CHANGELOG et `src/i18n/` à l'étiquette `v0.4.0`). En attente de revue.
-  - Nouveautés : section 0.4.0.
-  - Accueil : carte « Fichiers PMD ».
-  - Documentation : section « Fichiers PMD » (`#pmd`) avec son tableau, noms de fichiers,
-    récupération, sauvegarde automatique, limites, questions fréquentes.
-  - Cache : empreinte du contenu dans l'adresse des CSS et JS, modules compris (`pnpm stamp`),
-    contrôlée par `pnpm check`.
-- Inchangés, vérifié dans les sources de la 0.4.0 : page Téléchargement, note sous le bouton,
-  libellés de la démonstration, raccourcis, six captures.
+- [x] **Étape 9** : maquettes, palettes, animations et textes validés par EsyrisX le 28/12/2026.
+      En attente de revue.
+  - Thème clair ou sombre selon le système ; un bouton force l'autre, un second clic revient au
+    système.
+  - Bandeau nuit, icônes et cartes sur Téléchargement, Documentation et Nouveautés (en frise).
+  - Documentation : sommaire qui suit la lecture, replié sur téléphone.
+  - Téléchargement : la carte du système du visiteur est marquée.
+  - Démonstration de 17 s, avec un fichier PMD. Deux captures d'un fichier PMD.
+  - Apparitions au défilement et effets au survol sur toutes les pages.
 
-## Vérifier l'étape 8
+## Vérifier l'étape 9
 
-`node scripts/preview.mjs`, puis, en fenêtre étroite (moins de 640 px) et large :
+`node scripts/preview.mjs`, puis <http://localhost:8080/fr/> et les pages du menu, en fenêtre
+étroite et large :
 
-- <http://localhost:8080/docs/#pmd> et <http://localhost:8080/fr/documentation/#pmd> ;
-- <http://localhost:8080/whats-new/> et <http://localhost:8080/fr/nouveautes/> ;
-- la carte PMD de <http://localhost:8080/> et de <http://localhost:8080/fr/>.
+- le bouton de thème : trois états, choix gardé d'une page à l'autre, aucun flash au
+  rechargement ;
+- la démonstration jusqu'au bout, puis son dernier bouton ;
+- <http://localhost:8080/fr/documentation/> : le sommaire pendant le défilement ;
+- <http://localhost:8080/fr/telechargement/> : « Votre système » sur la bonne carte ;
+- le site avec JavaScript désactivé, et avec les animations réduites dans le système.
 
 ## Cache des CSS et JS
 
@@ -60,35 +63,39 @@ n'a pas d'`index.html`). Workflow réussi (run 51553012797). Dans Settings > Env
 
 ## Mesures (octets, non compressés)
 
-| Page              | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
-| ----------------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
-| Accueil, anglais  | 14 763 | 21 551 | 9 505      | 5 728 | 158 890  | 51 547            | 210 437 |
-| Accueil, français | 15 594 | 21 551 | 9 505      | 5 728 | 158 890  | 52 378            | 211 268 |
-| Download          | 10 281 | 21 551 | 0          | 4 846 | 0        | 36 678            | 36 678  |
-| Téléchargement    | 10 988 | 21 551 | 0          | 4 846 | 0        | 37 385            | 37 385  |
-| Docs              | 25 761 | 21 551 | 0          | 4 846 | 0        | 52 158            | 52 158  |
-| Documentation     | 28 655 | 21 551 | 0          | 4 846 | 0        | 55 052            | 55 052  |
-| What's new        | 6 607  | 21 551 | 0          | 4 846 | 0        | 33 004            | 33 004  |
-| Nouveautés        | 6 857  | 21 551 | 0          | 4 846 | 0        | 33 254            | 33 254  |
-| 404               | 1 497  | 21 551 | 0          | 4 846 | 0        | 27 894            | 27 894  |
+Avant : étape 8 (`b9e62ad`). Le total compte les captures chargées au défilement.
+
+| Page              | HTML   | CSS    | JavaScript | SVG   | Premier affichage, avant | après  | Total, avant | après   |
+| ----------------- | ------ | ------ | ---------- | ----- | ------------------------ | ------ | ------------ | ------- |
+| Accueil, anglais  | 18 400 | 33 875 | 12 780     | 8 917 | 51 547                   | 73 972 | 210 437      | 257 550 |
+| Accueil, français | 19 241 | 33 875 | 12 780     | 8 917 | 52 378                   | 74 813 | 211 268      | 258 391 |
+| Download          | 13 740 | 33 875 | 5 926      | 7 965 | 36 678                   | 61 506 | 36 678       | 61 506  |
+| Téléchargement    | 14 585 | 33 875 | 5 926      | 7 965 | 37 385                   | 62 351 | 37 385       | 62 351  |
+| Docs              | 33 797 | 33 875 | 5 926      | 8 889 | 52 158                   | 82 487 | 52 158       | 140 009 |
+| Documentation     | 36 932 | 33 875 | 5 926      | 8 889 | 55 052                   | 85 622 | 55 052       | 143 144 |
+| What's new        | 8 246  | 33 875 | 5 926      | 5 069 | 33 004                   | 53 116 | 33 004       | 53 116  |
+| Nouveautés        | 8 534  | 33 875 | 5 926      | 5 069 | 33 254                   | 53 404 | 33 254       | 53 404  |
+| 404               | 2 405  | 33 875 | 1 821      | 5 122 | 27 894                   | 43 223 | 27 894       | 43 223  |
 
 ## Validation
 
 | Niveau                                               | Statut                           |
 | ---------------------------------------------------- | -------------------------------- |
-| Contrôles automatiques (local)                       | réussi (`pnpm check`, 105 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 8       |
+| Contrôles automatiques (local)                       | réussi (`pnpm check`, 142 tests) |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 9       |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX            |
 
-Vu par le développeur sous Linux : les neuf pages dans Chrome (320 à 1920 px) ; l'accueil, la
-documentation et les nouveautés dans Firefox et WebKit (320 à 1280 px). Cache essayé dans Chrome
-avec un serveur local qui répond `max-age=600`.
+Vu par le développeur sous Linux, neuf pages, dans les deux thèmes : Chrome (dix largeurs, de 320
+à 1920 px), Firefox et WebKit (quatre largeurs, de 320 à 1280 px) ; axe, sans violation.
 
 ## Limites connues
 
 - Les raccourcis, les pertes à l'export et les limites sont ceux de la 0.4.0 : à relire à chaque
   sortie de Celvrite (`CLAUDE.md`).
-- Aucune capture ne montre encore un fichier PMD.
+- Sans JavaScript, le sommaire de la Documentation est replié à côté du texte dans les
+  navigateurs qui ne connaissent pas `::details-content` ; il s'ouvre d'un clic.
+- `linkedom` (dépendance de développement) remplace le navigateur dans `tests/demo.test.mjs` : il
+  ne vérifie ni l'affichage ni les autres scripts d'interface (`toc.js`, `reveal.js`).
 - La vérification SHA-256 a été testée par EsyrisX sous Windows, et sous Linux par le
   développeur ; pas sur un Mac.
 - Aucun vrai lecteur d'écran essayé, ni Safari sur Mac ou iPhone, ni téléphone réel.
@@ -97,12 +104,7 @@ avec un serveur local qui répond `max-age=600`.
 - La démonstration est un dessin simplifié et montre Ctrl+E, aussi pour les visiteurs sur Mac.
 - Une CSP en `<meta>` ne peut pas interdire l'affichage du site dans un cadre.
 
-## Pour la partie 4 (à valider avant de commencer)
-
-- Deux captures produites par la supervision : l'aperçu d'un fichier PMD et son corps en mode
-  brut.
-
-Autres pistes, rien n'est décidé :
+## Pistes (rien n'est décidé ni commencé)
 
 - Captures de l'interface en français sur les pages françaises.
 - Images de partage propres à chaque page, `sitemap.xml`.

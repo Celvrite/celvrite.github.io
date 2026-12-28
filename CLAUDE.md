@@ -52,7 +52,8 @@ pnpm screenshots  # captures : PNG de Celvrite convertis en WebP sans perte
 Après la publication de la version (README, notes et `src/i18n/` à son étiquette font foi),
 dans les deux langues :
 
-1. **Page Nouveautés** : une section en tête (date et résumé tirés de la page de release).
+1. **Page Nouveautés** : un jalon en tête de la frise (date et résumé tirés de la page de
+   release) ; « Dernière version » et `is-latest` passent à ce jalon (contrôlé).
 2. **Points forts** de l'accueil, dont la **carte PMD** : retirer « prévu » de ce qui est
    sorti.
 3. **Documentation** : raccourcis, exports (pertes, refus), réglages, limites connues, FAQ.
@@ -74,24 +75,37 @@ Les textes nouveaux sont validés par EsyrisX avant d'être codés.
   (`/assets/css/site.css?v=<8 caractères>`), aussi entre modules (`./demo.js?v=...`). Après
   tout changement, lancer `pnpm stamp` et commiter le résultat : une empreinte périmée est
   refusée par `pnpm check`. Rien n'est calculé à la publication.
-- Couleurs : variables de `:root` dans `site.css` seulement. Une nouvelle paire texte et
-  fond s'ajoute à `CONTRASTS` (`scripts/lib/checks.mjs`). Le bleu `#3044EF` sur la nuit
+- Thèmes : clair ou sombre selon le système, ou forcé par le bouton (`theme.js`, premier
+  élément chargé du `<head>` de chaque page, jamais en module). Le bouton annonce l'action du
+  prochain clic ; ses trois textes sont dans la page et dans `THEME_LABELS`. `localStorage`
+  n'est permis que dans `theme.js`, pour cette seule préférence (contrôlé).
+- Couleurs : variables des blocs de thème en tête de `site.css` seulement ; les deux blocs
+  sombres sont identiques (contrôlé). Une nouvelle paire texte et fond s'ajoute à `CONTRASTS`
+  (même couleur dans les deux thèmes) ou à `THEME_CONTRASTS` (`scripts/lib/checks.mjs`). Le bleu `#3044EF` sur la nuit
   `#0C1930` (2,67:1) et le vert `#3DE7AB` sur blanc (1,59:1) ne servent jamais à du texte.
 - Toute `animation`, `transition` ou `scroll-behavior` est dans le bloc
   `@media (prefers-reduced-motion: no-preference)` de `site.css` (contrôlé). Un script qui
-  anime lit aussi cette préférence.
-- Démonstration : l'état final est dans la page, `demo.js` rejoue ce qui précède. Le texte
-  source et le document formaté doivent rester le même document (contrôlé). Libellés :
+  anime lit aussi cette préférence. Les lueurs des bandeaux bougent une fois, 5 s au plus
+  (WCAG 2.2.2, contrôlé) ; aucune animation sans fin.
+- Démonstration (17 s) : l'état final, l'aperçu du fichier PMD, est dans la page ; `demo.js`
+  rejoue ce qui précède. La note est la même dans les deux modes, le PMD dans son corps et son
+  aperçu (contrôlé). `tests/demo.test.mjs` exécute `demo.js` sur les vraies pages. Libellés :
   ceux de l'application (`src/i18n/en.ts` et `fr.ts` du dépôt Celvrite).
 - Page Téléchargement : aucun numéro de version, toujours `releases/latest` (contrôlé).
 - Page Nouveautés : dates et résumés tirés des pages de release de Celvrite.
-- La page reste complète et utilisable sans JavaScript.
+- La page reste complète et utilisable sans JavaScript. Une classe qui attend un script
+  (`reveal`, `is-mine`) n'est jamais écrite dans la page ; ce qui peut être caché est listé dans
+  `HIDDEN_ELEMENTS` et `HIDING_RULES` (contrôlé).
+- Pages intérieures : bandeau (`page-head`, dessin de `site/assets/art/`), puis sections avec
+  une icône de `site/assets/icons/` et des cartes (`cards`, `card`, `wide`, `lead`). Icônes et
+  dessins : SVG faits ici, sans rien charger (contrôlé), jamais une variante du logo.
 - Vocabulaire français : « mode brut », précisé « mode brut (la source Markdown) » à la
   première mention, et « mode formaté ». En anglais : « source mode », « formatted mode ».
 - Les deux langues ont la même structure, les mêmes images et les mêmes liens. Seule
   exception : la mention « Interface affichée en anglais » (`FRENCH_ONLY`).
-- Nouvelles captures : changer l'étiquette, le commit et les empreintes en tête de
-  `scripts/screenshots.mjs`, puis lancer `pnpm screenshots`.
+- Nouvelles captures : ajouter le commit, le nom et l'empreinte à `ORIGINALS`
+  (`scripts/screenshots.mjs`), puis lancer `pnpm screenshots`. Chaque capture est montrée dans
+  les deux langues (contrôlé), les mêmes dans les deux thèmes.
 - Une nouvelle page s'ajoute dans les deux langues à `PAIRS` et au menu de toutes les pages ;
   une nouvelle sorte de fichier à `PUBLISHED` (`scripts/lib/checks.mjs`).
 - Workflows : actions épinglées par SHA, droits minimaux ; seul le travail `deploy` peut
