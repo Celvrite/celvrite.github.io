@@ -29,6 +29,7 @@
     "@expo-google-fonts/inter": "0.4.3",
     "@resvg/resvg-js": "2.6.2",
     "html-validate": "11.30.0",
+    "linkedom": "0.18.15",
     "node-html-parser": "9.0.23",
     "prettier": "3.10.3",
     "sharp": "0.35.6",

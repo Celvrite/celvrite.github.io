@@ -64,6 +64,7 @@ export function startDemo() {
   function render() {
     const state = stateAt(elapsed, times);
     const shown = chosenMode ?? state.mode;
+    const raw = shown === "raw";
     view.dataset.mode = shown;
     view.classList.toggle("shows-keys", state.keys);
     view.classList.toggle("is-ticked", state.ticked);
@@ -82,7 +83,6 @@ export function startDemo() {
       segment.typed.classList.toggle("has-caret", segment === current && raw);
     }
 
-    const raw = shown === "raw";
     const pmd = shown === "preview" || shown === "body";
     // Celvrite counts the body of a PMD file as it is written, in both of its views.
     const { words, characters } = countText(

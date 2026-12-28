@@ -288,7 +288,7 @@ main {
 :is(.hero, .page-head, .not-found)::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   inset: -25%;
 }
 
@@ -316,8 +316,8 @@ main {
   position: relative;
   display: grid;
   align-items: center;
-  min-height: min(42rem, calc(100vh - 11rem));
-  padding: 3rem var(--gutter) 5rem;
+  min-height: min(48rem, calc(100vh - 5rem));
+  padding: 9rem var(--gutter) 5rem;
   overflow: hidden;
 }
 
@@ -416,6 +416,10 @@ main {
 
 /* Phone: smaller, so that it does not push the features too far down. */
 @media (max-width: 40rem) {
+  .hero {
+    padding-top: 3rem;
+  }
+
   .hero-symbol {
     width: 65vw;
     margin-top: 1.5rem;
@@ -1050,7 +1054,7 @@ main {
 
 /* On top of the band, so that its lights continue behind the menu. */
 @media (min-width: 40.01rem) {
-  .site-header:has(+ main > :is(.page-head, .not-found)) {
+  .site-header:has(+ main > :is(.hero, .page-head, .not-found)) {
     position: absolute;
     top: 0;
     right: 0;
@@ -1124,6 +1128,7 @@ main {
 
 .topic h2 {
   margin: 0;
+  scroll-margin-top: 2rem;
   font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -1141,13 +1146,13 @@ main {
   margin: 0 0 1rem;
 }
 
-.topic ul:not(.files) {
+.topic ul:not(.files, .screenshots) {
   max-width: 46rem;
   margin: 0 0 1rem;
   padding-left: 1.25rem;
 }
 
-.topic ul:not(.files) li {
+.topic ul:not(.files, .screenshots) li {
   margin-bottom: 0.35rem;
 }
 
@@ -1453,7 +1458,7 @@ td {
   font-weight: 400;
 }
 
-table + p {
+.topic table + p {
   margin-top: 1rem;
 }
 
