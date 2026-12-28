@@ -540,7 +540,7 @@ main {
 
 /* Celvrite disables its formatting toolbar in the preview of a PMD file. */
 [data-mode="preview"] .demo-tools > span:not(.demo-toggle) {
-  opacity: 0.45;
+  color: var(--app-muted);
 }
 
 .demo-tabs {
@@ -1376,6 +1376,7 @@ pre {
 
 .toc a {
   display: block;
+  scroll-margin: 1rem;
   margin-left: -2px;
   padding: 0.4rem 0.9rem;
   border-left: 2px solid transparent;
