@@ -410,7 +410,11 @@ export function checkMotion(site) {
   }
   for (const path of byExtension(site, ".js").filter((p) => p.startsWith("assets/"))) {
     const js = text(site, path);
-    const moves = /requestAnimationFrame|setInterval|\.animate\s*\(|IntersectionObserver/.test(js);
+    // toc.js watches what is on the screen, to mark a link: it must not animate either.
+    const moves =
+      path === "assets/js/toc.js"
+        ? /requestAnimationFrame|setInterval|\.animate\s*\(|scrollTo|scrollIntoView/.test(js)
+        : /requestAnimationFrame|setInterval|\.animate\s*\(|IntersectionObserver/.test(js);
     if (moves && !js.includes("(prefers-reduced-motion: reduce)")) {
       problems.push(`${path}: animates without reading prefers-reduced-motion`);
     }
@@ -642,6 +646,9 @@ export function checkDocs(site) {
     if (sections.length !== 10) problems.push(`${page}: ${sections.length} sections instead of 10`);
     if (listed.join() !== sections.join()) {
       problems.push(`${page}: the table of contents does not match the sections`);
+    }
+    if (!document.querySelector(".toc details > summary")) {
+      problems.push(`${page}: the table of contents cannot be folded`);
     }
     const shortcuts = document.querySelectorAll(".shortcuts tbody tr").length;
     if (shortcuts !== 15) problems.push(`${page}: ${shortcuts} shortcuts instead of 15`);

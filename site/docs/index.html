@@ -40,6 +40,7 @@
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js?v=468d694e"></script>
     <link rel="stylesheet" href="/assets/css/site.css?v=4709fe02" />
+    <script type="module" src="/assets/js/inner.js?v=12be1bb5"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -83,548 +84,666 @@
     <main id="content" tabindex="-1">
       <div class="page-head">
         <h1>Documentation</h1>
-        <p>How Celvrite works, what each export keeps, and what to know before you start.</p>
+        <p>Install, write, export: everything you need to know, section by section.</p>
+        <img class="band-art" src="/assets/art/docs.svg" alt="" width="640" height="520" />
       </div>
-      <div class="topics">
-        <nav class="toc" aria-labelledby="toc-title">
-          <h2 id="toc-title">Contents</h2>
-          <ol>
-            <li><a href="#install">Installation</a></li>
-            <li><a href="#modes">Two editing modes</a></li>
-            <li><a href="#shortcuts">Keyboard shortcuts</a></li>
-            <li><a href="#exports">Exports</a></li>
-            <li><a href="#pmd">PMD files</a></li>
-            <li><a href="#recovery">Recovery after a crash</a></li>
-            <li><a href="#settings">Settings</a></li>
-            <li><a href="#privacy">Privacy</a></li>
-            <li><a href="#limits">Known limitations</a></li>
-            <li><a href="#faq">Questions and answers</a></li>
-          </ol>
+      <div class="topics docs">
+        <nav class="toc" aria-label="Contents">
+          <details>
+            <summary>Contents</summary>
+            <ol>
+              <li><a href="#install">Installation</a></li>
+              <li><a href="#modes">Two editing modes</a></li>
+              <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+              <li><a href="#exports">Exports</a></li>
+              <li><a href="#pmd">PMD files</a></li>
+              <li><a href="#recovery">Recovery after a crash</a></li>
+              <li><a href="#settings">Settings</a></li>
+              <li><a href="#privacy">Privacy</a></li>
+              <li><a href="#limits">Known limitations</a></li>
+              <li><a href="#faq">Questions and answers</a></li>
+            </ol>
+          </details>
         </nav>
-        <section class="topic" aria-labelledby="install">
-          <h2 id="install">Installation</h2>
-          <div>
-            <p>
-              Choose your file and install it: see <a href="/download/">Download</a>. Celvrite can
-              open .md, .markdown and .pmd files from your file manager.
-            </p>
-            <p>
-              On Windows, if you already chose another program for these files, Windows keeps your
-              choice. On Linux, Celvrite is listed in “Open with”.
-            </p>
-            <p>Files open in tabs of a single window.</p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="modes">
-          <h2 id="modes">Two editing modes</h2>
-          <div>
-            <p>
-              Source mode shows the Markdown itself; formatted mode shows the rendered document,
-              which you can edit. Ctrl+E switches between them. Switching without editing never
-              changes the file.
-            </p>
-            <h3>Before formatted mode</h3>
-            <p>
-              Celvrite warns you if the document contains elements that an edit in formatted mode
-              would not preserve:
-            </p>
-            <ul>
-              <li>a metadata header (front matter): it would be destroyed;</li>
-              <li>reference links: they would become regular links;</li>
-              <li>wiki links: they would no longer work.</li>
-            </ul>
-            <p>
-              Raw HTML is kept, but shown as code. Celvrite also warns you above 100 KB of text,
-              because formatted mode may be slow.
-            </p>
-            <h3>After an edit</h3>
-            <p>
-              Formatted mode rewrites some Markdown in its own way: for example
-              <code>---</code> becomes <code>***</code>, and tables are realigned. The rendered
-              document is the same.
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="shortcuts">
-          <h2 id="shortcuts">Keyboard shortcuts</h2>
-          <div>
-            <p>On macOS, use Cmd instead of Ctrl.</p>
-            <table class="shortcuts">
-              <thead>
-                <tr>
-                  <th scope="col">Shortcut</th>
-                  <th scope="col">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+N</kbd>, <kbd>Ctrl+O</kbd></th>
-                  <td>New document, open a file</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+S</kbd>, <kbd>Ctrl+Shift+S</kbd></th>
-                  <td>Save, save as</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+E</kbd></th>
-                  <td>Switch between source mode and formatted mode</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd>, <kbd>Ctrl+K</kbd></th>
-                  <td>Bold, italic, link</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Y</kbd> (or <kbd>Ctrl+Shift+Z</kbd>)
-                  </th>
-                  <td>Undo, redo</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+F</kbd>, <kbd>Ctrl+H</kbd></th>
-                  <td>Find, find and replace</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+W</kbd></th>
-                  <td>Close the tab</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+Tab</kbd>, <kbd>Ctrl+Shift+Tab</kbd></th>
-                  <td>Next tab, previous tab</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+Minus</kbd>, <kbd>Ctrl+0</kbd>,
-                    <kbd>Ctrl+wheel</kbd>
-                  </th>
-                  <td>Zoom in, zoom out, default zoom (50 % to 300 %)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+Shift+F</kbd></th>
-                  <td>Focus mode (only the text stays visible)</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Esc</kbd></th>
-                  <td>Close a dialog, then the search panel, then focus mode</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+Shift+Enter</kbd>, <kbd>Ctrl+Shift+Backspace</kbd></th>
-                  <td>In a table (formatted mode): add, delete a row</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Ctrl+Alt+Enter</kbd>, <kbd>Ctrl+Alt+Backspace</kbd></th>
-                  <td>In a table (formatted mode): add, delete a column</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Tab</kbd> in the last cell of a table</th>
-                  <td>Add a row</td>
-                </tr>
-                <tr>
-                  <th scope="row"><kbd>Cmd+Q</kbd> (macOS)</th>
-                  <td>Quit, with the usual question if documents are not saved</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>
-              F5 and Ctrl+R do nothing, on purpose: they would reload the window and lose unsaved
-              work.
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="exports">
-          <h2 id="exports">Exports</h2>
-          <div>
-            <p>
-              This section is about Markdown documents. For an open .pmd file, see
-              <a href="#pmd">PMD files</a>.
-            </p>
-            <p>
-              What a format cannot keep is listed before the export: you can cancel. An export never
-              changes your document.
-            </p>
-            <p>
-              HTML gives one standalone page. PDF goes through the print dialog, on Windows only: on
-              Linux and macOS, export to HTML, then print the page from a browser. PMD gives one
-              .pmd file, in the Portable Markdown 0.1 format, which is still a draft.
-            </p>
-            <h3>What each format keeps</h3>
-            <table class="losses">
-              <thead>
-                <tr>
-                  <th scope="col">Element</th>
-                  <th scope="col">HTML</th>
-                  <th scope="col">PDF</th>
-                  <th scope="col">PMD</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Formulas and diagrams</th>
-                  <td data-label="HTML">shown</td>
-                  <td data-label="PDF">shown</td>
-                  <td data-label="PMD">kept as source text</td>
-                </tr>
-                <tr>
-                  <th scope="row">Code colors</th>
-                  <td data-label="HTML">kept</td>
-                  <td data-label="PDF">kept</td>
-                  <td data-label="PMD">lost</td>
-                </tr>
-                <tr>
-                  <th scope="row">Footnotes</th>
-                  <td data-label="HTML">kept</td>
-                  <td data-label="PDF">kept</td>
-                  <td data-label="PMD">plain text</td>
-                </tr>
-                <tr>
-                  <th scope="row">Relative links</th>
-                  <td data-label="HTML">kept</td>
-                  <td data-label="PDF">no destination</td>
-                  <td data-label="PMD">no destination</td>
-                </tr>
-                <tr>
-                  <th scope="row">Remote images</th>
-                  <td data-label="HTML">alternative text</td>
-                  <td data-label="PDF">alternative text</td>
-                  <td data-label="PMD">alternative text</td>
-                </tr>
-                <tr>
-                  <th scope="row">GIF, WebP, BMP, ICO and AVIF images</th>
-                  <td data-label="HTML">shown if readable</td>
-                  <td data-label="PDF">shown if readable</td>
-                  <td data-label="PMD">alternative text</td>
-                </tr>
-                <tr>
-                  <th scope="row">Raw HTML</th>
-                  <td data-label="HTML">shown as text</td>
-                  <td data-label="PDF">shown as text</td>
-                  <td data-label="PMD">shown as text</td>
-                </tr>
-                <tr>
-                  <th scope="row">Metadata header (front matter)</th>
-                  <td data-label="HTML">shown as text</td>
-                  <td data-label="PDF">shown as text</td>
-                  <td data-label="PMD">title, author, date and keywords only</td>
-                </tr>
-              </tbody>
-            </table>
-            <h3>When PMD export is refused</h3>
-            <p>Celvrite refuses the export, and writes nothing, in two cases:</p>
-            <ul>
-              <li>
-                the text uses characters missing from the embedded fonts, which cover the Latin
-                script only (no Greek, Cyrillic, emoji or arrows);
-              </li>
-              <li>quotes or lists are nested more than 32 levels deep.</li>
-            </ul>
-            <p>
-              The fonts are part of the file: about 75 KB for each one used (regular, bold, italic,
-              bold italic, monospace). A short document with a heading takes about 150 KB.
-            </p>
-            <h3>File names</h3>
-            <p>
-              If the name you type has no extension, Celvrite adds one: “notes” becomes “notes.md”.
-              It never replaces an existing file that way: the save or export is refused, and
-              nothing is written. To replace the file, type its full name.
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="pmd">
-          <h2 id="pmd">PMD files</h2>
-          <div>
-            <p>
-              Portable Markdown 0.1 is still a draft and may change. Celvrite reads, checks and lays
-              out these files with the reference implementation of the format.
-            </p>
-            <ul class="screenshots">
-              <li>
-                <figure class="screenshot">
-                  <a href="/assets/screenshots/pmd-preview.webp"
-                    ><img
-                      src="/assets/screenshots/pmd-preview.webp"
-                      alt="Celvrite shows an invoice in PMD format, page by page, with a table and its totals."
-                      width="1200"
-                      height="800"
-                      loading="lazy"
-                  /></a>
-                  <figcaption>Preview of a PMD file</figcaption>
-                </figure>
-              </li>
-              <li>
-                <figure class="screenshot">
-                  <a href="/assets/screenshots/pmd-source.webp"
-                    ><img
-                      src="/assets/screenshots/pmd-source.webp"
-                      alt="The body of the same file in source mode, with its Markdown syntax visible."
-                      width="1200"
-                      height="800"
-                      loading="lazy"
-                  /></a>
-                  <figcaption>The same file in source mode</figcaption>
-                </figure>
-              </li>
-            </ul>
-            <h3>Open and preview</h3>
-            <p>
-              Open a .pmd file like any other: Open dialog, recent files, drag and drop or
-              double-click.
-            </p>
-            <p>
-              The preview shows its pages as they would be printed. Links and form fields cannot be
-              clicked. Opening, viewing, zooming and closing never change the file.
-            </p>
-            <p>
-              A file with errors opens with a banner that lists them. A file that is not Portable
-              Markdown, or that uses another version of the format, is refused.
-            </p>
-            <h3>Edit</h3>
-            <p>
-              Ctrl+E switches between the preview and the body of the file, which you edit as
-              Markdown in source mode. The preview shows your changes before you save.
-            </p>
-            <h3>Save</h3>
-            <p>
-              Only the body changes: metadata, style, fonts, embedded images and form are kept
-              exactly as they were.
-            </p>
-            <p>
-              The whole file is checked first. If it would not be valid, nothing is written: a
-              message gives the line and how to fix it, and offers to save the body as Markdown.
-              Examples: raw HTML, a relative link.
-            </p>
-            <h3>Save As</h3>
-            <p>
-              A name ending in .md or .markdown saves the body alone as Markdown, and what is lost
-              is listed first. Any other name stays a PMD file, with .pmd added: “report.v2” becomes
-              “report.v2.pmd”.
-            </p>
-            <h3>Export</h3>
-            <p>
-              PDF export writes the file directly, without the print window: the pages are those of
-              the reference tool. HTML export contains the body, and what is lost is listed first.
-              Both use the text as it is in the editor, saved or not.
-            </p>
-            <h3>What is kept from a PMD file</h3>
-            <table class="losses">
-              <thead>
-                <tr>
-                  <th scope="col">Element</th>
-                  <th scope="col">HTML</th>
-                  <th scope="col">PDF</th>
-                  <th scope="col">Markdown</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Embedded images</th>
-                  <td data-label="HTML">not exported</td>
-                  <td data-label="PDF">as in the preview</td>
-                  <td data-label="Markdown">lost</td>
-                </tr>
-                <tr>
-                  <th scope="row">Directives and form fields</th>
-                  <td data-label="HTML">kept as text</td>
-                  <td data-label="PDF">as in the preview</td>
-                  <td data-label="Markdown">kept as text</td>
-                </tr>
-                <tr>
-                  <th scope="row">Attributes</th>
-                  <td data-label="HTML">kept as text</td>
-                  <td data-label="PDF">as in the preview</td>
-                  <td data-label="Markdown">kept as text</td>
-                </tr>
-                <tr>
-                  <th scope="row">Style</th>
-                  <td data-label="HTML">replaced by the HTML page style</td>
-                  <td data-label="PDF">as in the preview</td>
-                  <td data-label="Markdown">lost</td>
-                </tr>
-                <tr>
-                  <th scope="row">Fonts</th>
-                  <td data-label="HTML">not embedded</td>
-                  <td data-label="PDF">as in the preview</td>
-                  <td data-label="Markdown">lost</td>
-                </tr>
-                <tr>
-                  <th scope="row">Form values</th>
-                  <td data-label="HTML">not exported</td>
-                  <td data-label="PDF">as in the preview</td>
-                  <td data-label="Markdown">lost</td>
-                </tr>
-                <tr>
-                  <th scope="row">Comments</th>
-                  <td data-label="HTML">not exported</td>
-                  <td data-label="PDF">become PDF notes</td>
-                  <td data-label="Markdown">lost</td>
-                </tr>
-                <tr>
-                  <th scope="row">Signature</th>
-                  <td data-label="HTML">not exported</td>
-                  <td data-label="PDF">does not appear</td>
-                  <td data-label="Markdown">lost</td>
-                </tr>
-              </tbody>
-            </table>
-            <h3>Read-only files</h3>
-            <p>
-              A file with comments or a signature cannot be edited, because saving it would break
-              them. You can still view it and export it to PDF.
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="recovery">
-          <h2 id="recovery">Recovery after a crash</h2>
-          <div>
-            <p>
-              Celvrite regularly copies unsaved changes, even in untitled documents. After an
-              unexpected shutdown, it offers three choices: <strong>Recover</strong>,
-              <strong>Ignore</strong> (deletes the copy) or <strong>Later</strong>.
-            </p>
-            <p>A recovered document is not saved yet: check it, then save it.</p>
-            <p>
-              A PMD file reopens with its recovered body if the file has not changed. Otherwise, the
-              body is offered as an untitled Markdown document.
-            </p>
-            <p>
-              If another program changes a file you have open, Celvrite reloads it, or asks you
-              first if you have unsaved changes.
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="settings">
-          <h2 id="settings">Settings</h2>
-          <div>
-            <p>Open Settings (⚙). A new language is applied the next time Celvrite starts.</p>
-            <dl class="facts">
-              <div>
-                <dt>Language</dt>
-                <dd>Same as the system, Français or English</dd>
+
+        <div>
+          <section class="topic" aria-labelledby="install">
+            <div class="section-head">
+              <img src="/assets/icons/install.svg" alt="" width="48" height="48" />
+              <h2 id="install">Installation</h2>
+            </div>
+            <div class="cards">
+              <div class="card wide">
+                <p>
+                  Choose your file and install it: see <a href="/download/">Download</a>. Celvrite
+                  can open .md, .markdown and .pmd files from your file manager.
+                </p>
+                <p>
+                  On Windows, if you already chose another program for these files, Windows keeps
+                  your choice. On Linux, Celvrite is listed in “Open with”.
+                </p>
+                <p>Files open in tabs of a single window.</p>
               </div>
-              <div>
-                <dt>Theme</dt>
-                <dd>Same as the system, Light or Dark</dd>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="modes">
+            <div class="section-head">
+              <img src="/assets/icons/modes.svg" alt="" width="48" height="48" />
+              <h2 id="modes">Two editing modes</h2>
+            </div>
+            <div class="cards">
+              <div class="card card-source">
+                <h3>Source mode</h3>
+                <p>It shows the Markdown itself.</p>
               </div>
-              <div>
-                <dt>Editor font</dt>
-                <dd>Sans serif, serif or monospace</dd>
+              <div class="card card-formatted">
+                <h3>Formatted mode</h3>
+                <p>It shows the rendered document, which you can edit.</p>
               </div>
-              <div>
-                <dt>Text size</dt>
-                <dd>From 12 to 24 px</dd>
+              <div class="lead">
+                <p>
+                  Ctrl+E switches between them. Switching without editing never changes the file.
+                </p>
               </div>
-              <div>
-                <dt>Default zoom</dt>
-                <dd>From 50 to 300 %</dd>
+              <div class="card">
+                <h3>Before formatted mode</h3>
+                <p>
+                  Celvrite warns you if the document contains elements that an edit in formatted
+                  mode would not preserve:
+                </p>
+                <ul>
+                  <li>a metadata header (front matter): it would be destroyed;</li>
+                  <li>reference links: they would become regular links;</li>
+                  <li>wiki links: they would no longer work.</li>
+                </ul>
+                <p>
+                  Raw HTML is kept, but shown as code. Celvrite also warns you above 100 KB of text,
+                  because formatted mode may be slow.
+                </p>
               </div>
-              <div>
-                <dt>Mode for new documents</dt>
-                <dd>Source or Formatted</dd>
+              <div class="card">
+                <h3>After an edit</h3>
+                <p>
+                  Formatted mode rewrites some Markdown in its own way: for example
+                  <code>---</code> becomes <code>***</code>, and tables are realigned. The rendered
+                  document is the same.
+                </p>
               </div>
-              <div>
-                <dt>Auto save</dt>
-                <dd>
-                  Off by default. Saves 5 seconds after the last keystroke, never for an untitled
-                  document. If saving would make a PMD file invalid, auto save stops until your next
-                  change, and the status bar says so.
-                </dd>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="shortcuts">
+            <div class="section-head">
+              <img src="/assets/icons/shortcuts.svg" alt="" width="48" height="48" />
+              <h2 id="shortcuts">Keyboard shortcuts</h2>
+            </div>
+            <div class="cards">
+              <div class="card wide">
+                <p>On macOS, use Cmd instead of Ctrl.</p>
+                <table class="shortcuts">
+                  <thead>
+                    <tr>
+                      <th scope="col">Shortcut</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+N</kbd>, <kbd>Ctrl+O</kbd></th>
+                      <td>New document, open a file</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+S</kbd>, <kbd>Ctrl+Shift+S</kbd></th>
+                      <td>Save, save as</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+E</kbd></th>
+                      <td>Switch between source mode and formatted mode</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd>, <kbd>Ctrl+K</kbd></th>
+                      <td>Bold, italic, link</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        <kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Y</kbd> (or <kbd>Ctrl+Shift+Z</kbd>)
+                      </th>
+                      <td>Undo, redo</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+F</kbd>, <kbd>Ctrl+H</kbd></th>
+                      <td>Find, find and replace</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+W</kbd></th>
+                      <td>Close the tab</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+Tab</kbd>, <kbd>Ctrl+Shift+Tab</kbd></th>
+                      <td>Next tab, previous tab</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+Minus</kbd>, <kbd>Ctrl+0</kbd>,
+                        <kbd>Ctrl+wheel</kbd>
+                      </th>
+                      <td>Zoom in, zoom out, default zoom (50 % to 300 %)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+Shift+F</kbd></th>
+                      <td>Focus mode (only the text stays visible)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Esc</kbd></th>
+                      <td>Close a dialog, then the search panel, then focus mode</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        <kbd>Ctrl+Shift+Enter</kbd>, <kbd>Ctrl+Shift+Backspace</kbd>
+                      </th>
+                      <td>In a table (formatted mode): add, delete a row</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Ctrl+Alt+Enter</kbd>, <kbd>Ctrl+Alt+Backspace</kbd></th>
+                      <td>In a table (formatted mode): add, delete a column</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Tab</kbd> in the last cell of a table</th>
+                      <td>Add a row</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><kbd>Cmd+Q</kbd> (macOS)</th>
+                      <td>Quit, with the usual question if documents are not saved</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p>
+                  F5 and Ctrl+R do nothing, on purpose: they would reload the window and lose
+                  unsaved work.
+                </p>
               </div>
-            </dl>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="privacy">
-          <h2 id="privacy">Privacy</h2>
-          <div>
-            <p>
-              No feature of Celvrite connects to the network: no account, no telemetry, no update
-              check. One exception, during installation: on Windows, the installer downloads
-              WebView2 from Microsoft if it is missing.
-            </p>
-            <p>Celvrite keeps on your computer:</p>
-            <ul>
-              <li>your settings and the list of recent files;</li>
-              <li>recovery copies of unsaved documents;</li>
-              <li>
-                a diagnostic log, where file names and paths may appear, never the text of a
-                document.
-              </li>
-            </ul>
-            <p><a href="/download/#uninstall">Where these files are, and how to delete them</a></p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="limits">
-          <h2 id="limits">Known limitations</h2>
-          <div>
-            <ul>
-              <li>
-                The installers are not signed yet, and the macOS version has not been tested by
-                hand.
-              </li>
-              <li>PDF export of a Markdown document works on Windows only.</li>
-              <li>
-                PMD is a draft format and may change: files from a later version may be refused.
-              </li>
-              <li>
-                For PMD files, formatted mode, adding images and exporting to PMD again are not
-                available yet. Files with comments or a signature are read-only.
-              </li>
-              <li>
-                In formatted mode, find and replace has no regular expressions, and the undo history
-                of a tab is lost when you switch tabs.
-              </li>
-              <li>
-                Some regular expressions are too complex and may freeze the window for a while.
-              </li>
-              <li>
-                Celvrite only opens UTF-8 files. Files larger than 20 MB open after a confirmation.
-              </li>
-            </ul>
-            <p>
-              <a href="https://github.com/EsyrisX/Celvrite#known-limitations"
-                >Known limitations in the README</a
-              >,
-              <a href="https://github.com/EsyrisX/Celvrite/blob/main/ROADMAP.md"
-                >full list, phase by phase</a
-              >
-              (in French)
-            </p>
-          </div>
-        </section>
-        <section class="topic" aria-labelledby="faq">
-          <h2 id="faq">Questions and answers</h2>
-          <div>
-            <h3>Does Celvrite use its own file format?</h3>
-            <p>
-              No. Markdown files stay standard Markdown, which any other editor can open. PMD is the
-              format of a separate project.
-            </p>
-            <h3>Why does Windows or macOS show a warning?</h3>
-            <p>
-              Because Celvrite is not signed yet. See
-              <a href="/download/#warnings">Security warnings</a>.
-            </p>
-            <h3>Why is an image from the web not shown?</h3>
-            <p>Celvrite never loads remote images. Save the image next to your document.</p>
-            <h3>Why does PDF export not open on Linux or macOS?</h3>
-            <p>
-              For a Markdown document, the print window cannot open there. Export to HTML, then
-              print from a browser.
-            </p>
-            <h3>Can Celvrite open .pmd files?</h3>
-            <p>
-              Yes. It shows them page by page, and you can edit their text. See
-              <a href="#pmd">PMD files</a>.
-            </p>
-            <h3>Why is my PMD file read-only?</h3>
-            <p>
-              It contains comments or a signature. Editing it would move the comments or break the
-              signature.
-            </p>
-            <h3>Why is my file refused?</h3>
-            <p>
-              Celvrite only opens UTF-8 files, so as not to damage the others. A .pmd file must also
-              be Portable Markdown 0.1.
-            </p>
-          </div>
-        </section>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="exports">
+            <div class="section-head">
+              <img src="/assets/icons/exports.svg" alt="" width="48" height="48" />
+              <h2 id="exports">Exports</h2>
+            </div>
+            <div class="cards">
+              <div class="lead">
+                <p>
+                  This section is about Markdown documents. For an open .pmd file, see
+                  <a href="#pmd">PMD files</a>.
+                </p>
+                <p>
+                  What a format cannot keep is listed before the export: you can cancel. An export
+                  never changes your document.
+                </p>
+              </div>
+              <div class="tiles wide">
+                <div class="card">
+                  <h3>HTML</h3>
+                  <p>One standalone page.</p>
+                </div>
+                <div class="card">
+                  <h3>PDF</h3>
+                  <p>
+                    Through the print dialog, on Windows only. On Linux and macOS, export to HTML,
+                    then print the page from a browser.
+                  </p>
+                </div>
+                <div class="card">
+                  <h3>PMD</h3>
+                  <p>One .pmd file, in the Portable Markdown 0.1 format, which is still a draft.</p>
+                </div>
+              </div>
+              <div class="card wide">
+                <h3>What each format keeps</h3>
+                <table class="losses">
+                  <thead>
+                    <tr>
+                      <th scope="col">Element</th>
+                      <th scope="col">HTML</th>
+                      <th scope="col">PDF</th>
+                      <th scope="col">PMD</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Formulas and diagrams</th>
+                      <td data-label="HTML">shown</td>
+                      <td data-label="PDF">shown</td>
+                      <td data-label="PMD">kept as source text</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Code colors</th>
+                      <td data-label="HTML">kept</td>
+                      <td data-label="PDF">kept</td>
+                      <td data-label="PMD">lost</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Footnotes</th>
+                      <td data-label="HTML">kept</td>
+                      <td data-label="PDF">kept</td>
+                      <td data-label="PMD">plain text</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Relative links</th>
+                      <td data-label="HTML">kept</td>
+                      <td data-label="PDF">no destination</td>
+                      <td data-label="PMD">no destination</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Remote images</th>
+                      <td data-label="HTML">alternative text</td>
+                      <td data-label="PDF">alternative text</td>
+                      <td data-label="PMD">alternative text</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">GIF, WebP, BMP, ICO and AVIF images</th>
+                      <td data-label="HTML">shown if readable</td>
+                      <td data-label="PDF">shown if readable</td>
+                      <td data-label="PMD">alternative text</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Raw HTML</th>
+                      <td data-label="HTML">shown as text</td>
+                      <td data-label="PDF">shown as text</td>
+                      <td data-label="PMD">shown as text</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Metadata header (front matter)</th>
+                      <td data-label="HTML">shown as text</td>
+                      <td data-label="PDF">shown as text</td>
+                      <td data-label="PMD">title, author, date and keywords only</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card">
+                <h3>When PMD export is refused</h3>
+                <p>Celvrite refuses the export, and writes nothing, in two cases:</p>
+                <ul>
+                  <li>
+                    the text uses characters missing from the embedded fonts, which cover the Latin
+                    script only (no Greek, Cyrillic, emoji or arrows);
+                  </li>
+                  <li>quotes or lists are nested more than 32 levels deep.</li>
+                </ul>
+                <p>
+                  The fonts are part of the file: about 75 KB for each one used (regular, bold,
+                  italic, bold italic, monospace). A short document with a heading takes about 150
+                  KB.
+                </p>
+              </div>
+              <div class="card">
+                <h3>File names</h3>
+                <p>
+                  If the name you type has no extension, Celvrite adds one: “notes” becomes
+                  “notes.md”. It never replaces an existing file that way: the save or export is
+                  refused, and nothing is written. To replace the file, type its full name.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="pmd">
+            <div class="section-head">
+              <img src="/assets/icons/pmd.svg" alt="" width="48" height="48" />
+              <h2 id="pmd">PMD files</h2>
+            </div>
+            <div class="cards">
+              <div class="lead">
+                <p>
+                  Portable Markdown 0.1 is still a draft and may change. Celvrite reads, checks and
+                  lays out these files with the reference implementation of the format.
+                </p>
+              </div>
+              <div class="wide">
+                <ul class="screenshots">
+                  <li>
+                    <figure class="screenshot">
+                      <a href="/assets/screenshots/pmd-preview.webp"
+                        ><img
+                          src="/assets/screenshots/pmd-preview.webp"
+                          alt="Celvrite shows an invoice in PMD format, page by page, with a table and its totals."
+                          width="1200"
+                          height="800"
+                          loading="lazy"
+                      /></a>
+                      <figcaption>Preview of a PMD file</figcaption>
+                    </figure>
+                  </li>
+                  <li>
+                    <figure class="screenshot">
+                      <a href="/assets/screenshots/pmd-source.webp"
+                        ><img
+                          src="/assets/screenshots/pmd-source.webp"
+                          alt="The body of the same file in source mode, with its Markdown syntax visible."
+                          width="1200"
+                          height="800"
+                          loading="lazy"
+                      /></a>
+                      <figcaption>The same file in source mode</figcaption>
+                    </figure>
+                  </li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Open and preview</h3>
+                <p>
+                  Open a .pmd file like any other: Open dialog, recent files, drag and drop or
+                  double-click.
+                </p>
+                <p>
+                  The preview shows its pages as they would be printed. Links and form fields cannot
+                  be clicked. Opening, viewing, zooming and closing never change the file.
+                </p>
+                <p>
+                  A file with errors opens with a banner that lists them. A file that is not
+                  Portable Markdown, or that uses another version of the format, is refused.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Edit</h3>
+                <p>
+                  Ctrl+E switches between the preview and the body of the file, which you edit as
+                  Markdown in source mode. The preview shows your changes before you save.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Save</h3>
+                <p>
+                  Only the body changes: metadata, style, fonts, embedded images and form are kept
+                  exactly as they were.
+                </p>
+                <p>
+                  The whole file is checked first. If it would not be valid, nothing is written: a
+                  message gives the line and how to fix it, and offers to save the body as Markdown.
+                  Examples: raw HTML, a relative link.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Save As</h3>
+                <p>
+                  A name ending in .md or .markdown saves the body alone as Markdown, and what is
+                  lost is listed first. Any other name stays a PMD file, with .pmd added:
+                  “report.v2” becomes “report.v2.pmd”.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Export</h3>
+                <p>
+                  PDF export writes the file directly, without the print window: the pages are those
+                  of the reference tool. HTML export contains the body, and what is lost is listed
+                  first. Both use the text as it is in the editor, saved or not.
+                </p>
+              </div>
+              <div class="card wide">
+                <h3>What is kept from a PMD file</h3>
+                <table class="losses">
+                  <thead>
+                    <tr>
+                      <th scope="col">Element</th>
+                      <th scope="col">HTML</th>
+                      <th scope="col">PDF</th>
+                      <th scope="col">Markdown</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Embedded images</th>
+                      <td data-label="HTML">not exported</td>
+                      <td data-label="PDF">as in the preview</td>
+                      <td data-label="Markdown">lost</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Directives and form fields</th>
+                      <td data-label="HTML">kept as text</td>
+                      <td data-label="PDF">as in the preview</td>
+                      <td data-label="Markdown">kept as text</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Attributes</th>
+                      <td data-label="HTML">kept as text</td>
+                      <td data-label="PDF">as in the preview</td>
+                      <td data-label="Markdown">kept as text</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Style</th>
+                      <td data-label="HTML">replaced by the HTML page style</td>
+                      <td data-label="PDF">as in the preview</td>
+                      <td data-label="Markdown">lost</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Fonts</th>
+                      <td data-label="HTML">not embedded</td>
+                      <td data-label="PDF">as in the preview</td>
+                      <td data-label="Markdown">lost</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Form values</th>
+                      <td data-label="HTML">not exported</td>
+                      <td data-label="PDF">as in the preview</td>
+                      <td data-label="Markdown">lost</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Comments</th>
+                      <td data-label="HTML">not exported</td>
+                      <td data-label="PDF">become PDF notes</td>
+                      <td data-label="Markdown">lost</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Signature</th>
+                      <td data-label="HTML">not exported</td>
+                      <td data-label="PDF">does not appear</td>
+                      <td data-label="Markdown">lost</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card">
+                <h3>Read-only files</h3>
+                <p>
+                  A file with comments or a signature cannot be edited, because saving it would
+                  break them. You can still view it and export it to PDF.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="recovery">
+            <div class="section-head">
+              <img src="/assets/icons/recovery.svg" alt="" width="48" height="48" />
+              <h2 id="recovery">Recovery after a crash</h2>
+            </div>
+            <div class="cards">
+              <div class="card wide">
+                <p>
+                  Celvrite regularly copies unsaved changes, even in untitled documents. After an
+                  unexpected shutdown, it offers three choices: <strong>Recover</strong>,
+                  <strong>Ignore</strong> (deletes the copy) or <strong>Later</strong>.
+                </p>
+                <p>A recovered document is not saved yet: check it, then save it.</p>
+                <p>
+                  A PMD file reopens with its recovered body if the file has not changed. Otherwise,
+                  the body is offered as an untitled Markdown document.
+                </p>
+                <p>
+                  If another program changes a file you have open, Celvrite reloads it, or asks you
+                  first if you have unsaved changes.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="settings">
+            <div class="section-head">
+              <img src="/assets/icons/settings.svg" alt="" width="48" height="48" />
+              <h2 id="settings">Settings</h2>
+            </div>
+            <div class="cards">
+              <div class="lead">
+                <p>Open Settings (⚙). A new language is applied the next time Celvrite starts.</p>
+              </div>
+              <dl class="facts tiles wide">
+                <div>
+                  <dt>Language</dt>
+                  <dd>Same as the system, Français or English</dd>
+                </div>
+                <div>
+                  <dt>Theme</dt>
+                  <dd>Same as the system, Light or Dark</dd>
+                </div>
+                <div>
+                  <dt>Editor font</dt>
+                  <dd>Sans serif, serif or monospace</dd>
+                </div>
+                <div>
+                  <dt>Text size</dt>
+                  <dd>From 12 to 24 px</dd>
+                </div>
+                <div>
+                  <dt>Default zoom</dt>
+                  <dd>From 50 to 300 %</dd>
+                </div>
+                <div>
+                  <dt>Mode for new documents</dt>
+                  <dd>Source or Formatted</dd>
+                </div>
+                <div>
+                  <dt>Auto save</dt>
+                  <dd>
+                    Off by default. Saves 5 seconds after the last keystroke, never for an untitled
+                    document. If saving would make a PMD file invalid, auto save stops until your
+                    next change, and the status bar says so.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="privacy">
+            <div class="section-head">
+              <img src="/assets/icons/privacy.svg" alt="" width="48" height="48" />
+              <h2 id="privacy">Privacy</h2>
+            </div>
+            <div class="cards">
+              <div class="card wide">
+                <p>
+                  No feature of Celvrite connects to the network: no account, no telemetry, no
+                  update check. One exception, during installation: on Windows, the installer
+                  downloads WebView2 from Microsoft if it is missing.
+                </p>
+                <p>Celvrite keeps on your computer:</p>
+                <ul>
+                  <li>your settings and the list of recent files;</li>
+                  <li>recovery copies of unsaved documents;</li>
+                  <li>
+                    a diagnostic log, where file names and paths may appear, never the text of a
+                    document.
+                  </li>
+                </ul>
+                <p>
+                  <a href="/download/#uninstall">Where these files are, and how to delete them</a>
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="limits">
+            <div class="section-head">
+              <img src="/assets/icons/limits.svg" alt="" width="48" height="48" />
+              <h2 id="limits">Known limitations</h2>
+            </div>
+            <div class="cards">
+              <div class="card wide">
+                <ul>
+                  <li>
+                    The installers are not signed yet, and the macOS version has not been tested by
+                    hand.
+                  </li>
+                  <li>PDF export of a Markdown document works on Windows only.</li>
+                  <li>
+                    PMD is a draft format and may change: files from a later version may be refused.
+                  </li>
+                  <li>
+                    For PMD files, formatted mode, adding images and exporting to PMD again are not
+                    available yet. Files with comments or a signature are read-only.
+                  </li>
+                  <li>
+                    In formatted mode, find and replace has no regular expressions, and the undo
+                    history of a tab is lost when you switch tabs.
+                  </li>
+                  <li>
+                    Some regular expressions are too complex and may freeze the window for a while.
+                  </li>
+                  <li>
+                    Celvrite only opens UTF-8 files. Files larger than 20 MB open after a
+                    confirmation.
+                  </li>
+                </ul>
+                <p>
+                  <a href="https://github.com/EsyrisX/Celvrite#known-limitations"
+                    >Known limitations in the README</a
+                  >,
+                  <a href="https://github.com/EsyrisX/Celvrite/blob/main/ROADMAP.md"
+                    >full list, phase by phase</a
+                  >
+                  (in French)
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="faq">
+            <div class="section-head">
+              <img src="/assets/icons/faq.svg" alt="" width="48" height="48" />
+              <h2 id="faq">Questions and answers</h2>
+            </div>
+            <div class="cards">
+              <div class="card">
+                <h3>Does Celvrite use its own file format?</h3>
+                <p>
+                  No. Markdown files stay standard Markdown, which any other editor can open. PMD is
+                  the format of a separate project.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Why does Windows or macOS show a warning?</h3>
+                <p>
+                  Because Celvrite is not signed yet. See
+                  <a href="/download/#warnings">Security warnings</a>.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Why is an image from the web not shown?</h3>
+                <p>Celvrite never loads remote images. Save the image next to your document.</p>
+              </div>
+              <div class="card">
+                <h3>Why does PDF export not open on Linux or macOS?</h3>
+                <p>
+                  For a Markdown document, the print window cannot open there. Export to HTML, then
+                  print from a browser.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Can Celvrite open .pmd files?</h3>
+                <p>
+                  Yes. It shows them page by page, and you can edit their text. See
+                  <a href="#pmd">PMD files</a>.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Why is my PMD file read-only?</h3>
+                <p>
+                  It contains comments or a signature. Editing it would move the comments or break
+                  the signature.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Why is my file refused?</h3>
+                <p>
+                  Celvrite only opens UTF-8 files, so as not to damage the others. A .pmd file must
+                  also be Portable Markdown 0.1.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
 

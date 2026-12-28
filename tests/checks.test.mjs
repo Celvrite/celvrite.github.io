@@ -342,6 +342,11 @@ const FAULTS = [
   ],
   [
     "documentation complete",
+    "contents that cannot be folded",
+    () => edited("docs/index.html", /<summary>.*?<\/summary>/, ""),
+  ],
+  [
+    "documentation complete",
     "title changed, not the contents",
     () => edited("fr/documentation/index.html", ">Vie privée</h2>", ">Données</h2>"),
   ],
@@ -551,6 +556,11 @@ const FAULTS = [
     "motion stopped on request",
     "script that ignores the preference",
     () => edited("assets/js/reveal.js", "(prefers-reduced-motion: reduce)", "print"),
+  ],
+  [
+    "motion stopped on request",
+    "contents that scroll by themselves",
+    () => edited("assets/js/toc.js", "details.open = false;", "link.scrollIntoView();"),
   ],
   [
     "copied and converted files as listed",
