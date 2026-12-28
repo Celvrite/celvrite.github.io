@@ -380,6 +380,21 @@ const FAULTS = [
     () => edited(CSS, "color: var(--white);", "color: #abcdef;"),
   ],
   [
+    "tables labelled for phones",
+    "wrong label in the table of PMD files",
+    () => edited("docs/index.html", 'data-label="Markdown"', 'data-label="PMD"'),
+  ],
+  [
+    "documentation complete",
+    "no section about PMD files",
+    () =>
+      edited(
+        "docs/index.html",
+        /<section class="topic" aria-labelledby="pmd">[\s\S]*?<\/section>/,
+        "",
+      ),
+  ],
+  [
     "motion stopped on request",
     "transition for everyone",
     () => edited(CSS, "  text-underline-offset: 0.2em;", "  transition: color 1s;"),
