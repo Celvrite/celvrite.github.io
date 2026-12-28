@@ -1,22 +1,20 @@
 # HANDOVER
 
-État du site après l'étape 10 (28/12/2026).
+État du site après l'étape 11 (28/12/2026).
 
-- **En ligne** : parties 1 à 4 (`6a940bc`).
-- **Sur `develop`** : étape 10, en attente de revue.
+- **En ligne** : parties 1 à 4 et section 0.4.1 (`2317827`).
+- **Sur `develop`** : étape 11, en attente de revue.
 
-## Sortie de Celvrite 0.4.1
+## Sortie de Celvrite 0.4.2
 
-- [x] **Étape 10** : textes validés par EsyrisX le 28/12/2026. En attente de revue.
-  - Nouveautés : jalon 0.4.1 en tête de la frise ; « Dernière version » passe de la 0.4.0 à la
-    0.4.1.
-  - Historique du dépôt Celvrite réécrit : nouveaux numéros de commit dans
-    `scripts/screenshots.mjs` et `SOURCES.md`. Logos et captures PNG relus à ces commits : mêmes
-    SHA-256. Captures WebP converties à nouveau : identiques octet pour octet.
-- Rien d'autre ne change sur le site, vérifié entre `v0.4.0` et `v0.4.1` : fonctions,
-  documentation, fichiers à télécharger, signature, captures, libellés de la démonstration.
+- [x] **Étape 11** : textes validés par EsyrisX le 28/12/2026. En attente de revue.
+  - Nouveautés : jalon 0.4.2 en tête de la frise ; « Dernière version » passe de la 0.4.1 à la
+    0.4.2.
+- Rien d'autre ne change sur le site, vérifié entre `v0.4.1` et `v0.4.2` : l'application est la
+  même, et la configuration minimale sous Linux aussi (glibc 2.34 pour `.deb` et `.rpm`, 2.35
+  pour l'AppImage).
 
-## Vérifier l'étape 10
+## Vérifier l'étape 11
 
 `node scripts/preview.mjs`, puis <http://localhost:8080/whats-new/> et
 <http://localhost:8080/fr/nouveautes/>, en fenêtre étroite et large, dans les deux thèmes.
@@ -65,8 +63,8 @@ Le total compte les captures chargées au défilement.
 | Téléchargement    | 14 585 | 33 875 | 5 926      | 7 965 | 0        | 62 351            | 62 351  |
 | Docs              | 33 797 | 33 875 | 5 926      | 8 889 | 57 522   | 82 487            | 140 009 |
 | Documentation     | 36 932 | 33 875 | 5 926      | 8 889 | 57 522   | 85 622            | 143 144 |
-| What's new        | 9 032  | 33 875 | 5 926      | 5 069 | 0        | 53 902            | 53 902  |
-| Nouveautés        | 9 406  | 33 875 | 5 926      | 5 069 | 0        | 54 276            | 54 276  |
+| What's new        | 9 853  | 33 875 | 5 926      | 5 069 | 0        | 54 723            | 54 723  |
+| Nouveautés        | 10 278 | 33 875 | 5 926      | 5 069 | 0        | 55 148            | 55 148  |
 | 404               | 2 405  | 33 875 | 1 821      | 5 122 | 0        | 43 223            | 43 223  |
 
 ## Validation
@@ -74,7 +72,7 @@ Le total compte les captures chargées au défilement.
 | Niveau                                               | Statut                           |
 | ---------------------------------------------------- | -------------------------------- |
 | Contrôles automatiques (local)                       | réussi (`pnpm check`, 142 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 10      |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 11      |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX            |
 
 Vu par le développeur sous Linux : les deux pages Nouveautés dans Chrome, Firefox et WebKit (cinq
