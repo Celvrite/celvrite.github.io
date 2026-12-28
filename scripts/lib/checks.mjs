@@ -167,6 +167,12 @@ export function checkResources(site) {
       else if (!site.has(servedFile(address))) problems.push(`${path}: "${address}" is missing`);
     }
   }
+  for (const path of byExtension(site, ".svg")) {
+    const svg = text(site, path).replace('xmlns="http://www.w3.org/2000/svg"', "");
+    if (/https?:|<script|<style|<foreignObject|href=|\son\w+=/i.test(svg)) {
+      problems.push(`${path}: a drawing must not load or run anything`);
+    }
+  }
   for (const path of byExtension(site, ".js").filter((p) => p.startsWith("assets/"))) {
     const forbidden =
       /https?:\/\/|\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|document\.cookie|\b(local|session)Storage\b|\beval\s*\(/;
@@ -686,6 +692,7 @@ const PUBLISHED = [
   /^assets\/css\/[\w-]+\.css$/,
   /^assets\/js\/[\w-]+\.js$/,
   /^assets\/brand\/[\w-]+\.(svg|ico)$/,
+  /^assets\/(icons|art)\/[\w-]+\.svg$/,
   /^assets\/screenshots\/[\w-]+\.webp$/,
   /^assets\/og\/[\w-]+\.png$/,
 ];

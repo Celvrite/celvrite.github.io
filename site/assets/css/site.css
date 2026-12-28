@@ -268,11 +268,49 @@ main:focus {
   }
 }
 
-/* Hero: the symbol, very large, runs off the right edge of the page. */
-
 main {
   flex: 1;
 }
+
+/*
+ * Night bands: the hero, the top of the inner pages and the 404 page. Two lights in the colors
+ * of the logo, on layers wider than the band: when they move, their edges stay out of sight.
+ */
+.hero,
+.page-head,
+.not-found {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:is(.hero, .page-head, .not-found)::before,
+:is(.hero, .page-head, .not-found)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -25%;
+}
+
+:is(.hero, .page-head, .not-found)::before {
+  background: radial-gradient(ellipse 37% 45% at 75% 44%, var(--glow-blue), transparent 78%);
+}
+
+:is(.hero, .page-head)::after {
+  background: radial-gradient(ellipse 20% 38% at 57% 83%, var(--glow-green), transparent 76%);
+}
+
+@media (max-width: 40rem) {
+  :is(.hero, .page-head)::before {
+    background: radial-gradient(ellipse 53% 32% at 80% 53%, var(--glow-blue), transparent 78%);
+  }
+
+  :is(.hero, .page-head)::after {
+    background: radial-gradient(ellipse 27% 23% at 37% 83%, var(--glow-green), transparent 76%);
+  }
+}
+
+/* Hero: the symbol, very large, runs off the right edge of the page. */
 
 .hero {
   position: relative;
@@ -281,7 +319,6 @@ main {
   min-height: min(42rem, calc(100vh - 11rem));
   padding: 3rem var(--gutter) 5rem;
   overflow: hidden;
-  background: radial-gradient(ellipse 55% 50% at 88% 50%, var(--night-glow), var(--night));
 }
 
 .hero-text {
@@ -366,7 +403,6 @@ main {
 /* No room beside the text: the symbol goes below it, still cut by the edge. */
 @media (max-width: 62rem) {
   .hero {
-    background: radial-gradient(ellipse 90% 25% at 90% 75%, var(--night-glow), var(--night));
     padding-bottom: 0;
   }
 
@@ -718,13 +754,13 @@ main {
 .feature {
   grid-column: span 2;
   padding: 1.75rem;
+  border: 1px solid var(--line);
   background: var(--card);
-  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%);
 }
 
-/* The corner folds under the pointer, like the symbol. */
-.feature:hover {
-  clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 1.75rem, 100% 100%, 0 100%);
+.feature > img {
+  width: 2.75rem;
+  margin-bottom: 1rem;
 }
 
 .feature h3 {
@@ -743,9 +779,11 @@ main {
 .feature:nth-child(-n + 2) {
   grid-column: span 3;
   padding: clamp(1.75rem, 1rem + 2.2vw, 3rem);
+  border: 0;
   clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%);
 }
 
+/* The corner folds under the pointer, like the symbol. */
 .feature:nth-child(-n + 2):hover {
   clip-path: polygon(0 0, calc(100% - 3.25rem) 0, 100% 3.25rem, 100% 100%, 0 100%);
 }
@@ -777,24 +815,15 @@ main {
   }
 }
 
-@media (max-width: 40rem) {
-  .features {
-    grid-template-columns: 1fr;
-  }
-
-  .feature,
-  .feature:nth-child(-n + 2) {
-    grid-column: auto;
-  }
-}
-
 /* The whole width, below the others. */
 .feature.feature-wide {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr 1.15fr;
   grid-column: 1 / -1;
-  gap: 1rem 2rem;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
   padding: clamp(1.75rem, 1rem + 2.2vw, 3rem);
+  border-color: var(--night-line);
   background: linear-gradient(100deg, var(--night) 35%, var(--night-glow));
   color: var(--white);
 }
@@ -805,8 +834,7 @@ main {
   line-height: 1.15;
 }
 
-.feature-wide p {
-  max-width: 44rem;
+.feature-wide :is(p, figcaption) {
   color: var(--mist);
 }
 
@@ -826,9 +854,19 @@ main {
   outline-color: var(--mint);
 }
 
+.feature-wide .screenshot:has(a:hover, a:focus-visible) figcaption {
+  color: var(--mint);
+}
+
 @media (max-width: 40rem) {
+  .features,
   .feature.feature-wide {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature,
+  .feature:nth-child(-n + 2) {
+    grid-column: auto;
   }
 }
 
@@ -916,18 +954,31 @@ main {
   list-style: none;
 }
 
-/* Inner pages: a short night header, then one topic per row, title on the left. */
+/* Inner pages: a night band, then the content in cards. */
 
 .home-link {
   display: block;
 }
 
 .page-head {
-  padding: clamp(2rem, 1rem + 4vw, 4.5rem) var(--gutter) clamp(2.5rem, 1.5rem + 4vw, 5rem);
-  background: radial-gradient(ellipse 55% 50% at 88% 50%, var(--night-glow), var(--night));
+  display: grid;
+  align-content: center;
+  min-height: 28rem;
+  padding: 9.5rem var(--gutter) 4rem;
+}
+
+/* On top of the band, so that its lights continue behind the menu. */
+@media (min-width: 40.01rem) {
+  .site-header:has(+ main > :is(.page-head, .not-found)) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+  }
 }
 
 .page-head h1 {
+  max-width: 12em;
   margin: 0;
   font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
   font-weight: 750;
@@ -937,18 +988,28 @@ main {
 }
 
 .page-head p {
-  max-width: 38rem;
+  max-width: 34rem;
   margin: 1.25rem 0 0;
   color: var(--mist);
   font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
 }
 
 .page-head .download {
+  justify-self: start;
   margin-top: 2rem;
 }
 
+/* Drawing standing on the bottom edge, behind the text if they ever meet. */
+.band-art {
+  position: absolute;
+  z-index: -1;
+  right: var(--gutter);
+  bottom: -2.5rem;
+  width: min(27rem, 36vw);
+}
+
 .topics {
-  padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) clamp(3.5rem, 2rem + 5vw, 6rem);
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) clamp(1.5rem, 1rem + 3vw, 3rem);
   background: var(--surface);
   color: var(--text);
 }
@@ -966,40 +1027,126 @@ main {
 }
 
 .topic {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-  gap: 1rem clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(2rem, 1.25rem + 2.5vw, 3.25rem) 0;
+  padding-bottom: clamp(2.5rem, 4vw, 4rem);
 }
 
-.topic + .topic {
-  border-top: 1px solid var(--line);
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-head img {
+  flex: none;
 }
 
 .topic h2 {
   margin: 0;
-  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
   letter-spacing: -0.025em;
   line-height: 1.15;
   text-wrap: balance;
 }
 
 .topic h3 {
-  margin: 1.75rem 0 0.4rem;
-  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
 }
 
 .topic p {
-  max-width: 44rem;
+  max-width: 46rem;
   margin: 0 0 1rem;
 }
 
-.topic > div > :first-child {
-  margin-top: 0;
+.topic ul:not(.files) {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
 }
 
-.topic > div > :last-child {
+.topic ul:not(.files) li {
+  margin-bottom: 0.35rem;
+}
+
+/* Cards: two per row; `wide` takes the row, `lead` is an introduction without a frame. */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.wide,
+.lead {
+  grid-column: 1 / -1;
+}
+
+.lead p {
+  font-size: 1.125rem;
+}
+
+.card {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-top-width: 3px;
+  background: var(--card);
+}
+
+.card > :last-child {
   margin-bottom: 0;
+}
+
+.card-source,
+.card-formatted {
+  border: 0;
+  clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 1.75rem, 100% 100%, 0 100%);
+}
+
+.card-source {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.card-formatted {
+  background: var(--mint);
+  color: var(--night);
+}
+
+/* Under the pointer, or when one of its links has the keyboard focus. */
+:is(.card, .feature:nth-child(n + 3), .system):is(:hover, :has(a:focus-visible)) {
+  border-color: var(--link);
+  box-shadow: 0 0.5rem 1.5rem var(--shadow);
+}
+
+.feature.feature-wide:is(:hover, :has(a:focus-visible)) {
+  border-color: var(--mint);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: var(--mint);
+  color: var(--night);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.badge[hidden] {
+  display: none;
+}
+
+.topic .badge {
+  margin: 0 0 0.75rem;
 }
 
 code {
@@ -1010,42 +1157,28 @@ code {
 
 /* A long command wraps: nothing to scroll, and copying it gives one line. */
 pre {
-  max-width: 52rem;
   margin: 0 0 1rem;
   padding: 1rem 1.25rem;
+  border: 1px solid var(--night-line);
   background: var(--night);
   color: var(--app-text);
   line-height: 1.55;
   white-space: pre-wrap;
 }
 
-.files,
 .facts {
-  max-width: 52rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
+  margin: 0 0 1rem;
 }
 
-.files li,
 .facts div {
   display: grid;
-  grid-template-columns: 11rem 1fr;
+  grid-template-columns: 9rem 1fr;
   gap: 0.25rem 1.5rem;
   padding: 0.7rem 0;
 }
 
-.files li {
-  grid-template-columns: 11rem 13rem 1fr;
-}
-
-.files li + li,
 .facts div + div {
   border-top: 1px solid var(--line);
-}
-
-.files span {
-  color: var(--text-soft);
 }
 
 .facts dt {
@@ -1056,45 +1189,157 @@ pre {
   margin: 0;
 }
 
-/* Documentation */
+/* Download: one card per system; platform.js finds the one of the visitor. */
 
-.toc {
-  padding: clamp(2rem, 1.25rem + 2.5vw, 3.25rem) 0;
-  border-bottom: 1px solid var(--line);
+.systems {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.toc h2 {
-  margin: 0 0 1rem;
-  font-size: 1.125rem;
+.system {
+  position: relative;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.system.is-mine {
+  padding: calc(1.5rem - 2px);
+  border: 3px solid var(--link);
+}
+
+.system .badge {
+  position: absolute;
+  top: -1rem;
+  right: -3px;
+  margin: 0;
+}
+
+.system h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.system h3 img {
+  width: 2.75rem;
+}
+
+.files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.files li {
+  padding: 0.8rem 0;
+}
+
+.files li + li {
+  border-top: 1px solid var(--line);
+}
+
+.files :is(strong, span) {
+  display: block;
+}
+
+.files span {
+  color: var(--text-soft);
+}
+
+.files code {
+  display: inline-block;
+  margin: 0.15rem 0;
+  padding: 0.1rem 0.45rem;
+  background: var(--tint);
+  font-weight: 600;
+}
+
+/* Documentation: the contents stay beside the text; toc.js marks the current section. */
+
+.docs {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 0 clamp(2rem, 4vw, 4rem);
+}
+
+.toc {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+}
+
+.toc summary {
+  padding: 0.25rem 0 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .toc ol {
   margin: 0;
   padding: 0;
-  columns: 3 14rem;
-  column-gap: 2rem;
+  border-left: 2px solid var(--line);
   list-style: none;
 }
 
-.toc li {
-  padding: 0.3rem 0;
-  break-inside: avoid;
+.toc a {
+  display: block;
+  margin-left: -2px;
+  padding: 0.4rem 0.9rem;
+  border-left: 2px solid transparent;
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
 }
 
-.topic ul:not(.files) {
-  max-width: 44rem;
-  margin: 0 0 1rem;
-  padding-left: 1.25rem;
+.toc a:hover {
+  text-decoration: underline;
 }
 
-.topic ul:not(.files) li {
-  margin-bottom: 0.35rem;
+.toc a[aria-current] {
+  border-color: var(--link);
+  background: var(--tint);
+  color: var(--link);
+  font-weight: 700;
+}
+
+.toc :focus-visible {
+  outline-offset: -3px;
+}
+
+/* Beside the text, the contents are open even without script (recent browsers). */
+@media (min-width: 62.01rem) {
+  .toc details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+}
+
+.facts.tiles div {
+  display: block;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.facts.tiles dd {
+  color: var(--text-soft);
+}
+
+.facts.tiles div:last-child {
+  grid-column: 1 / -1;
 }
 
 table {
   width: 100%;
-  max-width: 52rem;
-  margin: 0 0 1.5rem;
+  margin: 0;
   border-collapse: collapse;
 }
 
@@ -1104,6 +1349,10 @@ td {
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
+}
+
+tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 th[scope="row"] {
@@ -1123,34 +1372,192 @@ td {
   font-weight: 400;
 }
 
+table + p {
+  margin-top: 1rem;
+}
+
 kbd {
   font: inherit;
   font-weight: 600;
   white-space: nowrap;
 }
 
-/* What's new */
+.topic .screenshots-language {
+  margin: 0.25rem 0 0.5rem;
+}
+
+/* What's new: a line, and one mark per version. */
+
+.timeline {
+  position: relative;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0;
+  left: 11rem;
+  border-left: 3px solid var(--line);
+}
+
+.release {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0 3.5rem;
+  padding-bottom: 2.25rem;
+}
+
+.release::before {
+  content: "";
+  position: absolute;
+  top: 0.85rem;
+  left: calc(11rem - 0.55rem);
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 3px solid var(--control);
+  background: var(--surface);
+}
+
+.release.is-latest::before {
+  border-color: var(--mint);
+  background: var(--mint);
+  clip-path: polygon(0 0, 65% 0, 100% 35%, 100% 100%, 0 100%);
+}
+
+.release-head {
+  text-align: right;
+}
+
+.release h2 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.5;
+}
 
 .release-date {
+  margin: 0;
   color: var(--text-soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.release h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+}
+
+.release .card p {
+  margin: 0 0 1rem;
+}
+
+.release .card p:last-child {
+  margin-bottom: 0;
+}
+
+.release.is-latest .card {
+  border: 2px solid var(--link);
+}
+
+.release .card .badge {
+  margin-bottom: 0.75rem;
 }
 
 .topics-end {
-  margin: 0;
-  padding-top: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+  max-width: 62rem;
+  margin: 0 auto 1.5rem;
+  padding-top: 2rem;
   border-top: 1px solid var(--line);
 }
 
 @media (max-width: 62rem) {
-  .topic {
+  .docs,
+  .systems {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toc {
+    position: static;
+    max-height: none;
+    margin-bottom: 2.5rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .toc summary {
+    padding: 0.35rem 0;
+  }
+
+  .toc ol {
+    margin: 0.6rem 0;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 40rem) {
-  .files li,
+  .page-head {
+    min-height: 0;
+    padding: 1.5rem var(--gutter) 0;
+  }
+
+  .band-art {
+    position: static;
+    justify-self: end;
+    width: 46vw;
+    margin: 1.25rem -0.5rem -1.5rem 0;
+  }
+
+  .cards,
+  .tiles,
+  .topic .screenshots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide,
+  .lead,
+  .facts.tiles div:last-child {
+    grid-column: auto;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
   .facts div {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline::before {
+    left: 0.55rem;
+  }
+
+  .release {
+    display: block;
+    padding-left: 2.5rem;
+  }
+
+  .release::before {
+    left: 0;
+  }
+
+  .release-head {
+    text-align: left;
+  }
+
+  .release-date {
+    margin-bottom: 0.8rem;
   }
 
   /*
@@ -1199,22 +1606,60 @@ kbd {
   }
 }
 
-/* 404 */
+/* 404: the same band, over the whole page. */
 
 .not-found {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3rem 6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 20rem;
   align-content: center;
-  padding: 3rem var(--gutter) 6rem;
+  align-items: center;
+  gap: 3rem 2rem;
+  padding: 8rem var(--gutter) 4rem;
+}
+
+.not-found::before {
+  background: radial-gradient(ellipse 30% 34% at 71% 50%, var(--glow-blue), transparent 80%);
 }
 
 .not-found h1,
 .not-found h2 {
   margin: 0 0 0.75rem;
-  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
   letter-spacing: -0.03em;
   line-height: 1.1;
+}
+
+.not-found > img {
+  width: 22rem;
+  max-width: none;
+  margin-left: -3rem;
+}
+
+@media (max-width: 62rem) {
+  .not-found {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .not-found > img {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    width: min(20rem, 58vw);
+    margin: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .not-found {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 2rem;
+    padding-top: 1.5rem;
+  }
+
+  .not-found::before {
+    background: radial-gradient(ellipse 53% 22% at 50% 37%, var(--glow-blue), transparent 80%);
+  }
 }
 
 /*
@@ -1225,6 +1670,15 @@ kbd {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* The lights of the bands glide into place when the page opens, then stay still. */
+  :is(.hero, .page-head, .not-found)::before {
+    animation: glide-blue 5s ease-out;
+  }
+
+  :is(.hero, .page-head)::after {
+    animation: glide-green 5s ease-out;
   }
 
   a,
@@ -1240,12 +1694,26 @@ kbd {
 
   .download {
     transition:
-      background-color 0.15s ease,
+      background-color 0.2s ease,
       clip-path 0.2s ease;
   }
 
-  .feature {
+  .feature:nth-child(-n + 2) {
     transition: clip-path 0.25s ease;
+  }
+
+  .card,
+  .system,
+  .feature:nth-child(n + 3) {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  /* The colored cards only change their corner, or nothing. */
+  :is(.card, .system, .feature:nth-child(n + 3)):is(:hover, :has(a:focus-visible)) {
+    transform: translateY(-3px);
   }
 
   .demo-keys {
@@ -1264,6 +1732,18 @@ kbd {
   /* The box is ticked: one ring, once. */
   .is-ticked .demo-task-played .demo-box {
     animation: ticked 0.5s ease-out;
+  }
+
+  @keyframes glide-blue {
+    from {
+      transform: translate(-12%, 8%);
+    }
+  }
+
+  @keyframes glide-green {
+    from {
+      transform: translate(14%, -6%);
+    }
   }
 
   @keyframes reveal {

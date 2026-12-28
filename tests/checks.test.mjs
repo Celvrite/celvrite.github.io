@@ -437,6 +437,12 @@ const FAULTS = [
   ],
   [
     "no outside resource, security policy",
+    "drawing that loads an image",
+    () =>
+      edited("assets/icons/pmd.svg", "</svg>", '<image href="https://example.com/x.png"/></svg>'),
+  ],
+  [
+    "no outside resource, security policy",
     "storage in another script",
     () =>
       edited("assets/js/site.js", "if (label)", 'localStorage.setItem("theme", "x"); if (label)'),
