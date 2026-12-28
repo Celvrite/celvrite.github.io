@@ -40,6 +40,7 @@
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js?v=468d694e"></script>
     <link rel="stylesheet" href="/assets/css/site.css?v=4709fe02" />
+    <script type="module" src="/assets/js/inner.js?v=e6497c8f"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -83,166 +84,221 @@
     <main id="content" tabindex="-1">
       <div class="page-head">
         <h1>Download Celvrite</h1>
-        <p>
-          All the files are on the page of the latest release. Choose yours by the end of its name.
-        </p>
+        <p>Find your system, note how the file name ends, then open the latest release.</p>
         <a class="download" href="https://github.com/EsyrisX/Celvrite/releases/latest"
           >Open the latest release</a
         >
+        <img class="band-art" src="/assets/art/download.svg" alt="" width="640" height="520" />
       </div>
       <div class="topics">
         <section class="topic" aria-labelledby="files">
-          <h2 id="files">Which file?</h2>
-          <div>
-            <ul class="files">
-              <li>
-                <strong>Windows</strong><code>_x64-setup.exe</code
-                ><span>Recommended. In English or French, like Windows.</span>
-              </li>
-              <li>
-                <strong>Windows</strong><code>_x64_en-US.msi</code
-                ><span>MSI installer in English</span>
-              </li>
-              <li>
-                <strong>Windows</strong><code>_x64_fr-FR.msi</code
-                ><span>MSI installer in French</span>
-              </li>
-              <li>
-                <strong>Debian, Ubuntu</strong><code>_amd64.deb</code
-                ><span>Debian 12, Ubuntu 22.04 or later</span>
-              </li>
-              <li>
-                <strong>Fedora, openSUSE</strong><code>.x86_64.rpm</code
-                ><span>glibc 2.34 or later</span>
-              </li>
-              <li>
-                <strong>Other Linux</strong><code>_amd64.AppImage</code
-                ><span>glibc 2.35 or later</span>
-              </li>
-              <li>
-                <strong>macOS</strong><code>_universal.dmg</code
-                ><span>Intel and Apple Silicon. Not tested by hand yet.</span>
-              </li>
-            </ul>
+          <div class="section-head">
+            <img src="/assets/icons/files.svg" alt="" width="48" height="48" />
+            <h2 id="files">Which file?</h2>
+          </div>
+          <div class="systems">
+            <div class="system" data-system="windows">
+              <p class="badge" hidden>Your system</p>
+              <h3><img src="/assets/icons/windows.svg" alt="" width="48" height="48" />Windows</h3>
+              <ul class="files">
+                <li>
+                  <strong>Installer</strong><code>_x64-setup.exe</code
+                  ><span>Recommended. In English or French, like Windows.</span>
+                </li>
+                <li>
+                  <strong>MSI installer</strong><code>_x64_en-US.msi</code><span>In English</span>
+                </li>
+                <li>
+                  <strong>MSI installer</strong><code>_x64_fr-FR.msi</code><span>In French</span>
+                </li>
+              </ul>
+            </div>
+            <div class="system" data-system="linux">
+              <p class="badge" hidden>Your system</p>
+              <h3><img src="/assets/icons/linux.svg" alt="" width="48" height="48" />Linux</h3>
+              <ul class="files">
+                <li>
+                  <strong>Debian, Ubuntu</strong><code>_amd64.deb</code
+                  ><span>Debian 12, Ubuntu 22.04 or later</span>
+                </li>
+                <li>
+                  <strong>Fedora, openSUSE</strong><code>.x86_64.rpm</code
+                  ><span>glibc 2.34 or later</span>
+                </li>
+                <li>
+                  <strong>Other Linux</strong><code>_amd64.AppImage</code
+                  ><span>glibc 2.35 or later</span>
+                </li>
+              </ul>
+            </div>
+            <div class="system" data-system="macos">
+              <p class="badge" hidden>Your system</p>
+              <h3><img src="/assets/icons/macos.svg" alt="" width="48" height="48" />macOS</h3>
+              <ul class="files">
+                <li>
+                  <strong>Disk image</strong><code>_universal.dmg</code
+                  ><span>Intel and Apple Silicon. Not tested by hand yet.</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
         <section class="topic" aria-labelledby="linux">
-          <h2 id="linux">Linux requirements</h2>
-          <div>
-            <p>
-              The .deb and .rpm packages need glibc 2.34 or later and WebKitGTK 4.1 from the
-              distribution. The AppImage needs glibc 2.35 or later and includes WebKitGTK.
-            </p>
+          <div class="section-head">
+            <img src="/assets/icons/linux.svg" alt="" width="48" height="48" />
+            <h2 id="linux">Linux requirements</h2>
+          </div>
+          <div class="cards">
+            <div class="card wide">
+              <p>
+                The .deb and .rpm packages need glibc 2.34 or later and WebKitGTK 4.1 from the
+                distribution. The AppImage needs glibc 2.35 or later and includes WebKitGTK.
+              </p>
+            </div>
           </div>
         </section>
         <section class="topic" aria-labelledby="warnings">
-          <h2 id="warnings">Security warnings</h2>
-          <div>
-            <p>Before you go past a warning, <a href="#check">check your download</a>.</p>
-            <h3>Windows</h3>
-            <p>
-              The installers are not signed yet. If SmartScreen shows “Windows protected your PC”,
-              click <strong>More info</strong>, then <strong>Run anyway</strong>.
-            </p>
-            <h3>macOS</h3>
-            <p>
-              The application is neither signed nor notarized. If macOS refuses to open it, go to
-              <strong>System Settings &gt; Privacy &amp; Security</strong> and click
-              <strong>Open Anyway</strong>. On older versions, right click the application and
-              choose <strong>Open</strong>.
-            </p>
+          <div class="section-head">
+            <img src="/assets/icons/warning.svg" alt="" width="48" height="48" />
+            <h2 id="warnings">Security warnings</h2>
+          </div>
+          <div class="cards">
+            <div class="lead">
+              <p>Before you go past a warning, <a href="#check">check your download</a>.</p>
+            </div>
+            <div class="card">
+              <h3>Windows</h3>
+              <p>
+                The installers are not signed yet. If SmartScreen shows “Windows protected your PC”,
+                click <strong>More info</strong>, then <strong>Run anyway</strong>.
+              </p>
+            </div>
+            <div class="card">
+              <h3>macOS</h3>
+              <p>
+                The application is neither signed nor notarized. If macOS refuses to open it, go to
+                <strong>System Settings &gt; Privacy &amp; Security</strong> and click
+                <strong>Open Anyway</strong>. On older versions, right click the application and
+                choose <strong>Open</strong>.
+              </p>
+            </div>
           </div>
         </section>
         <section class="topic" aria-labelledby="check">
-          <h2 id="check">Check your download (SHA-256)</h2>
-          <div>
-            <p>
-              Download <code>SHA256SUMS.txt</code> from the same release, into the same folder, then
-              run the command for your system
-              <strong>in the folder that contains the downloaded files</strong>. Each file present
-              must show “OK”.
-            </p>
-            <h3>Windows (PowerShell)</h3>
-            <p>For example, go to the Downloads folder first:</p>
-            <pre><code>cd $HOME\Downloads</code></pre>
-            <pre><code>Get-Content .\SHA256SUMS.txt | ForEach-Object { $h, $f = $_ -split '\s+', 2; $f = $f.TrimStart('*'); if (Test-Path $f) { "{0}: {1}" -f $f, $(if ((Get-FileHash $f -Algorithm SHA256).Hash -eq $h) { 'OK' } else { 'FAILED' }) } }</code></pre>
-            <h3>Linux</h3>
-            <pre><code>sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre>
-            <h3>macOS</h3>
-            <pre><code>shasum -a 256 --check --ignore-missing SHA256SUMS.txt</code></pre>
+          <div class="section-head">
+            <img src="/assets/icons/check.svg" alt="" width="48" height="48" />
+            <h2 id="check">Check your download (SHA-256)</h2>
+          </div>
+          <div class="cards">
+            <div class="lead">
+              <p>
+                Download <code>SHA256SUMS.txt</code> from the same release, into the same folder,
+                then run the command for your system
+                <strong>in the folder that contains the downloaded files</strong>. Each file present
+                must show “OK”.
+              </p>
+            </div>
+            <div class="card wide">
+              <h3>Windows (PowerShell)</h3>
+              <p>For example, go to the Downloads folder first:</p>
+              <pre><code>cd $HOME\Downloads</code></pre>
+              <pre><code>Get-Content .\SHA256SUMS.txt | ForEach-Object { $h, $f = $_ -split '\s+', 2; $f = $f.TrimStart('*'); if (Test-Path $f) { "{0}: {1}" -f $f, $(if ((Get-FileHash $f -Algorithm SHA256).Hash -eq $h) { 'OK' } else { 'FAILED' }) } }</code></pre>
+            </div>
+            <div class="card">
+              <h3>Linux</h3>
+              <pre><code>sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre>
+            </div>
+            <div class="card">
+              <h3>macOS</h3>
+              <pre><code>shasum -a 256 --check --ignore-missing SHA256SUMS.txt</code></pre>
+            </div>
           </div>
         </section>
         <section class="topic" aria-labelledby="update">
-          <h2 id="update">Update</h2>
-          <div>
-            <p>
-              Install the new version over the previous one, with the same kind of installer. For
-              the AppImage, replace the file. Your settings, recent files and recovery copies are
-              kept. Celvrite does not check for updates by itself.
-            </p>
-            <p>
-              Coming from Velin, the former name of Celvrite? Follow
-              <a href="https://github.com/EsyrisX/Celvrite#upgrading-from-velin"
-                >Upgrading from Velin</a
-              >.
-            </p>
+          <div class="section-head">
+            <img src="/assets/icons/update.svg" alt="" width="48" height="48" />
+            <h2 id="update">Update</h2>
+          </div>
+          <div class="cards">
+            <div class="card wide">
+              <p>
+                Install the new version over the previous one, with the same kind of installer. For
+                the AppImage, replace the file. Your settings, recent files and recovery copies are
+                kept. Celvrite does not check for updates by itself.
+              </p>
+              <p>
+                Coming from Velin, the former name of Celvrite? Follow
+                <a href="https://github.com/EsyrisX/Celvrite#upgrading-from-velin"
+                  >Upgrading from Velin</a
+                >.
+              </p>
+            </div>
           </div>
         </section>
         <section class="topic" aria-labelledby="uninstall">
-          <h2 id="uninstall">Uninstall</h2>
-          <div>
-            <dl class="facts">
-              <div>
-                <dt>Windows</dt>
-                <dd>
-                  Settings &gt; Apps &gt; Installed apps, then Celvrite &gt; Uninstall. The
-                  uninstaller of the .exe offers to delete the application data as well.
-                </dd>
-              </div>
-              <div>
-                <dt>Debian, Ubuntu</dt>
-                <dd><code>sudo apt remove celvrite</code></dd>
-              </div>
-              <div>
-                <dt>Fedora</dt>
-                <dd><code>sudo dnf remove celvrite</code></dd>
-              </div>
-              <div>
-                <dt>openSUSE</dt>
-                <dd><code>sudo zypper remove celvrite</code></dd>
-              </div>
-              <div>
-                <dt>AppImage</dt>
-                <dd>Delete the file.</dd>
-              </div>
-              <div>
-                <dt>macOS</dt>
-                <dd>Quit Celvrite, then move it from the Applications folder to the Trash.</dd>
-              </div>
-            </dl>
-            <p>
-              Your documents are not touched. Celvrite's own data stays in folders named
-              <code>io.github.esyrisx.celvrite</code>, which you can delete:
-            </p>
-            <dl class="facts">
-              <div>
-                <dt>Windows</dt>
-                <dd><code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code></dd>
-              </div>
-              <div>
-                <dt>Linux</dt>
-                <dd>
-                  <code>~/.config</code>, <code>~/.local/share</code> and <code>~/.cache</code>
-                </dd>
-              </div>
-              <div>
-                <dt>macOS</dt>
-                <dd>
-                  <code>~/Library/Application Support</code>, <code>~/Library/Logs</code>,
-                  <code>~/Library/Caches</code> and <code>~/Library/WebKit</code>
-                </dd>
-              </div>
-            </dl>
+          <div class="section-head">
+            <img src="/assets/icons/uninstall.svg" alt="" width="48" height="48" />
+            <h2 id="uninstall">Uninstall</h2>
+          </div>
+          <div class="cards">
+            <div class="card">
+              <h3>The application</h3>
+              <dl class="facts">
+                <div>
+                  <dt>Windows</dt>
+                  <dd>
+                    Settings &gt; Apps &gt; Installed apps, then Celvrite &gt; Uninstall. The
+                    uninstaller of the .exe offers to delete the application data as well.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Debian, Ubuntu</dt>
+                  <dd><code>sudo apt remove celvrite</code></dd>
+                </div>
+                <div>
+                  <dt>Fedora</dt>
+                  <dd><code>sudo dnf remove celvrite</code></dd>
+                </div>
+                <div>
+                  <dt>openSUSE</dt>
+                  <dd><code>sudo zypper remove celvrite</code></dd>
+                </div>
+                <div>
+                  <dt>AppImage</dt>
+                  <dd>Delete the file.</dd>
+                </div>
+                <div>
+                  <dt>macOS</dt>
+                  <dd>Quit Celvrite, then move it from the Applications folder to the Trash.</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="card">
+              <h3>Your data</h3>
+              <p>
+                Your documents are not touched. Celvrite's own data stays in folders named
+                <code>io.github.esyrisx.celvrite</code>, which you can delete:
+              </p>
+              <dl class="facts">
+                <div>
+                  <dt>Windows</dt>
+                  <dd><code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code></dd>
+                </div>
+                <div>
+                  <dt>Linux</dt>
+                  <dd>
+                    <code>~/.config</code>, <code>~/.local/share</code> and <code>~/.cache</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt>macOS</dt>
+                  <dd>
+                    <code>~/Library/Application Support</code>, <code>~/Library/Logs</code>,
+                    <code>~/Library/Caches</code> and <code>~/Library/WebKit</code>
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </section>
       </div>

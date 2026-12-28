@@ -611,6 +611,12 @@ export function checkDownload(site) {
     }
     const listed = document.querySelectorAll(".files code").map((e) => e.text);
     if (listed.join() !== names.join()) problems.push(`${page}: list of files incomplete`);
+    const systems = document
+      .querySelectorAll(".system")
+      .map((e) => [e.getAttribute("data-system"), e.querySelectorAll(".badge[hidden]").length]);
+    if (systems.join(" ") !== "windows,1 linux,1 macos,1") {
+      problems.push(`${page}: three systems expected, none marked without script`);
+    }
     if (!document.querySelectorAll("pre").some((e) => e.text.includes(failure))) {
       problems.push(`${page}: the Windows command must display ${failure}`);
     }

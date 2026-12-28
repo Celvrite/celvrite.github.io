@@ -1,6 +1,7 @@
 /**
  * Desktop system of the visitor, guessed from what the browser announces. Used only
- * to make the label of the download button more precise: nothing is stored or sent.
+ * for the label of the download button and to mark one card of the download page: nothing is
+ * stored or sent.
  *
  * @param {{ userAgent?: string, maxTouchPoints?: number,
  *   userAgentData?: { platform?: string, mobile?: boolean } }} nav `navigator`

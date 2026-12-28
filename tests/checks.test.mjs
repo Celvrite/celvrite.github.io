@@ -305,6 +305,16 @@ const FAULTS = [
     () => edited("download/index.html", "'FAILED'", "'ÉCHEC'"),
   ],
   [
+    "download page without version",
+    "system marked without script",
+    () => edited("download/index.html", '<p class="badge" hidden>', '<p class="badge">'),
+  ],
+  [
+    "download page without version",
+    "system that platform.js does not know",
+    () => edited("fr/telechargement/index.html", 'data-system="macos"', 'data-system="mac"'),
+  ],
+  [
     "same menu everywhere",
     "link missing on one page",
     () =>

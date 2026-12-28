@@ -1,5 +1,5 @@
 import { startDemo } from "./demo.js?v=2465a363";
-import { detectSystem } from "./platform.js?v=30627778";
+import { detectSystem } from "./platform.js?v=20779450";
 import { startReveal } from "./reveal.js?v=c70e33f7";
 
 // The labels are in the page (data-label-*), in its language. The address of the link
