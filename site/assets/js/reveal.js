@@ -3,7 +3,9 @@
  * only: without it, or when the visitor asked for less motion, everything is visible.
  * What is on the screen when the page opens is never hidden.
  */
-const TARGETS = ".section h2, .demo-window, .feature, .screenshots > li";
+const TARGETS =
+  ".section h2, .demo-window, .feature, .screenshots > li, .section-head, .card, .system, " +
+  ".facts.tiles > div, .release";
 
 export function startReveal() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

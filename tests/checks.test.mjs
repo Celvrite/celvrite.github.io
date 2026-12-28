@@ -583,6 +583,41 @@ const FAULTS = [
     () => edited("assets/js/toc.js", "details.open = false;", "link.scrollIntoView();"),
   ],
   [
+    "motion stopped on request",
+    "lights that never stop",
+    () => edited(CSS, "glide-blue 5s ease-out", "glide-blue 5s ease-out infinite"),
+  ],
+  [
+    "motion stopped on request",
+    "lights that move for too long",
+    () => edited(CSS, "glide-green 5s", "glide-green 24s"),
+  ],
+  [
+    "everything visible without script",
+    "card waiting for a script",
+    () => edited("docs/index.html", 'class="card wide"', 'class="card wide reveal"'),
+  ],
+  [
+    "everything visible without script",
+    "section hidden in the page",
+    () =>
+      edited(
+        "fr/telechargement/index.html",
+        'aria-labelledby="check"',
+        'aria-labelledby="check" hidden',
+      ),
+  ],
+  [
+    "everything visible without script",
+    "cards hidden by the style",
+    () =>
+      edited(
+        CSS,
+        "  min-width: 0;\n  padding: 1.5rem;\n  border: 1px solid var(--line);\n  border-top-width",
+        "  opacity: 0;\n  border-top-width",
+      ),
+  ],
+  [
     "copied and converted files as listed",
     "logo modified",
     () => edited("assets/brand/logo.svg", "#3044EF", "#3044EE"),

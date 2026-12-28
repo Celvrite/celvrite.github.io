@@ -1749,7 +1749,7 @@ kbd {
   @keyframes reveal {
     from {
       opacity: 0;
-      transform: translateY(0.9rem);
+      transform: translateY(14px);
     }
   }
 

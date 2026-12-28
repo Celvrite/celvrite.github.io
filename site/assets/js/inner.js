@@ -1,3 +1,4 @@
+import { startReveal } from "./reveal.js?v=e7b760c4";
 import { startToc } from "./toc.js?v=94e35ce0";
 import { detectSystem } from "./platform.js?v=20779450";
 
@@ -9,4 +10,5 @@ if (card) {
   card.querySelector(".badge").hidden = false;
 }
 
+startReveal();
 startToc();

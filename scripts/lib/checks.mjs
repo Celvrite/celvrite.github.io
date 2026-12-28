@@ -408,6 +408,16 @@ export function checkMotion(site) {
       if (end === "}") blocks.pop();
     }
   }
+  // Lights of the bands: once, five seconds at most (WCAG 2.2.2, no pause button needed).
+  const css = text(site, "assets/css/site.css");
+  const glides = [...css.matchAll(/animation:\s*glide-\w+ ([\d.]+)s([^;]*);/g)];
+  if (
+    glides.length !== 2 ||
+    glides.some(([, time, rest]) => time > 5 || /infinite|\d/.test(rest))
+  ) {
+    problems.push("site.css: the lights of the bands must move once, for 5 s at most");
+  }
+  if (/infinite/.test(css)) problems.push("site.css: an endless animation");
   for (const path of byExtension(site, ".js").filter((p) => p.startsWith("assets/"))) {
     const js = text(site, path);
     // toc.js watches what is on the screen, to mark a link: it must not animate either.
@@ -417,6 +427,49 @@ export function checkMotion(site) {
         : /requestAnimationFrame|setInterval|\.animate\s*\(|IntersectionObserver/.test(js);
     if (moves && !js.includes("(prefers-reduced-motion: reduce)")) {
       problems.push(`${path}: animates without reading prefers-reduced-motion`);
+    }
+  }
+  return problems;
+}
+
+/** Hidden in the pages: only what is useless without its script. */
+const HIDDEN_ELEMENTS = [".theme-toggle", ".demo-controls", ".demo-position", ".system > .badge"];
+
+/** Rules that hide something: a state set by a script, the drawing, or a smaller screen. */
+const HIDING_RULES = [
+  /^\.reveal:not\(\.is-revealed\)$/, // set by reveal.js
+  /^(:root\[data-script\] )?\.theme-toggle(\[hidden\]| svg)$/,
+  /^\.badge\[hidden\]$/,
+  /^\.demo-/, // drawing of the application, hidden from screen readers, checked by checkDemo
+  /^\[data-mode="\w+"\] \.demo-/,
+];
+
+/**
+ * Without script, everything can be read: no element hidden in a page, no class that waits for
+ * a script, and no rule of site.css that hides anything else than the lists above.
+ */
+export function checkWithoutScript(site) {
+  const problems = [];
+  for (const page of PAGES) {
+    const document = parse(text(site, page));
+    const allowed = new Set(HIDDEN_ELEMENTS.flatMap((s) => document.querySelectorAll(s)));
+    for (const element of document.querySelectorAll("[hidden]")) {
+      if (!allowed.has(element)) problems.push(`${page}: <${element.rawTagName}> is hidden`);
+    }
+    if (document.querySelector(".reveal, .is-revealed, .is-mine")) {
+      problems.push(`${page}: a class that only a script may set`);
+    }
+    if (document.querySelector("noscript")) problems.push(`${page}: <noscript> is not needed`);
+  }
+  const css = text(site, "assets/css/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selectors, block] of css.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
+    if (!/display:\s*none|visibility:\s*(hidden|collapse)|opacity:\s*0(\.0+)?\s*;/.test(block))
+      continue;
+    for (const selector of selectors.split(",").map((part) => part.trim())) {
+      if (selector === "from") continue; // start of an animation, which ends visible
+      if (!HIDING_RULES.some((rule) => rule.test(selector))) {
+        problems.push(`site.css: "${selector}" is hidden, with or without script`);
+      }
     }
   }
   return problems;
@@ -825,6 +878,7 @@ export const CHECKS = {
   "colors and contrast": checkColors,
   "theme on every page": checkTheme,
   "motion stopped on request": checkMotion,
+  "everything visible without script": checkWithoutScript,
   "copied and converted files as listed": checkSources,
   "demonstration complete": checkDemo,
   "screenshots complete": checkScreenshots,
