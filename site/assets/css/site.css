@@ -1206,8 +1206,6 @@ main {
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
   min-width: 0;
   padding: 1.5rem;
   border: 1px solid var(--line);
@@ -1323,6 +1321,8 @@ pre {
 
 .system {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 1.5rem;
   border: 1px solid var(--line);
