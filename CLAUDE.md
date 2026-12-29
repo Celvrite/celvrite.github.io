@@ -58,7 +58,8 @@ dans les deux langues :
    sorti.
 3. **Documentation** : raccourcis, exports (pertes, refus), réglages, limites connues, FAQ.
 4. **Page Téléchargement** : seulement si les fichiers, la signature, la configuration
-   minimale ou la mise à jour ont changé. Jamais de numéro de version.
+   minimale ou la mise à jour ont changé. Jamais de numéro de version. Vérifier en ligne les
+   7 liens directs.
 5. **Note sous le bouton** de l'accueil : si les installateurs sont signés ou si macOS est
    testé.
 6. **Captures** : si l'interface a changé (`pnpm screenshots`). **Démonstration** : si ses
@@ -91,7 +92,14 @@ Les textes nouveaux sont validés par EsyrisX avant d'être codés.
   rejoue ce qui précède. La note est la même dans les deux modes, le PMD dans son corps et son
   aperçu (contrôlé). `tests/demo.test.mjs` exécute `demo.js` sur les vraies pages. Libellés :
   ceux de l'application (`src/i18n/en.ts` et `fr.ts` du dépôt Celvrite).
-- Page Téléchargement : aucun numéro de version, toujours `releases/latest` (contrôlé).
+- Page Téléchargement : aucun numéro de version. Liens directs vers
+  `releases/latest/download/<nom>`, avec les 7 noms de fichiers stables depuis la 0.5.0
+  (`DOWNLOADS`, `scripts/lib/checks.mjs`), et `releases/latest` pour les notes et
+  `SHA256SUMS.txt` ; aucun autre lien vers une version (contrôlé). Si un nom change dans
+  Celvrite, le lien cesse de marcher : changer `DOWNLOADS`, les deux pages Téléchargement et
+  les deux accueils. Le menu des autres fichiers est un `<details>`, sans script.
+- Bouton de l'accueil : dans la page, il mène à la page Téléchargement ; `platform.js` y met le
+  fichier conseillé du système reconnu (contrôlé, `tests/platform.test.mjs`).
 - Page Nouveautés : dates et résumés tirés des pages de release de Celvrite.
 - La page reste complète et utilisable sans JavaScript. Une classe qui attend un script
   (`reveal`, `is-mine`) n'est jamais écrite dans la page ; ce qui peut être caché est listé dans

@@ -39,8 +39,8 @@
     <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js?v=468d694e"></script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=526aa1ee" />
-    <script type="module" src="/assets/js/inner.js?v=39cb02b3"></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=2a47352f" />
+    <script type="module" src="/assets/js/inner.js?v=84665a3c"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -84,10 +84,11 @@
     <main id="content" tabindex="-1">
       <div class="page-head">
         <h1>Download Celvrite</h1>
-        <p>Find your system, note how the file name ends, then open the latest release.</p>
+        <p>Choose your system. The links always give the latest version.</p>
         <a class="download" href="https://github.com/EsyrisX/Celvrite/releases/latest"
           >Open the latest release</a
         >
+        <p class="head-note">Release notes, all the files and SHA256SUMS.txt</p>
         <img class="band-art" src="/assets/art/download.svg" alt="" width="640" height="520" />
       </div>
       <div class="topics">
@@ -100,46 +101,95 @@
             <div class="system" data-system="windows">
               <p class="badge" hidden>Your system</p>
               <h3><img src="/assets/icons/windows.svg" alt="" width="48" height="48" />Windows</h3>
-              <ul class="files">
-                <li>
-                  <strong>Installer</strong><code>_x64-setup.exe</code
-                  ><span>Recommended. In English or French, like Windows.</span>
-                </li>
-                <li>
-                  <strong>MSI installer</strong><code>_x64_en-US.msi</code><span>In English</span>
-                </li>
-                <li>
-                  <strong>MSI installer</strong><code>_x64_fr-FR.msi</code><span>In French</span>
-                </li>
-              </ul>
+              <p class="advised">Installer (.exe)</p>
+              <p class="advised-note">Recommended. In English or French, like Windows.</p>
+              <p class="name"><code>Celvrite-windows-x64-setup.exe</code></p>
+              <div class="get">
+                <a
+                  class="get-main"
+                  href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-windows-x64-setup.exe"
+                  aria-label="Download for Windows"
+                  >Download</a
+                >
+                <details class="get-more">
+                  <summary aria-label="Other files for Windows">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 5.5 8 10.5 13 5.5" />
+                    </svg>
+                  </summary>
+                  <ul class="get-menu">
+                    <li>
+                      <a
+                        href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-windows-x64-en-US.msi"
+                        ><strong>MSI installer</strong><span>In English</span
+                        ><code>Celvrite-windows-x64-en-US.msi</code></a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-windows-x64-fr-FR.msi"
+                        ><strong>MSI installer</strong><span>In French</span
+                        ><code>Celvrite-windows-x64-fr-FR.msi</code></a
+                      >
+                    </li>
+                  </ul>
+                </details>
+              </div>
             </div>
             <div class="system" data-system="linux">
               <p class="badge" hidden>Your system</p>
               <h3><img src="/assets/icons/linux.svg" alt="" width="48" height="48" />Linux</h3>
-              <ul class="files">
-                <li>
-                  <strong>Debian, Ubuntu</strong><code>_amd64.deb</code
-                  ><span>Debian 12, Ubuntu 22.04 or later</span>
-                </li>
-                <li>
-                  <strong>Fedora, openSUSE</strong><code>.x86_64.rpm</code
-                  ><span>glibc 2.34 or later</span>
-                </li>
-                <li>
-                  <strong>Other Linux</strong><code>_amd64.AppImage</code
-                  ><span>glibc 2.35 or later</span>
-                </li>
-              </ul>
+              <p class="advised">.deb package, for Debian and Ubuntu</p>
+              <p class="advised-note">Recommended. Debian 12, Ubuntu 22.04 or later.</p>
+              <p class="name"><code>Celvrite-linux-amd64.deb</code></p>
+              <div class="get">
+                <a
+                  class="get-main"
+                  href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-linux-amd64.deb"
+                  aria-label="Download for Linux"
+                  >Download</a
+                >
+                <details class="get-more">
+                  <summary aria-label="Other files for Linux">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 5.5 8 10.5 13 5.5" />
+                    </svg>
+                  </summary>
+                  <ul class="get-menu">
+                    <li>
+                      <a
+                        href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-linux-x86_64.rpm"
+                        ><strong>.rpm package</strong
+                        ><span>Fedora, openSUSE. glibc 2.34 or later.</span
+                        ><code>Celvrite-linux-x86_64.rpm</code></a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-linux-amd64.AppImage"
+                        ><strong>AppImage</strong
+                        ><span>Other distributions. glibc 2.35 or later.</span
+                        ><code>Celvrite-linux-amd64.AppImage</code></a
+                      >
+                    </li>
+                  </ul>
+                </details>
+              </div>
             </div>
             <div class="system" data-system="macos">
               <p class="badge" hidden>Your system</p>
               <h3><img src="/assets/icons/macos.svg" alt="" width="48" height="48" />macOS</h3>
-              <ul class="files">
-                <li>
-                  <strong>Disk image</strong><code>_universal.dmg</code
-                  ><span>Intel and Apple Silicon. Not tested by hand yet.</span>
-                </li>
-              </ul>
+              <p class="advised">Disk image (.dmg)</p>
+              <p class="advised-note">Intel and Apple Silicon. Not tested by hand yet.</p>
+              <p class="name"><code>Celvrite-macos-universal.dmg</code></p>
+              <div class="get">
+                <a
+                  class="get-main"
+                  href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-macos-universal.dmg"
+                  aria-label="Download for macOS"
+                  >Download</a
+                >
+              </div>
             </div>
           </div>
         </section>
@@ -197,6 +247,10 @@
                 <strong>in the folder that contains the downloaded files</strong>. Each file present
                 must show “OK”.
               </p>
+              <p>
+                The file names stay the same from one version to the next: first delete any older
+                download from this folder.
+              </p>
             </div>
             <div class="card wide">
               <h3>Windows (PowerShell)</h3>
@@ -226,6 +280,7 @@
                 the AppImage, replace the file. Your settings, recent files and recovery copies are
                 kept. Celvrite does not check for updates by itself.
               </p>
+              <p>Celvrite shows its version under About Celvrite, at the bottom of Settings.</p>
               <p>
                 Coming from Velin, the former name of Celvrite? Follow
                 <a href="https://github.com/EsyrisX/Celvrite#upgrading-from-velin"

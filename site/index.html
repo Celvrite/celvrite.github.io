@@ -39,8 +39,8 @@
     <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js?v=468d694e"></script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=526aa1ee" />
-    <script type="module" src="/assets/js/site.js?v=e887d5c0"></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=2a47352f" />
+    <script type="module" src="/assets/js/site.js?v=1c5d359e"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -88,16 +88,21 @@
             Celvrite is a lightweight, open source Markdown editor for Windows, Linux and macOS.
             Edit the source or the formatted document: your file stays standard Markdown.
           </p>
-          <!-- The link never changes; site.js only makes the label more precise. -->
-          <a
-            class="download"
-            id="download"
-            href="https://github.com/EsyrisX/Celvrite/releases/latest"
-            data-label-windows="Download for Windows"
-            data-label-linux="Download for Linux"
-            data-label-macos="Download for macOS"
-            >Download</a
-          >
+          <!-- Without script or on an unknown system: the download page. platform.js puts the file of the visitor's system instead. -->
+          <div class="hero-actions">
+            <a
+              class="download"
+              id="download"
+              href="/download/"
+              data-href-windows="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-windows-x64-setup.exe"
+              data-href-linux="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-linux-amd64.deb"
+              data-href-macos="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-macos-universal.dmg"
+              data-label-windows="Download for Windows"
+              data-label-linux="Download for Linux (.deb)"
+              data-label-macos="Download for macOS"
+              >Download</a
+            ><a class="more-files" href="/download/" hidden>Other files and systems</a>
+          </div>
           <p class="hero-note">
             The installers are not signed yet, so Windows or macOS may show a warning. The macOS
             version has not been tested by hand.
@@ -278,8 +283,8 @@
             <img src="/assets/icons/exports.svg" alt="" width="48" height="48" />
             <h3>HTML and PDF export</h3>
             <p>
-              Get a standalone HTML page, or a PDF through the print dialog on Windows. On Linux and
-              macOS, print the HTML page from a browser.
+              Get a standalone HTML page or a PDF, on Windows, Linux and macOS. The PDF has page
+              numbers, bookmarks and selectable text.
             </p>
           </li>
           <li class="feature">

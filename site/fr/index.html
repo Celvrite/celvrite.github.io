@@ -39,8 +39,8 @@
     <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js?v=468d694e"></script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=526aa1ee" />
-    <script type="module" src="/assets/js/site.js?v=e887d5c0"></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=2a47352f" />
+    <script type="module" src="/assets/js/site.js?v=1c5d359e"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Aller au contenu</a>
@@ -89,16 +89,21 @@
             Modifiez la source ou le document mis en forme&nbsp;: votre fichier reste du Markdown
             standard.
           </p>
-          <!-- The link never changes; site.js only makes the label more precise. -->
-          <a
-            class="download"
-            id="download"
-            href="https://github.com/EsyrisX/Celvrite/releases/latest"
-            data-label-windows="Télécharger pour Windows"
-            data-label-linux="Télécharger pour Linux"
-            data-label-macos="Télécharger pour macOS"
-            >Télécharger</a
-          >
+          <!-- Without script or on an unknown system: the download page. platform.js puts the file of the visitor's system instead. -->
+          <div class="hero-actions">
+            <a
+              class="download"
+              id="download"
+              href="/fr/telechargement/"
+              data-href-windows="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-windows-x64-setup.exe"
+              data-href-linux="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-linux-amd64.deb"
+              data-href-macos="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-macos-universal.dmg"
+              data-label-windows="Télécharger pour Windows"
+              data-label-linux="Télécharger pour Linux (.deb)"
+              data-label-macos="Télécharger pour macOS"
+              >Télécharger</a
+            ><a class="more-files" href="/fr/telechargement/" hidden>Autres fichiers et systèmes</a>
+          </div>
           <p class="hero-note">
             Les installateurs ne sont pas encore signés&nbsp;: Windows ou macOS peut afficher un
             avertissement. La version macOS n'a pas été testée à la main.
@@ -284,8 +289,8 @@
             <img src="/assets/icons/exports.svg" alt="" width="48" height="48" />
             <h3>Exports HTML et PDF</h3>
             <p>
-              Obtenez une page HTML autonome, ou un PDF par la boîte d'impression sous Windows. Sous
-              Linux et macOS, imprimez la page HTML depuis un navigateur.
+              Obtenez une page HTML autonome ou un PDF, sous Windows, Linux et macOS. Le PDF a des
+              numéros de page, des signets et un texte sélectionnable.
             </p>
           </li>
           <li class="feature">

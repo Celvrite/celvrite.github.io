@@ -58,6 +58,7 @@ export const THEME_CONTRASTS = [
     [front, "card", 4.5],
   ]),
   ["text", "tint", 4.5],
+  ["text-soft", "tint", 4.5],
   ["link", "tint", 4.5],
   ["control", "surface", 3],
   ["control", "card", 3],
@@ -433,13 +434,20 @@ export function checkMotion(site) {
 }
 
 /** Hidden in the pages: only what is useless without its script. */
-const HIDDEN_ELEMENTS = [".theme-toggle", ".demo-controls", ".demo-position", ".system > .badge"];
+const HIDDEN_ELEMENTS = [
+  ".theme-toggle",
+  ".demo-controls",
+  ".demo-position",
+  ".system > .badge",
+  ".more-files",
+];
 
 /** Rules that hide something: a state set by a script, the drawing, or a smaller screen. */
 const HIDING_RULES = [
   /^\.reveal:not\(\.is-revealed\)$/, // set by reveal.js
   /^(:root\[data-script\] )?\.theme-toggle(\[hidden\]| svg)$/,
   /^\.badge\[hidden\]$/,
+  /^\.get-more summary::-webkit-details-marker$/, // replaced by the drawn arrow
   /^\.demo-/, // drawing of the application, hidden from screen readers, checked by checkDemo
   /^\[data-mode="\w+"\] \.demo-/,
 ];
@@ -648,43 +656,112 @@ export function checkOgImages(site) {
   return problems;
 }
 
+/** Files of every release of Celvrite since 0.5.0, whose names never change. */
+export const DOWNLOADS = {
+  windows: [
+    "Celvrite-windows-x64-setup.exe",
+    "Celvrite-windows-x64-en-US.msi",
+    "Celvrite-windows-x64-fr-FR.msi",
+  ],
+  linux: ["Celvrite-linux-amd64.deb", "Celvrite-linux-x86_64.rpm", "Celvrite-linux-amd64.AppImage"],
+  macos: ["Celvrite-macos-universal.dmg"],
+};
+const LATEST = "https://github.com/EsyrisX/Celvrite/releases/latest";
+
 /**
  * Download page: always the latest release, no version number (nothing to change when a
- * version comes out), every kind of file, and the right word in the Windows command.
+ * version comes out), the advised file of each system on its button, the others in a menu that
+ * works without script, and the right word in the Windows command.
  */
 export function checkDownload(site) {
   const problems = [];
-  const names = [
-    "_x64-setup.exe",
-    "_x64_en-US.msi",
-    "_x64_fr-FR.msi",
-    "_amd64.deb",
-    ".x86_64.rpm",
-    "_amd64.AppImage",
-    "_universal.dmg",
-  ];
+  const direct = Object.values(DOWNLOADS)
+    .flat()
+    .map((name) => `${LATEST}/download/${name}`);
   for (const [page, failure] of [
     ["download/index.html", "'FAILED'"],
     ["fr/telechargement/index.html", "'ÉCHEC'"],
   ]) {
     const html = text(site, page);
-    const version = html.match(/\b\d+\.\d+\.\d+\b|\bv\d+\.\d+|releases\/(?!latest")[\w/.-]*/);
+    const version = html.match(/\b\d+\.\d+\.\d+\b|\bv\d+\.\d+/);
     if (version) problems.push(`${page}: "${version[0]}" depends on a version`);
     const document = parse(html);
-    const button = document.querySelector("a.download")?.getAttribute("href");
-    if (button !== "https://github.com/EsyrisX/Celvrite/releases/latest") {
+    if (document.querySelector("a.download")?.getAttribute("href") !== LATEST) {
       problems.push(`${page}: the button does not open the latest release`);
     }
-    const listed = document.querySelectorAll(".files code").map((e) => e.text);
-    if (listed.join() !== names.join()) problems.push(`${page}: list of files incomplete`);
-    const systems = document
-      .querySelectorAll(".system")
-      .map((e) => [e.getAttribute("data-system"), e.querySelectorAll(".badge[hidden]").length]);
-    if (systems.join(" ") !== "windows,1 linux,1 macos,1") {
-      problems.push(`${page}: three systems expected, none marked without script`);
+    const releases = [...html.matchAll(/"([^"]*\/releases\b[^"]*)"/g)].map(([, link]) => link);
+    if (releases.join() !== [LATEST, ...direct].join()) {
+      problems.push(`${page}: the latest release, then each of the 7 files once, expected`);
+    }
+    const systems = document.querySelectorAll(".system");
+    if (systems.map((e) => e.getAttribute("data-system")).join() !== "windows,linux,macos") {
+      problems.push(`${page}: three systems expected`);
+    }
+    for (const card of systems) {
+      const system = card.getAttribute("data-system");
+      const [advised, ...others] = DOWNLOADS[system] ?? [];
+      if (card.querySelectorAll(".badge[hidden]").length !== 1) {
+        problems.push(`${page}: ${system} is marked without script`);
+      }
+      const main = card.querySelector(".get > a.get-main");
+      if (main?.getAttribute("href") !== `${LATEST}/download/${advised}`) {
+        problems.push(`${page}: the button of ${system} does not download the advised file`);
+      }
+      if (card.querySelector(".name code")?.text !== advised) {
+        problems.push(`${page}: the name shown for ${system} is not the one of the file`);
+      }
+      const links = card.querySelectorAll(".get-menu a");
+      if (links.length !== others.length) problems.push(`${page}: menu of ${system} incomplete`);
+      for (const link of links) {
+        const name = link.querySelector("code")?.text;
+        if (link.getAttribute("href") !== `${LATEST}/download/${name}`) {
+          problems.push(`${page}: "${name}" is not the name of the file of its link`);
+        }
+      }
+      if (others.length === 0) continue;
+      const menu = card.querySelector(".get > details.get-more");
+      if (!menu || menu.hasAttribute("open") || !menu.querySelector(".get-menu")) {
+        problems.push(`${page}: the menu of ${system} must be a closed <details>`);
+      }
+      if (!menu?.querySelector("summary")?.getAttribute("aria-label")) {
+        problems.push(`${page}: the arrow of ${system} has no name`);
+      }
     }
     if (!document.querySelectorAll("pre").some((e) => e.text.includes(failure))) {
       problems.push(`${page}: the Windows command must display ${failure}`);
+    }
+  }
+  return problems;
+}
+
+/**
+ * Home page: without script, the button opens the download page of the same language. The
+ * files that platform.js puts instead are the advised ones, each with its label.
+ */
+export function checkHomeDownload(site) {
+  const problems = [];
+  for (const [page, address] of [
+    ["index.html", "/download/"],
+    ["fr/index.html", "/fr/telechargement/"],
+  ]) {
+    const document = parse(text(site, page));
+    const button = document.querySelector("a#download.download");
+    if (button?.getAttribute("href") !== address) {
+      problems.push(`${page}: without script, the button must open ${address}`);
+    }
+    for (const [system, [advised]] of Object.entries(DOWNLOADS)) {
+      if (button?.getAttribute(`data-href-${system}`) !== `${LATEST}/download/${advised}`) {
+        problems.push(`${page}: wrong file for ${system}`);
+      }
+      if (!button?.getAttribute(`data-label-${system}`)) {
+        problems.push(`${page}: no label for ${system}`);
+      }
+    }
+    if (document.querySelector("a.more-files[hidden]")?.getAttribute("href") !== address) {
+      problems.push(`${page}: the link to the other files must open ${address}`);
+    }
+    if ((text(site, page).match(/\/releases\b/g) ?? []).length !== 3) {
+      problems.push(`${page}: a link to a release besides the three files`);
     }
   }
   return problems;
@@ -881,6 +958,7 @@ export const CHECKS = {
   "English and French equivalent": checkLanguages,
   "same menu everywhere": checkMenu,
   "download page without version": checkDownload,
+  "home button to the right file": checkHomeDownload,
   "documentation complete": checkDocs,
   "versions in order": checkReleases,
   "tables labelled for phones": checkTables,

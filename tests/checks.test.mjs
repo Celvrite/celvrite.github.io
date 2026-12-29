@@ -93,7 +93,7 @@ const FAULTS = [
   [
     "no outside resource, security policy",
     "request from a script",
-    () => edited("assets/js/site.js", "if (label)", 'fetch("/x"); if (label)'),
+    () => edited("assets/js/site.js", "startDemo();", 'fetch("/x"); startDemo();'),
   ],
   [
     "English and French equivalent",
@@ -293,7 +293,7 @@ const FAULTS = [
   [
     "download page without version",
     "file name with a version",
-    () => edited("download/index.html", "_amd64.deb", "Celvrite_0.3.0_amd64.deb"),
+    () => edited("download/index.html", "Celvrite-linux-amd64.deb", "Celvrite_0.3.0_amd64.deb"),
   ],
   [
     "download page without version",
@@ -302,8 +302,83 @@ const FAULTS = [
   ],
   [
     "download page without version",
-    "French MSI missing",
-    () => edited("download/index.html", "_x64_fr-FR.msi", "_x64_en-US.msi"),
+    "link to another release besides the files",
+    () =>
+      edited(
+        "download/index.html",
+        /<p class="head-note">/,
+        '<p class="head-note"><a href="https://github.com/EsyrisX/Celvrite/releases">All</a>',
+      ),
+  ],
+  [
+    "download page without version",
+    "direct link to a file that does not exist",
+    () =>
+      edited(
+        "download/index.html",
+        "download/Celvrite-linux-x86_64.rpm",
+        "download/Celvrite-linux-amd64.rpm",
+      ),
+  ],
+  [
+    "download page without version",
+    "same MSI twice",
+    () =>
+      edited(
+        "fr/telechargement/index.html",
+        "download/Celvrite-windows-x64-fr-FR.msi",
+        "download/Celvrite-windows-x64-en-US.msi",
+      ),
+  ],
+  [
+    "download page without version",
+    "name shown different from the file of the button",
+    () =>
+      edited(
+        "download/index.html",
+        "<code>Celvrite-windows-x64-setup.exe",
+        "<code>Celvrite-windows-x64-en-US.msi",
+      ),
+  ],
+  [
+    "download page without version",
+    "name shown different from the file of the menu",
+    () =>
+      edited(
+        "fr/telechargement/index.html",
+        "<code>Celvrite-linux-amd64.AppImage",
+        "<code>Celvrite-linux-x86_64.rpm",
+      ),
+  ],
+  [
+    "download page without version",
+    "advised file and file of the menu swapped",
+    () => edited("download/index.html", /setup\.exe([\s\S]*?)en-US\.msi/, "en-US.msi$1setup.exe"),
+  ],
+  [
+    "download page without version",
+    "menu opened from the start",
+    () =>
+      edited(
+        "download/index.html",
+        '<details class="get-more">',
+        '<details class="get-more" open>',
+      ),
+  ],
+  [
+    "download page without version",
+    "menu that needs a script",
+    () =>
+      edited(
+        "fr/telechargement/index.html",
+        /<details class="get-more">([\s\S]*?)<\/details>/,
+        '<div class="get-more">$1</div>',
+      ),
+  ],
+  [
+    "download page without version",
+    "arrow without a name",
+    () => edited("download/index.html", ' aria-label="Other files for Linux"', ""),
   ],
   [
     "download page without version",
@@ -319,6 +394,41 @@ const FAULTS = [
     "download page without version",
     "system that platform.js does not know",
     () => edited("fr/telechargement/index.html", 'data-system="macos"', 'data-system="mac"'),
+  ],
+  [
+    "home button to the right file",
+    "button without script not to the download page",
+    () =>
+      edited(
+        "index.html",
+        /id="download"\s+href="\/download\/"/,
+        'id="download" href="https://github.com/EsyrisX/Celvrite/releases/latest"',
+      ),
+  ],
+  [
+    "home button to the right file",
+    "French button to the English page",
+    () =>
+      edited(
+        "fr/index.html",
+        /id="download"\s+href="\/fr\/telechargement\/"/,
+        'id="download" href="/download/"',
+      ),
+  ],
+  [
+    "home button to the right file",
+    "another file than the advised one",
+    () => edited("index.html", "Celvrite-linux-amd64.deb", "Celvrite-linux-x86_64.rpm"),
+  ],
+  [
+    "home button to the right file",
+    "label missing",
+    () => edited("fr/index.html", "data-label-macos", "data-label-mac"),
+  ],
+  [
+    "home button to the right file",
+    "link to the other files shown without script",
+    () => edited("index.html", /(class="more-files"[^>]*) hidden/, "$1"),
   ],
   [
     "same menu everywhere",
@@ -501,7 +611,11 @@ const FAULTS = [
     "no outside resource, security policy",
     "storage in another script",
     () =>
-      edited("assets/js/site.js", "if (label)", 'localStorage.setItem("theme", "x"); if (label)'),
+      edited(
+        "assets/js/site.js",
+        "startDemo();",
+        'localStorage.setItem("theme", "x"); startDemo();',
+      ),
   ],
   [
     "no outside resource, security policy",
@@ -541,7 +655,7 @@ const FAULTS = [
   [
     "styles and scripts with their fingerprint",
     "script of the page changed, old address",
-    () => edited("assets/js/site.js", "if (label)", "if (label != null)"),
+    () => edited("assets/js/site.js", "startDemo();", "startDemo(null);"),
   ],
   [
     "styles and scripts with their fingerprint",

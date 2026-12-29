@@ -39,8 +39,8 @@
     <link rel="icon" href="/assets/brand/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js?v=468d694e"></script>
-    <link rel="stylesheet" href="/assets/css/site.css?v=526aa1ee" />
-    <script type="module" src="/assets/js/inner.js?v=39cb02b3"></script>
+    <link rel="stylesheet" href="/assets/css/site.css?v=2a47352f" />
+    <script type="module" src="/assets/js/inner.js?v=84665a3c"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Aller au contenu</a>
@@ -84,12 +84,11 @@
     <main id="content" tabindex="-1">
       <div class="page-head">
         <h1>Télécharger Celvrite</h1>
-        <p>
-          Repérez votre système, retenez la fin du nom du fichier, puis ouvrez la dernière version.
-        </p>
+        <p>Choisissez votre système. Les liens donnent toujours la dernière version.</p>
         <a class="download" href="https://github.com/EsyrisX/Celvrite/releases/latest"
           >Ouvrir la dernière version</a
         >
+        <p class="head-note">Notes de la version, tous les fichiers et SHA256SUMS.txt</p>
         <img class="band-art" src="/assets/art/download.svg" alt="" width="640" height="520" />
       </div>
       <div class="topics">
@@ -102,48 +101,95 @@
             <div class="system" data-system="windows">
               <p class="badge" hidden>Votre système</p>
               <h3><img src="/assets/icons/windows.svg" alt="" width="48" height="48" />Windows</h3>
-              <ul class="files">
-                <li>
-                  <strong>Installateur</strong><code>_x64-setup.exe</code
-                  ><span>Recommandé. En français ou en anglais, comme Windows.</span>
-                </li>
-                <li>
-                  <strong>Installateur MSI</strong><code>_x64_en-US.msi</code
-                  ><span>En anglais</span>
-                </li>
-                <li>
-                  <strong>Installateur MSI</strong><code>_x64_fr-FR.msi</code
-                  ><span>En français</span>
-                </li>
-              </ul>
+              <p class="advised">Installateur (.exe)</p>
+              <p class="advised-note">Conseillé. En français ou en anglais, comme Windows.</p>
+              <p class="name"><code>Celvrite-windows-x64-setup.exe</code></p>
+              <div class="get">
+                <a
+                  class="get-main"
+                  href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-windows-x64-setup.exe"
+                  aria-label="Télécharger pour Windows"
+                  >Télécharger</a
+                >
+                <details class="get-more">
+                  <summary aria-label="Autres fichiers pour Windows">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 5.5 8 10.5 13 5.5" />
+                    </svg>
+                  </summary>
+                  <ul class="get-menu">
+                    <li>
+                      <a
+                        href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-windows-x64-en-US.msi"
+                        ><strong>Installateur MSI</strong><span>En anglais</span
+                        ><code>Celvrite-windows-x64-en-US.msi</code></a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-windows-x64-fr-FR.msi"
+                        ><strong>Installateur MSI</strong><span>En français</span
+                        ><code>Celvrite-windows-x64-fr-FR.msi</code></a
+                      >
+                    </li>
+                  </ul>
+                </details>
+              </div>
             </div>
             <div class="system" data-system="linux">
               <p class="badge" hidden>Votre système</p>
               <h3><img src="/assets/icons/linux.svg" alt="" width="48" height="48" />Linux</h3>
-              <ul class="files">
-                <li>
-                  <strong>Debian, Ubuntu</strong><code>_amd64.deb</code
-                  ><span>Debian 12, Ubuntu 22.04 ou plus récent</span>
-                </li>
-                <li>
-                  <strong>Fedora, openSUSE</strong><code>.x86_64.rpm</code
-                  ><span>glibc 2.34 ou plus récent</span>
-                </li>
-                <li>
-                  <strong>Autre Linux</strong><code>_amd64.AppImage</code
-                  ><span>glibc 2.35 ou plus récent</span>
-                </li>
-              </ul>
+              <p class="advised">Paquet .deb, pour Debian et Ubuntu</p>
+              <p class="advised-note">Conseillé. Debian 12, Ubuntu 22.04 ou plus récent.</p>
+              <p class="name"><code>Celvrite-linux-amd64.deb</code></p>
+              <div class="get">
+                <a
+                  class="get-main"
+                  href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-linux-amd64.deb"
+                  aria-label="Télécharger pour Linux"
+                  >Télécharger</a
+                >
+                <details class="get-more">
+                  <summary aria-label="Autres fichiers pour Linux">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M3 5.5 8 10.5 13 5.5" />
+                    </svg>
+                  </summary>
+                  <ul class="get-menu">
+                    <li>
+                      <a
+                        href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-linux-x86_64.rpm"
+                        ><strong>Paquet .rpm</strong
+                        ><span>Fedora, openSUSE. glibc 2.34 ou plus récent.</span
+                        ><code>Celvrite-linux-x86_64.rpm</code></a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-linux-amd64.AppImage"
+                        ><strong>AppImage</strong
+                        ><span>Autres distributions. glibc 2.35 ou plus récent.</span
+                        ><code>Celvrite-linux-amd64.AppImage</code></a
+                      >
+                    </li>
+                  </ul>
+                </details>
+              </div>
             </div>
             <div class="system" data-system="macos">
               <p class="badge" hidden>Votre système</p>
               <h3><img src="/assets/icons/macos.svg" alt="" width="48" height="48" />macOS</h3>
-              <ul class="files">
-                <li>
-                  <strong>Image disque</strong><code>_universal.dmg</code
-                  ><span>Intel et Apple Silicon. Pas encore testé à la main.</span>
-                </li>
-              </ul>
+              <p class="advised">Image disque (.dmg)</p>
+              <p class="advised-note">Intel et Apple Silicon. Pas encore testé à la main.</p>
+              <p class="name"><code>Celvrite-macos-universal.dmg</code></p>
+              <div class="get">
+                <a
+                  class="get-main"
+                  href="https://github.com/EsyrisX/Celvrite/releases/latest/download/Celvrite-macos-universal.dmg"
+                  aria-label="Télécharger pour macOS"
+                  >Télécharger</a
+                >
+              </div>
             </div>
           </div>
         </section>
@@ -206,6 +252,10 @@
                 <strong>dans le dossier où se trouvent les fichiers téléchargés</strong>. Chaque
                 fichier présent doit afficher «&nbsp;OK&nbsp;».
               </p>
+              <p>
+                Les noms des fichiers restent les mêmes d'une version à l'autre&nbsp;: supprimez
+                d'abord un ancien téléchargement de ce dossier.
+              </p>
             </div>
             <div class="card wide">
               <h3>Windows (PowerShell)</h3>
@@ -235,6 +285,10 @@
                 d'installateur. Pour l'AppImage, remplacez le fichier. Vos réglages, fichiers
                 récents et copies de récupération sont gardés. Celvrite ne recherche pas les mises à
                 jour lui-même.
+              </p>
+              <p>
+                Celvrite affiche sa version dans «&nbsp;À propos de Celvrite&nbsp;», en bas des
+                Paramètres.
               </p>
               <p>
                 Vous venez de Velin, l'ancien nom de Celvrite&nbsp;? Suivez
