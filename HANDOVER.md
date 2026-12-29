@@ -1,31 +1,36 @@
 # HANDOVER
 
-État du site après l'étape 12 (29/12/2026).
+État du site après l'étape 13 (29/12/2026).
 
 - **En ligne** : parties 1 à 4, sections 0.4.1 et 0.4.2 (`9d17bce`).
-- **Sur `develop`** : étape 12, en attente de revue. **À ne pas publier avant la sortie de
-  Celvrite 0.5.0** : les liens directs ne marchent qu'à partir d'elle.
+- **Sur `develop`** : étape 12, acceptée (`ef2c156`), et étape 13, en attente de revue. À publier
+  ensemble : Celvrite 0.5.0 est sortie.
 
 ## Sortie de Celvrite 0.5.0
 
-- [x] **Étape 12** : textes, maquettes et contrôles validés par EsyrisX le 29/12/2026. En attente
-      de revue.
+- [x] **Étape 12** : textes, maquettes et contrôles validés par EsyrisX le 29/12/2026. Acceptée
+      (`ef2c156`).
   - Téléchargement : un bouton par système (fichier conseillé) et un menu des autres fichiers ;
     « Ouvrir la dernière version » en contour ; vérification SHA-256 et mise à jour complétées.
   - Accueil : le bouton télécharge le fichier du système reconnu, sinon il ouvre la page
     Téléchargement ; carte « Exports HTML et PDF ».
   - Documentation : export PDF, « Imprimer… », pertes, refus, polices, « Page du PDF », limites,
     questions fréquentes.
-- [ ] **Jour de la sortie, petit bundle séparé** : jalon 0.5.0 en tête des pages Nouveautés, avec
-      la date de la release (textes validés). Relire alors les textes à l'étiquette `v0.5.0`.
-- [ ] **Supervision, avant de publier** : les 7 liens directs répondent en ligne.
+- [x] **Étape 13** : Nouveautés, jalon 0.5.0 du 29/12/2026 en tête de la frise ; « Dernière
+      version » passe de la 0.4.2 à la 0.5.0. En attente de revue. Textes du site relus à
+      l'étiquette `v0.5.0` (`fb478dd`) : rien à changer.
+- Correctif de l'étape 12 : une règle prévue pour les cartes de système s'appliquait à toutes les
+  cartes du site (badge « Dernière version » étiré sur toute la largeur). Trouvé à l'œil :
+  `pnpm check` ne contrôle pas la mise en page.
+- [x] Supervision : les 7 liens directs vérifiés en ligne le 29/12/2026, fichiers conformes à
+      `SHA256SUMS.txt`.
 
-## Vérifier l'étape 12
+## Vérifier les étapes 12 et 13
 
-`node scripts/preview.mjs`, puis <http://localhost:8080/fr/telechargement/>,
-<http://localhost:8080/fr/> et <http://localhost:8080/fr/documentation/#exports> (et les pages
-anglaises), en fenêtre étroite et large, dans les deux thèmes. Avant la sortie, les liens directs
-donnent une page 404 de GitHub.
+`node scripts/preview.mjs`, puis <http://localhost:8080/fr/nouveautes/>,
+<http://localhost:8080/fr/telechargement/>, <http://localhost:8080/fr/> et
+<http://localhost:8080/fr/documentation/#exports> (et les pages anglaises), en fenêtre étroite et
+large, dans les deux thèmes.
 
 ## Cache des CSS et JS
 
@@ -71,8 +76,8 @@ Le total compte les captures chargées au défilement.
 | Téléchargement    | 17 629 | 37 389 | 7 254      | 7 965 | 0        | 70 237            | 70 237  |
 | Docs              | 35 848 | 37 389 | 7 254      | 8 889 | 57 522   | 89 380            | 146 902 |
 | Documentation     | 39 365 | 37 389 | 7 254      | 8 889 | 57 522   | 92 897            | 150 419 |
-| What's new        | 9 853  | 37 389 | 7 254      | 5 069 | 0        | 59 565            | 59 565  |
-| Nouveautés        | 10 278 | 37 389 | 7 254      | 5 069 | 0        | 59 990            | 59 990  |
+| What's new        | 10 703 | 37 389 | 7 254      | 5 069 | 0        | 60 415            | 60 415  |
+| Nouveautés        | 11 210 | 37 389 | 7 254      | 5 069 | 0        | 60 922            | 60 922  |
 | 404               | 2 405  | 37 389 | 1 821      | 5 122 | 0        | 46 737            | 46 737  |
 
 ## Validation
@@ -80,12 +85,13 @@ Le total compte les captures chargées au défilement.
 | Niveau                                               | Statut                           |
 | ---------------------------------------------------- | -------------------------------- |
 | Contrôles automatiques (local)                       | réussi (`pnpm check`, 179 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 12      |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 13      |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX            |
 
 Vu par le développeur sous Linux : accueil, Téléchargement et Documentation dans Chrome, Firefox et
 WebKit (six largeurs, de 320 à 1920 px, deux thèmes, menus ouverts) ; menu au clavier, à la souris
-et sans JavaScript ; axe sans violation. Les liens directs n'ont pas été essayés.
+et sans JavaScript ; axe sans violation. Étape 13 : les deux
+pages Nouveautés, dans les mêmes conditions.
 
 ## Limites connues
 
