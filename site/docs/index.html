@@ -278,7 +278,7 @@
                   never changes your document.
                 </p>
               </div>
-              <div class="tiles wide">
+              <div class="tiles pairs wide">
                 <div class="card">
                   <h3>HTML</h3>
                   <p>One standalone page.</p>
@@ -286,8 +286,16 @@
                 <div class="card">
                   <h3>PDF</h3>
                   <p>
-                    Through the print dialog, on Windows only. On Linux and macOS, export to HTML,
-                    then print the page from a browser.
+                    Written directly, on Windows, Linux and macOS. A4 or Letter pages (choose in
+                    <a href="#settings">Settings</a>), page numbers, bookmarks, working links and
+                    selectable text. Tables have a border around every cell.
+                  </p>
+                </div>
+                <div class="card">
+                  <h3>Print… (Windows)</h3>
+                  <p>
+                    Prints the document through the print window, with diagrams, formulas and code
+                    colors. Choose “Microsoft Print to PDF” to get a PDF.
                   </p>
                 </div>
                 <div class="card">
@@ -310,20 +318,20 @@
                     <tr>
                       <th scope="row">Formulas and diagrams</th>
                       <td data-label="HTML">shown</td>
-                      <td data-label="PDF">shown</td>
+                      <td data-label="PDF">kept as source text</td>
                       <td data-label="PMD">kept as source text</td>
                     </tr>
                     <tr>
                       <th scope="row">Code colors</th>
                       <td data-label="HTML">kept</td>
-                      <td data-label="PDF">kept</td>
+                      <td data-label="PDF">lost</td>
                       <td data-label="PMD">lost</td>
                     </tr>
                     <tr>
                       <th scope="row">Footnotes</th>
                       <td data-label="HTML">kept</td>
-                      <td data-label="PDF">kept</td>
-                      <td data-label="PMD">plain text</td>
+                      <td data-label="PDF">at the end of the document, with links</td>
+                      <td data-label="PMD">at the end of the document, with links</td>
                     </tr>
                     <tr>
                       <th scope="row">Relative links</th>
@@ -340,7 +348,13 @@
                     <tr>
                       <th scope="row">GIF, WebP, BMP, ICO and AVIF images</th>
                       <td data-label="HTML">shown if readable</td>
-                      <td data-label="PDF">shown if readable</td>
+                      <td data-label="PDF">alternative text</td>
+                      <td data-label="PMD">alternative text</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">SVG images with text, a gradient, a pattern or an effect</th>
+                      <td data-label="HTML">shown</td>
+                      <td data-label="PDF">alternative text</td>
                       <td data-label="PMD">alternative text</td>
                     </tr>
                     <tr>
@@ -352,26 +366,31 @@
                     <tr>
                       <th scope="row">Metadata header (front matter)</th>
                       <td data-label="HTML">shown as text</td>
-                      <td data-label="PDF">shown as text</td>
+                      <td data-label="PDF">title, author, date and keywords only</td>
                       <td data-label="PMD">title, author, date and keywords only</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <div class="card">
-                <h3>When PMD export is refused</h3>
-                <p>Celvrite refuses the export, and writes nothing, in two cases:</p>
+                <h3>When PDF or PMD export is refused</h3>
+                <p>Celvrite gives the reason and writes nothing, for example when:</p>
                 <ul>
                   <li>
-                    the text uses characters missing from the embedded fonts, which cover the Latin
-                    script only (no Greek, Cyrillic, emoji or arrows);
+                    the text uses characters missing from the embedded fonts, which cover the Latin,
+                    Greek and Cyrillic scripts (no emoji, arrows, Chinese, Japanese or Korean);
                   </li>
+                  <li>the text is written from right to left (Hebrew, Arabic);</li>
                   <li>quotes or lists are nested more than 32 levels deep.</li>
                 </ul>
                 <p>
-                  The fonts are part of the file: about 75 KB for each one used (regular, bold,
-                  italic, bold italic, monospace). A short document with a heading takes about 150
-                  KB.
+                  On Windows, if the PDF export is refused, Celvrite suggests
+                  <strong>Print…</strong>
+                </p>
+                <p>
+                  A PMD file contains its fonts: about 170&nbsp;KB for each one used (regular, bold,
+                  italic, bold italic, monospace). A short document with a heading takes about
+                  340&nbsp;KB.
                 </p>
               </div>
               <div class="card">
@@ -607,6 +626,10 @@
                   <dd>Source or Formatted</dd>
                 </div>
                 <div>
+                  <dt>PDF page</dt>
+                  <dd>A4 (by default) or Letter, for the PDF export of Markdown documents</dd>
+                </div>
+                <div>
                   <dt>Auto save</dt>
                   <dd>
                     Off by default. Saves 5 seconds after the last keystroke, never for an untitled
@@ -656,7 +679,14 @@
                     The installers are not signed yet, and the macOS version has not been tested by
                     hand.
                   </li>
-                  <li>PDF export of a Markdown document works on Windows only.</li>
+                  <li>
+                    In a PDF, code loses its colors, and formulas and diagrams stay as source text.
+                    On Windows, <strong>Print…</strong> keeps them.
+                  </li>
+                  <li>
+                    PDF and PMD exports do not accept emoji, Chinese, Japanese, Korean or
+                    right-to-left text.
+                  </li>
                   <li>
                     PMD is a draft format and may change: files from a later version may be refused.
                   </li>
@@ -713,10 +743,18 @@
                 <p>Celvrite never loads remote images. Save the image next to your document.</p>
               </div>
               <div class="card">
-                <h3>Why does PDF export not open on Linux or macOS?</h3>
+                <h3>Why are my diagrams and formulas not drawn in the PDF?</h3>
                 <p>
-                  For a Markdown document, the print window cannot open there. Export to HTML, then
-                  print from a browser.
+                  The PDF export keeps them as source text. On Windows, use
+                  <strong>Print…</strong> On Linux and macOS, export to HTML, then print the page
+                  from a browser.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Why is my PDF export refused?</h3>
+                <p>
+                  The document contains something that the PDF cannot show, such as emoji. The
+                  message says what. See <a href="#exports">Exports</a>.
                 </p>
               </div>
               <div class="card">
@@ -733,7 +771,7 @@
                   the signature.
                 </p>
               </div>
-              <div class="card wide">
+              <div class="card">
                 <h3>Why is my file refused?</h3>
                 <p>
                   Celvrite only opens UTF-8 files, so as not to damage the others. A .pmd file must

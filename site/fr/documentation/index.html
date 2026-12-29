@@ -292,7 +292,7 @@
                   annuler. Un export ne modifie jamais votre document.
                 </p>
               </div>
-              <div class="tiles wide">
+              <div class="tiles pairs wide">
                 <div class="card">
                   <h3>HTML</h3>
                   <p>Une seule page autonome.</p>
@@ -300,8 +300,18 @@
                 <div class="card">
                   <h3>PDF</h3>
                   <p>
-                    Par la boîte d'impression, sous Windows seulement. Sous Linux et macOS, exportez
-                    en HTML, puis imprimez la page depuis un navigateur.
+                    Écrit directement, sous Windows, Linux et macOS. Pages A4 ou Letter (au choix
+                    dans les <a href="#settings">Paramètres</a>), numéros de page, signets, liens
+                    qui fonctionnent et texte sélectionnable. Les tableaux ont un trait autour de
+                    chaque cellule.
+                  </p>
+                </div>
+                <div class="card">
+                  <h3>Imprimer… (Windows)</h3>
+                  <p>
+                    Imprime le document par la fenêtre d'impression, avec les diagrammes, les
+                    formules et les couleurs du code. Choisissez «&nbsp;Microsoft Print to
+                    PDF&nbsp;» pour obtenir un PDF.
                   </p>
                 </div>
                 <div class="card">
@@ -324,20 +334,20 @@
                     <tr>
                       <th scope="row">Formules et diagrammes</th>
                       <td data-label="HTML">affichés</td>
-                      <td data-label="PDF">affichés</td>
+                      <td data-label="PDF">gardés comme texte source</td>
                       <td data-label="PMD">gardés comme texte source</td>
                     </tr>
                     <tr>
                       <th scope="row">Couleurs du code</th>
                       <td data-label="HTML">gardées</td>
-                      <td data-label="PDF">gardées</td>
+                      <td data-label="PDF">perdues</td>
                       <td data-label="PMD">perdues</td>
                     </tr>
                     <tr>
                       <th scope="row">Notes de bas de page</th>
                       <td data-label="HTML">gardées</td>
-                      <td data-label="PDF">gardées</td>
-                      <td data-label="PMD">texte simple</td>
+                      <td data-label="PDF">en fin de document, avec des liens</td>
+                      <td data-label="PMD">en fin de document, avec des liens</td>
                     </tr>
                     <tr>
                       <th scope="row">Liens relatifs</th>
@@ -354,7 +364,15 @@
                     <tr>
                       <th scope="row">Images GIF, WebP, BMP, ICO et AVIF</th>
                       <td data-label="HTML">affichées si lisibles</td>
-                      <td data-label="PDF">affichées si lisibles</td>
+                      <td data-label="PDF">texte alternatif</td>
+                      <td data-label="PMD">texte alternatif</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        Images SVG avec du texte, un dégradé, un motif ou un effet
+                      </th>
+                      <td data-label="HTML">affichées</td>
+                      <td data-label="PDF">texte alternatif</td>
                       <td data-label="PMD">texte alternatif</td>
                     </tr>
                     <tr>
@@ -366,26 +384,32 @@
                     <tr>
                       <th scope="row">Métadonnées en tête (front matter)</th>
                       <td data-label="HTML">affichées comme texte</td>
-                      <td data-label="PDF">affichées comme texte</td>
+                      <td data-label="PDF">titre, auteur, date et mots-clés seulement</td>
                       <td data-label="PMD">titre, auteur, date et mots-clés seulement</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <div class="card">
-                <h3>Quand l'export PMD est refusé</h3>
-                <p>Celvrite refuse l'export, sans rien écrire, dans deux cas&nbsp;:</p>
+                <h3>Quand l'export PDF ou PMD est refusé</h3>
+                <p>Celvrite donne la raison et n'écrit rien, par exemple quand&nbsp;:</p>
                 <ul>
                   <li>
-                    le texte utilise des caractères absents des polices intégrées, qui ne couvrent
-                    que l'alphabet latin (ni grec, ni cyrillique, ni émojis, ni flèches)&nbsp;;
+                    le texte utilise des caractères absents des polices intégrées, qui couvrent les
+                    alphabets latin, grec et cyrillique (ni émojis, ni flèches, ni chinois, japonais
+                    ou coréen)&nbsp;;
                   </li>
+                  <li>le texte s'écrit de droite à gauche (hébreu, arabe)&nbsp;;</li>
                   <li>des citations ou des listes sont imbriquées sur plus de 32 niveaux.</li>
                 </ul>
                 <p>
-                  Les polices font partie du fichier&nbsp;: environ 75 Ko pour chacune de celles
-                  utilisées (romain, gras, italique, gras italique, chasse fixe). Un document court
-                  avec un titre pèse environ 150 Ko.
+                  Sous Windows, si l'export PDF est refusé, Celvrite propose
+                  <strong>«&nbsp;Imprimer…&nbsp;»</strong>.
+                </p>
+                <p>
+                  Un fichier PMD contient ses polices&nbsp;: environ 170&nbsp;Ko pour chacune de
+                  celles utilisées (romain, gras, italique, gras italique, chasse fixe). Un document
+                  court avec un titre pèse environ 340&nbsp;Ko.
                 </p>
               </div>
               <div class="card">
@@ -635,6 +659,10 @@
                   <dd>Brut ou Formaté</dd>
                 </div>
                 <div>
+                  <dt>Page du PDF</dt>
+                  <dd>A4 (par défaut) ou Letter, pour l'export PDF des documents Markdown</dd>
+                </div>
+                <div>
                   <dt>Sauvegarde automatique</dt>
                   <dd>
                     Désactivée par défaut. Enregistre 5 secondes après la dernière frappe, jamais
@@ -688,7 +716,15 @@
                     Les installateurs ne sont pas encore signés, et la version macOS n'a pas été
                     testée à la main.
                   </li>
-                  <li>L'export PDF d'un document Markdown fonctionne sous Windows seulement.</li>
+                  <li>
+                    Dans un PDF, le code perd ses couleurs, et les formules et les diagrammes
+                    restent en texte source. Sous Windows,
+                    <strong>«&nbsp;Imprimer…&nbsp;»</strong> les garde.
+                  </li>
+                  <li>
+                    Les exports PDF et PMD n'acceptent ni les émojis, ni le chinois, le japonais et
+                    le coréen, ni l'écriture de droite à gauche.
+                  </li>
                   <li>
                     PMD est un format en brouillon, qui peut changer&nbsp;: les fichiers d'une
                     version suivante peuvent être refusés.
@@ -751,10 +787,21 @@
                 </p>
               </div>
               <div class="card">
-                <h3>Pourquoi l'export PDF ne s'ouvre-t-il pas sous Linux ou macOS&nbsp;?</h3>
+                <h3>
+                  Pourquoi mes diagrammes et mes formules ne sont-ils pas dessinés dans le
+                  PDF&nbsp;?
+                </h3>
                 <p>
-                  Pour un document Markdown, la fenêtre d'impression ne peut pas s'y ouvrir.
-                  Exportez en HTML, puis imprimez depuis un navigateur.
+                  L'export PDF les garde comme texte source. Sous Windows, utilisez
+                  <strong>«&nbsp;Imprimer…&nbsp;»</strong>. Sous Linux et macOS, exportez en HTML,
+                  puis imprimez la page depuis un navigateur.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Pourquoi mon export PDF est-il refusé&nbsp;?</h3>
+                <p>
+                  Le document contient quelque chose que le PDF ne peut pas montrer, comme un émoji.
+                  Le message dit quoi. Voir <a href="#exports">Exports</a>.
                 </p>
               </div>
               <div class="card">
@@ -771,7 +818,7 @@
                   commentaires ou rendrait la signature fausse.
                 </p>
               </div>
-              <div class="card wide">
+              <div class="card">
                 <h3>Pourquoi mon fichier est-il refusé&nbsp;?</h3>
                 <p>
                   Celvrite n'ouvre que les fichiers en UTF-8, pour ne pas abîmer les autres. Un

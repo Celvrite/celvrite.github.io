@@ -431,6 +431,16 @@ const FAULTS = [
     () => edited("index.html", /(class="more-files"[^>]*) hidden/, "$1"),
   ],
   [
+    "PDF export on the three systems",
+    "old limitation back in English",
+    () => edited("docs/index.html", "kept as source text", "on Windows\n only"),
+  ],
+  [
+    "PDF export on the three systems",
+    "old limitation back in French",
+    () => edited("fr/index.html", "Le PDF a des", "Sous Windows seulement, le PDF a des"),
+  ],
+  [
     "same menu everywhere",
     "link missing on one page",
     () =>

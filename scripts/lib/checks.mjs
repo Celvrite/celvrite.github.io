@@ -767,6 +767,18 @@ export function checkHomeDownload(site) {
   return problems;
 }
 
+/** Since 0.5.0, the PDF export works on the three systems, without the print window. */
+export function checkPdfExport(site) {
+  const problems = [];
+  const outdated =
+    /on Windows only|through the print dialog|sous Windows seulement|par la boîte d'impression/i;
+  for (const page of PAGES) {
+    const found = text(site, page).replace(/\s+/g, " ").match(outdated);
+    if (found) problems.push(`${page}: "${found[0]}" was true before 0.5.0`);
+  }
+  return problems;
+}
+
 /**
  * Documentation: the table of contents lists every section, in order, with the name of its
  * title; ten sections, and the fifteen shortcuts of the README of Celvrite.
@@ -959,6 +971,7 @@ export const CHECKS = {
   "same menu everywhere": checkMenu,
   "download page without version": checkDownload,
   "home button to the right file": checkHomeDownload,
+  "PDF export on the three systems": checkPdfExport,
   "documentation complete": checkDocs,
   "versions in order": checkReleases,
   "tables labelled for phones": checkTables,
