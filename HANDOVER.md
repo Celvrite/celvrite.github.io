@@ -1,23 +1,31 @@
 # HANDOVER
 
-État du site après l'étape 11 (28/12/2026).
+État du site après l'étape 12 (29/12/2026).
 
-- **En ligne** : parties 1 à 4 et section 0.4.1 (`2317827`).
-- **Sur `develop`** : étape 11, en attente de revue.
+- **En ligne** : parties 1 à 4, sections 0.4.1 et 0.4.2 (`9d17bce`).
+- **Sur `develop`** : étape 12, en attente de revue. **À ne pas publier avant la sortie de
+  Celvrite 0.5.0** : les liens directs ne marchent qu'à partir d'elle.
 
-## Sortie de Celvrite 0.4.2
+## Sortie de Celvrite 0.5.0
 
-- [x] **Étape 11** : textes validés par EsyrisX le 28/12/2026. En attente de revue.
-  - Nouveautés : jalon 0.4.2 en tête de la frise ; « Dernière version » passe de la 0.4.1 à la
-    0.4.2.
-- Rien d'autre ne change sur le site, vérifié entre `v0.4.1` et `v0.4.2` : l'application est la
-  même, et la configuration minimale sous Linux aussi (glibc 2.34 pour `.deb` et `.rpm`, 2.35
-  pour l'AppImage).
+- [x] **Étape 12** : textes, maquettes et contrôles validés par EsyrisX le 29/12/2026. En attente
+      de revue.
+  - Téléchargement : un bouton par système (fichier conseillé) et un menu des autres fichiers ;
+    « Ouvrir la dernière version » en contour ; vérification SHA-256 et mise à jour complétées.
+  - Accueil : le bouton télécharge le fichier du système reconnu, sinon il ouvre la page
+    Téléchargement ; carte « Exports HTML et PDF ».
+  - Documentation : export PDF, « Imprimer… », pertes, refus, polices, « Page du PDF », limites,
+    questions fréquentes.
+- [ ] **Jour de la sortie, petit bundle séparé** : jalon 0.5.0 en tête des pages Nouveautés, avec
+      la date de la release (textes validés). Relire alors les textes à l'étiquette `v0.5.0`.
+- [ ] **Supervision, avant de publier** : les 7 liens directs répondent en ligne.
 
-## Vérifier l'étape 11
+## Vérifier l'étape 12
 
-`node scripts/preview.mjs`, puis <http://localhost:8080/whats-new/> et
-<http://localhost:8080/fr/nouveautes/>, en fenêtre étroite et large, dans les deux thèmes.
+`node scripts/preview.mjs`, puis <http://localhost:8080/fr/telechargement/>,
+<http://localhost:8080/fr/> et <http://localhost:8080/fr/documentation/#exports> (et les pages
+anglaises), en fenêtre étroite et large, dans les deux thèmes. Avant la sortie, les liens directs
+donnent une page 404 de GitHub.
 
 ## Cache des CSS et JS
 
@@ -57,30 +65,31 @@ Le total compte les captures chargées au défilement.
 
 | Page              | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
 | ----------------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
-| Accueil, anglais  | 18 400 | 33 875 | 12 780     | 8 917 | 183 578  | 73 972            | 257 550 |
-| Accueil, français | 19 241 | 33 875 | 12 780     | 8 917 | 183 578  | 74 813            | 258 391 |
-| Download          | 13 740 | 33 875 | 5 926      | 7 965 | 0        | 61 506            | 61 506  |
-| Téléchargement    | 14 585 | 33 875 | 5 926      | 7 965 | 0        | 62 351            | 62 351  |
-| Docs              | 33 797 | 33 875 | 5 926      | 8 889 | 57 522   | 82 487            | 140 009 |
-| Documentation     | 36 932 | 33 875 | 5 926      | 8 889 | 57 522   | 85 622            | 143 144 |
-| What's new        | 9 853  | 33 875 | 5 926      | 5 069 | 0        | 54 723            | 54 723  |
-| Nouveautés        | 10 278 | 33 875 | 5 926      | 5 069 | 0        | 55 148            | 55 148  |
-| 404               | 2 405  | 33 875 | 1 821      | 5 122 | 0        | 43 223            | 43 223  |
+| Accueil, anglais  | 18 922 | 37 389 | 13 782     | 8 917 | 183 578  | 79 010            | 262 588 |
+| Accueil, français | 19 789 | 37 389 | 13 782     | 8 917 | 183 578  | 79 877            | 263 455 |
+| Download          | 16 703 | 37 389 | 7 254      | 7 965 | 0        | 69 311            | 69 311  |
+| Téléchargement    | 17 629 | 37 389 | 7 254      | 7 965 | 0        | 70 237            | 70 237  |
+| Docs              | 35 848 | 37 389 | 7 254      | 8 889 | 57 522   | 89 380            | 146 902 |
+| Documentation     | 39 365 | 37 389 | 7 254      | 8 889 | 57 522   | 92 897            | 150 419 |
+| What's new        | 9 853  | 37 389 | 7 254      | 5 069 | 0        | 59 565            | 59 565  |
+| Nouveautés        | 10 278 | 37 389 | 7 254      | 5 069 | 0        | 59 990            | 59 990  |
+| 404               | 2 405  | 37 389 | 1 821      | 5 122 | 0        | 46 737            | 46 737  |
 
 ## Validation
 
 | Niveau                                               | Statut                           |
 | ---------------------------------------------------- | -------------------------------- |
-| Contrôles automatiques (local)                       | réussi (`pnpm check`, 142 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 11      |
+| Contrôles automatiques (local)                       | réussi (`pnpm check`, 179 tests) |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 12      |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX            |
 
-Vu par le développeur sous Linux : les deux pages Nouveautés dans Chrome, Firefox et WebKit (cinq
-largeurs, de 320 à 1920 px, deux thèmes). Les autres pages n'ont pas changé depuis l'étape 9.
+Vu par le développeur sous Linux : accueil, Téléchargement et Documentation dans Chrome, Firefox et
+WebKit (six largeurs, de 320 à 1920 px, deux thèmes, menus ouverts) ; menu au clavier, à la souris
+et sans JavaScript ; axe sans violation. Les liens directs n'ont pas été essayés.
 
 ## Limites connues
 
-- Les raccourcis, les pertes à l'export et les limites sont ceux de la 0.4.0 : à relire à chaque
+- Les raccourcis, les pertes à l'export et les limites sont ceux de la 0.5.0 : à relire à chaque
   sortie de Celvrite (`CLAUDE.md`).
 - Sans JavaScript, le sommaire de la Documentation est replié à côté du texte dans les
   navigateurs qui ne connaissent pas `::details-content` ; il s'ouvre d'un clic.
@@ -88,6 +97,8 @@ largeurs, de 320 à 1920 px, deux thèmes). Les autres pages n'ont pas changé d
   ne vérifie ni l'affichage ni les autres scripts d'interface (`toc.js`, `reveal.js`).
 - La vérification SHA-256 a été testée par EsyrisX sous Windows, et sous Linux par le
   développeur ; pas sur un Mac.
+- Le navigateur ne dit pas quelle distribution Linux est utilisée : l'accueil propose le `.deb` à
+  tous, avec « (.deb) » sur le bouton et le lien vers les autres fichiers.
 - Aucun vrai lecteur d'écran essayé, ni Safari sur Mac ou iPhone, ni téléphone réel.
 - Le contraste du texte posé sur un dégradé est calculé sur ses deux couleurs extrêmes.
 - Les pages intérieures réutilisent les images de partage de l'accueil.
