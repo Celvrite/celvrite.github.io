@@ -1609,7 +1609,14 @@ pre {
 }
 
 .facts.tiles div:last-child {
-  grid-column: span 2;
+  grid-column: 1 / -1;
+}
+
+/* Nine tiles, three by three: the last but one fills its row. */
+@media (min-width: 62.01rem) {
+  .facts.tiles div:nth-last-child(2) {
+    grid-column: span 2;
+  }
 }
 
 table {
