@@ -1,36 +1,32 @@
 # HANDOVER
 
-État du site après l'étape 13 (29/12/2026).
+État du site après l'étape 14 (31/12/2026).
 
-- **En ligne** : parties 1 à 4, sections 0.4.1 et 0.4.2 (`9d17bce`).
-- **Sur `develop`** : étape 12, acceptée (`ef2c156`), et étape 13, en attente de revue. À publier
-  ensemble : Celvrite 0.5.0 est sortie.
+- **En ligne** : parties 1 à 5, sections 0.4.1 à 0.5.0 (`ed54780`).
+- **Sur `develop`** : étape 14, en attente de revue. À publier vite : le site en ligne dit encore
+  que Celvrite ne cherche pas de mise à jour, ce qui est faux depuis la 0.5.1.
 
-## Sortie de Celvrite 0.5.0
+## Sortie de Celvrite 0.5.1
 
-- [x] **Étape 12** : textes, maquettes et contrôles validés par EsyrisX le 29/12/2026. Acceptée
-      (`ef2c156`).
-  - Téléchargement : un bouton par système (fichier conseillé) et un menu des autres fichiers ;
-    « Ouvrir la dernière version » en contour ; vérification SHA-256 et mise à jour complétées.
-  - Accueil : le bouton télécharge le fichier du système reconnu, sinon il ouvre la page
-    Téléchargement ; carte « Exports HTML et PDF ».
-  - Documentation : export PDF, « Imprimer… », pertes, refus, polices, « Page du PDF », limites,
-    questions fréquentes.
-- [x] **Étape 13** : Nouveautés, jalon 0.5.0 du 29/12/2026 en tête de la frise ; « Dernière
-      version » passe de la 0.4.2 à la 0.5.0. En attente de revue. Textes du site relus à
-      l'étiquette `v0.5.0` (`fb478dd`) : rien à changer.
-- Correctif de l'étape 12 : une règle prévue pour les cartes de système s'appliquait à toutes les
-  cartes du site (badge « Dernière version » étiré sur toute la largeur). Trouvé à l'œil :
-  `pnpm check` ne contrôle pas la mise en page.
-- [x] Supervision : les 7 liens directs vérifiés en ligne le 29/12/2026, fichiers conformes à
-      `SHA256SUMS.txt`.
+- [x] **Étape 14** : textes validés par EsyrisX le 31/12/2026, repris de la consigne. En attente de
+      revue. Sources : étiquette `v0.5.1` (`7139537`).
+  - Accueil : carte « Celvrite n'envoie rien sans votre accord ».
+  - Documentation : premier paragraphe de Vie privée ; nouvelle section Mises à jour (`#updates`),
+    entre Réglages et Vie privée.
+  - Nouveautés : jalon 0.5.1 du 31/12/2026 ; « Dernière version » passe de la 0.5.0 à la 0.5.1.
+  - Contrôle « update check not denied » : les anciennes phrases ne reviennent pas.
+  - Tableaux empilés sur téléphone : le nom de chaque ligne prend toute la largeur.
+- [ ] **Textes à valider par EsyrisX** (signalés, non modifiés) :
+  - Téléchargement, « Mettre à jour » : « Celvrite ne recherche pas les mises à jour lui-même » est
+    **faux** depuis la 0.5.1. Une fois la phrase remplacée, l'ajouter à `checkUpdateCheck`.
+  - Documentation, Réglages : le réglage « Mises à jour au lancement » n'est pas dans la liste.
 
-## Vérifier les étapes 12 et 13
+## Vérifier l'étape 14
 
-`node scripts/preview.mjs`, puis <http://localhost:8080/fr/nouveautes/>,
-<http://localhost:8080/fr/telechargement/>, <http://localhost:8080/fr/> et
-<http://localhost:8080/fr/documentation/#exports> (et les pages anglaises), en fenêtre étroite et
-large, dans les deux thèmes.
+`node scripts/preview.mjs`, puis <http://localhost:8080/fr/>,
+<http://localhost:8080/fr/documentation/#updates>,
+<http://localhost:8080/fr/documentation/#privacy> et <http://localhost:8080/fr/nouveautes/> (et les
+pages anglaises), en fenêtre étroite et large, dans les deux thèmes.
 
 ## Cache des CSS et JS
 
@@ -70,32 +66,31 @@ Le total compte les captures chargées au défilement.
 
 | Page              | HTML   | CSS    | JavaScript | SVG   | Captures | Premier affichage | Total   |
 | ----------------- | ------ | ------ | ---------- | ----- | -------- | ----------------- | ------- |
-| Accueil, anglais  | 18 922 | 37 389 | 13 782     | 8 917 | 183 578  | 79 010            | 262 588 |
-| Accueil, français | 19 789 | 37 389 | 13 782     | 8 917 | 183 578  | 79 877            | 263 455 |
-| Download          | 16 703 | 37 389 | 7 254      | 7 965 | 0        | 69 311            | 69 311  |
-| Téléchargement    | 17 629 | 37 389 | 7 254      | 7 965 | 0        | 70 237            | 70 237  |
-| Docs              | 35 848 | 37 389 | 7 254      | 8 889 | 57 522   | 89 380            | 146 902 |
-| Documentation     | 39 365 | 37 389 | 7 254      | 8 889 | 57 522   | 92 897            | 150 419 |
-| What's new        | 10 703 | 37 389 | 7 254      | 5 069 | 0        | 60 415            | 60 415  |
-| Nouveautés        | 11 210 | 37 389 | 7 254      | 5 069 | 0        | 60 922            | 60 922  |
-| 404               | 2 405  | 37 389 | 1 821      | 5 122 | 0        | 46 737            | 46 737  |
+| Accueil, anglais  | 18 982 | 37 396 | 13 782     | 8 917 | 183 578  | 79 077            | 262 655 |
+| Accueil, français | 19 872 | 37 396 | 13 782     | 8 917 | 183 578  | 79 967            | 263 545 |
+| Download          | 16 703 | 37 396 | 7 254      | 7 965 | 0        | 69 318            | 69 318  |
+| Téléchargement    | 17 629 | 37 396 | 7 254      | 7 965 | 0        | 70 244            | 70 244  |
+| Docs              | 38 906 | 37 396 | 7 254      | 8 889 | 57 522   | 92 445            | 149 967 |
+| Documentation     | 43 074 | 37 396 | 7 254      | 8 889 | 57 522   | 96 613            | 154 135 |
+| What's new        | 11 472 | 37 396 | 7 254      | 5 069 | 0        | 61 191            | 61 191  |
+| Nouveautés        | 12 061 | 37 396 | 7 254      | 5 069 | 0        | 61 780            | 61 780  |
+| 404               | 2 405  | 37 396 | 1 821      | 5 122 | 0        | 46 744            | 46 744  |
 
 ## Validation
 
 | Niveau                                               | Statut                           |
 | ---------------------------------------------------- | -------------------------------- |
-| Contrôles automatiques (local)                       | réussi (`pnpm check`, 179 tests) |
-| Contrôles automatiques (CI)                          | non exécuté pour l'étape 13      |
+| Contrôles automatiques (local)                       | réussi (`pnpm check`, 181 tests) |
+| Contrôles automatiques (CI)                          | non exécuté pour l'étape 14      |
 | Vérification visuelle (navigateurs, tailles d'écran) | non faite par EsyrisX            |
 
-Vu par le développeur sous Linux : accueil, Téléchargement et Documentation dans Chrome, Firefox et
-WebKit (six largeurs, de 320 à 1920 px, deux thèmes, menus ouverts) ; menu au clavier, à la souris
-et sans JavaScript ; axe sans violation. Étape 13 : les deux
-pages Nouveautés, dans les mêmes conditions.
+Vu par le développeur sous Linux, étape 14 : accueil, Documentation et Nouveautés dans Chrome,
+Firefox et WebKit (six largeurs, de 320 à 1920 px, deux thèmes) ; axe sans violation (Chrome) ;
+cartes au texte inchangé comparées avec `ed54780`.
 
 ## Limites connues
 
-- Les raccourcis, les pertes à l'export et les limites sont ceux de la 0.5.0 : à relire à chaque
+- Les raccourcis, les pertes à l'export et les limites sont ceux de la 0.5.0, inchangés dans la 0.5.1 : à relire à chaque
   sortie de Celvrite (`CLAUDE.md`).
 - Sans JavaScript, le sommaire de la Documentation est replié à côté du texte dans les
   navigateurs qui ne connaissent pas `::details-content` ; il s'ouvre d'un clic.
