@@ -683,7 +683,10 @@ export function checkDownload(site) {
     ["fr/telechargement/index.html", "'ÉCHEC'"],
   ]) {
     const html = text(site, page);
-    const version = html.match(/\b\d+\.\d+\.\d+\b|\bv\d+\.\d+/);
+    // The only number allowed: since when Celvrite updates itself, which never changes.
+    const version = html
+      .replace(/\b(Since|Depuis\s+la)\s+0\.5\.1,/, "")
+      .match(/\b\d+\.\d+\.\d+\b|\bv\d+\.\d+/);
     if (version) problems.push(`${page}: "${version[0]}" depends on a version`);
     const document = parse(html);
     if (document.querySelector("a.download")?.getAttribute("href") !== LATEST) {
@@ -783,7 +786,7 @@ export function checkPdfExport(site) {
 export function checkUpdateCheck(site) {
   const problems = [];
   const outdated =
-    /no update check|sends nothing(?! without)|no feature of Celvrite connects|aucune recherche de mise à jour|n'envoie rien(?! sans)|aucune fonction de Celvrite ne se connecte/i;
+    /no update check|sends nothing(?! without)|no feature of Celvrite connects|aucune recherche de mise à jour|n'envoie rien(?! sans)|aucune fonction de Celvrite ne se connecte|does not check for updates by itself|ne recherche pas les mises à jour lui-même/i;
   for (const page of PAGES) {
     const found = text(site, page).replace(/\s+/g, " ").match(outdated);
     if (found) problems.push(`${page}: "${found[0]}" was true before 0.5.1`);

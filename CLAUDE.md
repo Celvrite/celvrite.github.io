@@ -92,7 +92,8 @@ Les textes nouveaux sont validés par EsyrisX avant d'être codés.
   rejoue ce qui précède. La note est la même dans les deux modes, le PMD dans son corps et son
   aperçu (contrôlé). `tests/demo.test.mjs` exécute `demo.js` sur les vraies pages. Libellés :
   ceux de l'application (`src/i18n/en.ts` et `fr.ts` du dépôt Celvrite).
-- Page Téléchargement : aucun numéro de version. Liens directs vers
+- Page Téléchargement : aucun numéro de version, sauf « Depuis la 0.5.1, », début des mises à
+  jour, qui ne changera pas (contrôlé). Liens directs vers
   `releases/latest/download/<nom>`, avec les 7 noms de fichiers stables depuis la 0.5.0
   (`DOWNLOADS`, `scripts/lib/checks.mjs`), et `releases/latest` pour les notes et
   `SHA256SUMS.txt` ; aucun autre lien vers une version (contrôlé). Si un nom change dans

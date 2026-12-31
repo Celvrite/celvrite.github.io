@@ -382,6 +382,16 @@ const FAULTS = [
   ],
   [
     "download page without version",
+    "another number than the start of the updates",
+    () => edited("download/index.html", /Since\s+0\.5\.1,/, "Since 0.5.2,"),
+  ],
+  [
+    "download page without version",
+    "number of the start of the updates used elsewhere",
+    () => edited("fr/telechargement/index.html", "Choisissez votre système.", "Celvrite 0.5.1."),
+  ],
+  [
+    "download page without version",
     "word of the other language",
     () => edited("download/index.html", "'FAILED'", "'ÉCHEC'"),
   ],
@@ -453,6 +463,26 @@ const FAULTS = [
         "fr/documentation/index.html",
         "télémétrie. Une",
         "télémétrie, aucune\n recherche de mise à jour. Une",
+      ),
+  ],
+  [
+    "update check not denied",
+    "old sentence back on the English download page",
+    () =>
+      edited(
+        "download/index.html",
+        /Since\s+0\.5\.1,/,
+        "Celvrite does not check for\n updates by itself. Since 0.5.1,",
+      ),
+  ],
+  [
+    "update check not denied",
+    "old sentence back on the French download page",
+    () =>
+      edited(
+        "fr/telechargement/index.html",
+        /Depuis\s+la\s+0\.5\.1,/,
+        "Celvrite ne recherche pas les mises à\n jour lui-même. Depuis la 0.5.1,",
       ),
   ],
   [
