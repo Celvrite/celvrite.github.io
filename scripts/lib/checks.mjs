@@ -779,6 +779,18 @@ export function checkPdfExport(site) {
   return problems;
 }
 
+/** Since 0.5.1, Celvrite looks for updates, with the consent of the user: no page denies it. */
+export function checkUpdateCheck(site) {
+  const problems = [];
+  const outdated =
+    /no update check|sends nothing(?! without)|no feature of Celvrite connects|aucune recherche de mise à jour|n'envoie rien(?! sans)|aucune fonction de Celvrite ne se connecte/i;
+  for (const page of PAGES) {
+    const found = text(site, page).replace(/\s+/g, " ").match(outdated);
+    if (found) problems.push(`${page}: "${found[0]}" was true before 0.5.1`);
+  }
+  return problems;
+}
+
 /**
  * Documentation: the table of contents lists every section, in order, with the name of its
  * title; ten sections, and the fifteen shortcuts of the README of Celvrite.
@@ -972,6 +984,7 @@ export const CHECKS = {
   "download page without version": checkDownload,
   "home button to the right file": checkHomeDownload,
   "PDF export on the three systems": checkPdfExport,
+  "update check not denied": checkUpdateCheck,
   "documentation complete": checkDocs,
   "versions in order": checkReleases,
   "tables labelled for phones": checkTables,

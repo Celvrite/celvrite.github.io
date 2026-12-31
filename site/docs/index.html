@@ -648,9 +648,14 @@
             <div class="cards">
               <div class="card wide">
                 <p>
-                  No feature of Celvrite connects to the network: no account, no telemetry, no
-                  update check. One exception, during installation: on Windows, the installer
-                  downloads WebView2 from Microsoft if it is missing.
+                  No account, no telemetry. Only one feature connects to the network, and only if
+                  you agree: the update check. The first time Celvrite starts, it asks whether to
+                  look for a new version at each launch; it then contacts GitHub, which sees your IP
+                  address, and nothing else is sent. With “Update automatically”, the new version is
+                  downloaded from GitHub and its signature is checked before anything is installed.
+                  The choice can be changed in Settings, “Updates at startup”. One other exception,
+                  during installation: on Windows, the installer downloads WebView2 from Microsoft
+                  if it is missing.
                 </p>
                 <p>Celvrite keeps on your computer:</p>
                 <ul>

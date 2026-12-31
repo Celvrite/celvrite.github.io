@@ -441,6 +441,21 @@ const FAULTS = [
     () => edited("fr/index.html", "Le PDF a des", "Sous Windows seulement, le PDF a des"),
   ],
   [
+    "update check not denied",
+    "old privacy card back in English",
+    () => edited("index.html", "sends nothing without your consent", "sends nothing"),
+  ],
+  [
+    "update check not denied",
+    "old privacy text back in French",
+    () =>
+      edited(
+        "fr/documentation/index.html",
+        "télémétrie. Une",
+        "télémétrie, aucune\n recherche de mise à jour. Une",
+      ),
+  ],
+  [
     "same menu everywhere",
     "link missing on one page",
     () =>
