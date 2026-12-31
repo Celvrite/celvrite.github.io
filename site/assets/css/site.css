@@ -1860,7 +1860,7 @@ kbd {
     border: 0;
   }
 
-  :is(.losses, .shortcuts) th[scope="row"] {
+  :is(.losses, .shortcuts, tbody) th[scope="row"] {
     width: auto;
   }
 
