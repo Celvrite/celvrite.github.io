@@ -99,6 +99,7 @@
               <li><a href="#pmd">Fichiers PMD</a></li>
               <li><a href="#recovery">Récupération après un plantage</a></li>
               <li><a href="#settings">Réglages</a></li>
+              <li><a href="#updates">Mises à jour</a></li>
               <li><a href="#privacy">Vie privée</a></li>
               <li><a href="#limits">Limites connues</a></li>
               <li><a href="#faq">Questions fréquentes</a></li>
@@ -672,6 +673,71 @@
                   </dd>
                 </div>
               </dl>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="updates">
+            <div class="section-head">
+              <img src="/assets/icons/update.svg" alt="" width="48" height="48" />
+              <h2 id="updates">Mises à jour</h2>
+            </div>
+            <div class="cards">
+              <div class="card wide">
+                <p>
+                  Au premier lancement, Celvrite demande s'il doit chercher une nouvelle version à
+                  chaque lancement&nbsp;: «&nbsp;Mettre à jour automatiquement&nbsp;», «&nbsp;Me
+                  prévenir seulement&nbsp;» ou «&nbsp;Ne jamais vérifier&nbsp;». Le choix se change
+                  dans les Paramètres, «&nbsp;Mises à jour au lancement&nbsp;». Ce qui se passe
+                  ensuite dépend de la façon dont Celvrite a été installé.
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Installé avec</th>
+                      <th scope="col">
+                        Quand une nouvelle version existe (en «&nbsp;Mettre à jour
+                        automatiquement&nbsp;»)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Installateur Windows (setup.exe)</th>
+                      <td>
+                        téléchargée et vérifiée, puis installée quand vous cliquez sur «&nbsp;Mettre
+                        à jour et redémarrer&nbsp;»
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">AppImage</th>
+                      <td>de même&nbsp;; le fichier AppImage est remplacé</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Application macOS</th>
+                      <td>de même</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Paquet .deb ou .rpm</th>
+                      <td>
+                        prévenu seulement&nbsp;: mettez à jour avec le gestionnaire de paquets
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Installateur MSI</th>
+                      <td>
+                        prévenu seulement&nbsp;: téléchargez le nouvel installateur MSI depuis la
+                        page de la version
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p>
+                  Celvrite n'installe et ne redémarre jamais sans votre clic. Avant de redémarrer,
+                  il pose les questions habituelles sur les documents non enregistrés&nbsp;;
+                  «&nbsp;Annuler&nbsp;» arrête la mise à jour. Celvrite 0.5.0 et les versions plus
+                  anciennes ne cherchent pas de mise à jour&nbsp;: installez la 0.5.1 à la main,
+                  par-dessus.
+                </p>
+              </div>
             </div>
           </section>
           <section class="topic" aria-labelledby="privacy">

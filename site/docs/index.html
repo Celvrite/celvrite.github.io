@@ -99,6 +99,7 @@
               <li><a href="#pmd">PMD files</a></li>
               <li><a href="#recovery">Recovery after a crash</a></li>
               <li><a href="#settings">Settings</a></li>
+              <li><a href="#updates">Updates</a></li>
               <li><a href="#privacy">Privacy</a></li>
               <li><a href="#limits">Known limitations</a></li>
               <li><a href="#faq">Questions and answers</a></li>
@@ -638,6 +639,60 @@
                   </dd>
                 </div>
               </dl>
+            </div>
+          </section>
+          <section class="topic" aria-labelledby="updates">
+            <div class="section-head">
+              <img src="/assets/icons/update.svg" alt="" width="48" height="48" />
+              <h2 id="updates">Updates</h2>
+            </div>
+            <div class="cards">
+              <div class="card wide">
+                <p>
+                  The first time it starts, Celvrite asks whether to look for a new version at each
+                  launch: “Update automatically”, “Only notify me” or “Never check”. The choice can
+                  be changed in Settings, “Updates at startup”. What happens next depends on how
+                  Celvrite was installed.
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Installed with</th>
+                      <th scope="col">When a new version exists (with “Update automatically”)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Windows installer (setup.exe)</th>
+                      <td>
+                        downloaded and checked, then installed when you click “Update and restart”
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">AppImage</th>
+                      <td>same; the AppImage file is replaced</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">macOS application</th>
+                      <td>same</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">.deb or .rpm package</th>
+                      <td>notified only: update with your package manager</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">MSI installer</th>
+                      <td>notified only: download the new MSI installer from the release page</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p>
+                  Celvrite never installs or restarts without your click. Before restarting, it asks
+                  about unsaved documents, as when you close the window; cancelling stops the
+                  update. Celvrite 0.5.0 and earlier do not check for updates: install 0.5.1 by
+                  hand, over the earlier version.
+                </p>
+              </div>
             </div>
           </section>
           <section class="topic" aria-labelledby="privacy">

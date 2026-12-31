@@ -793,7 +793,7 @@ export function checkUpdateCheck(site) {
 
 /**
  * Documentation: the table of contents lists every section, in order, with the name of its
- * title; ten sections, and the fifteen shortcuts of the README of Celvrite.
+ * title; eleven sections, and the fifteen shortcuts of the README of Celvrite.
  */
 export function checkDocs(site) {
   const problems = [];
@@ -806,7 +806,7 @@ export function checkDocs(site) {
     const sections = document
       .querySelectorAll(".topic h2")
       .map((title) => `#${title.id} ${name(title)}`);
-    if (sections.length !== 10) problems.push(`${page}: ${sections.length} sections instead of 10`);
+    if (sections.length !== 11) problems.push(`${page}: ${sections.length} sections instead of 11`);
     if (listed.join() !== sections.join()) {
       problems.push(`${page}: the table of contents does not match the sections`);
     }
